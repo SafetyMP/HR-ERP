@@ -175,7 +175,7 @@
     "braces": "file:vendor/braces",
     "npm": "file:vendor/npm-cli-stub",
     "tailwindcss": "^4",
-    "tar": "7.5.22",
+    "tar": "8.0.2",
     "tsx": "^4.23.12",
     "typescript": "^6",
     "vite-tsconfig-paths": "^6.1.1",
@@ -207,7 +207,7 @@
     "browserslist": "4.28.9",
     "deepmerge-ts": "8.0.2",
     "mysql2": "3.24.3",
-    "tar": "7.5.22",
+    "tar": "8.0.2",
     "npm": "$npm",
     "@hono/node-server": "2.1.8",
     "@neondatabase/auth": {
