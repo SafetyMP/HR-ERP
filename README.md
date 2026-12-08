@@ -14,6 +14,8 @@ These properties cover merging valid tier labels. The manifest’s choice of tri
 
 With Elan installed, run `npm run verify:lean` from the repository root. CI uses the version in `lean-toolchain` to check the proofs and compare the generated runtime table byte for byte. After a policy change, run `lean --run formal/RiskTiers.lean --write` and review the table diff.
 
+The manager leave endpoint also takes its required source status from Lean. Only a pending request can accept a final decision. The database write includes that status, the tenant and the reporting relationship in its filter. If two submissions race, only the first committed update can determine the outcome. A PostgreSQL integration test submits competing decisions and checks the persisted winner. This check covers finality of the request; leave accruals and dated PTO balances have separate sources. [Model](formal/LeaveDecision.lean) · [Database writer](lib/leave/manager-team-time-off-service.ts)
+
 ## Demo
 
 Try the same eight-hour request in two revisions before you recommend release. For a second handoff, revisit November’s payroll close and see what Finance receives after a targeted retry. Both cases use synthetic records. The separate application implements employee self-service, access controls and payroll calculations for testing and education. [Technical guide](https://safetymp.github.io/HR-ERP/#/technical?panel=request) · [Case sources and checks](demo/README.md)

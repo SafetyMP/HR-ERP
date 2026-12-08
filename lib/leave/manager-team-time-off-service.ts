@@ -1,3 +1,4 @@
+import { requiredLeaveSource } from "./decision-source.generated";
 import type { TimeOffRequestStatus } from "@/app/generated/prisma/client";
 
 import { ApiError } from "@/lib/api/v1/errors";
@@ -98,7 +99,8 @@ export async function patchManagerTeamTimeOffDecision(
       message: "employee_context_required",
     });
   }
-  if (input.decision !== "APPROVED" && input.decision !== "DENIED") {
+  const source = requiredLeaveSource[input.decision];
+  if (typeof source !== "string") {
     throw new ApiError(400, {
       code: "bad_request",
       message: "leave_decision_invalid",
@@ -113,42 +115,12 @@ export async function patchManagerTeamTimeOffDecision(
       abac: { minMfa: "standard", maxDataClassification: "confidential" },
     },
     async (tx) => {
-      const row = await tx.timeOffRequest.findFirst({
-        where: {
-          id: input.requestId,
-          tenantId: auth.tenantId,
-          employee: { managerId },
-        },
-        include: {
-          employee: {
-            select: {
-              id: true,
-              preferredName: true,
-              firstName: true,
-              lastName: true,
-            },
-          },
-        },
-      });
-
-      if (!row) {
-        throw new ApiError(404, {
-          code: "not_found",
-          message: "time_off_request_not_found",
-        });
-      }
-      if (row.status !== "PENDING") {
-        throw new ApiError(400, {
-          code: "bad_request",
-          message: "leave_decision_already_final",
-        });
-      }
-
+      const scope = { id: input.requestId, tenantId: auth.tenantId, employee: { managerId } };
       const decisionNote = input.note?.trim()
         ? input.note.trim().slice(0, 500)
         : null;
-      const updated = await tx.timeOffRequest.update({
-        where: { id: row.id },
+      const [updated] = await tx.timeOffRequest.updateManyAndReturn({
+        where: { ...scope, status: source },
         data: {
           status: input.decision,
           decidedAt: new Date(),
@@ -166,6 +138,14 @@ export async function patchManagerTeamTimeOffDecision(
           },
         },
       });
+
+      if (!updated) {
+        const visible = await tx.timeOffRequest.findFirst({ where: scope, select: { id: true } });
+        if (!visible) {
+          throw new ApiError(404, { code: "not_found", message: "time_off_request_not_found" });
+        }
+        throw new ApiError(400, { code: "bad_request", message: "leave_decision_already_final" });
+      }
 
       return {
         id: updated.id,
