@@ -6,7 +6,9 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { parse as parseYaml } from "yaml";
 
-export const TIER_ORDER = ["T0", "T1", "T2", "T3", "T4"];
+import { TIER_ORDER, satisfiedTiers } from "./governance-risk-tiers.generated.mjs";
+
+export { TIER_ORDER };
 
 const REGULATED_TRIGGER_IDS = new Set([
   "compliance_pay_time",
@@ -182,11 +184,13 @@ export function loadManifest() {
 }
 
 export function maxTier(a, b) {
-  return TIER_ORDER.indexOf(a) >= TIER_ORDER.indexOf(b) ? a : b;
+  return tierAtLeast(a, b) ? a : b;
 }
 
 export function tierAtLeast(actual, required) {
-  return TIER_ORDER.indexOf(actual) >= TIER_ORDER.indexOf(required);
+  // Unknown labels historically sort below every declared tier.
+  if (!TIER_ORDER.includes(required)) return true;
+  return satisfiedTiers[TIER_ORDER.indexOf(actual)]?.includes(required) ?? false;
 }
 
 export function globToRegExp(glob) {

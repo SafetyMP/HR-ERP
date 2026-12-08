@@ -6,6 +6,14 @@ HR ERP is a multi-tenant HR application used to test how teams govern agent-writ
 
 The HR systems owner can compare the existing checklist, a single automated balance test and a four-week pilot of the broader evidence process. Time comparable reviews and ask People Operations which balance errors slipped through each one. That lets the owner judge whether any additional review capacity covers the pilot cost. [Project scope](docs/DESIGN-PIVOT.md) · [Portfolio](https://github.com/SafetyMP/SafetyMP)
 
+## Lean verification
+
+When changed paths trigger several minimum review tiers, the manifest classifier keeps the strongest one. Lean checks every combination of T0 through T4 and proves that merging tiers can only raise the minimum. Reordering or regrouping triggers gives the same result. The classifier and review gate read the generated tier order and dominance table. [Proof and generator](formal/RiskTiers.lean) · [Manifest aggregation](scripts/governance-manifest.mjs) · [Review gate](scripts/governance-lint.mjs)
+
+These properties cover merging valid tier labels. The manifest’s choice of triggers, glob matching and human reviewer assignments need separate review.
+
+With Elan installed, run `npm run verify:lean` from the repository root. CI uses the version in `lean-toolchain` to check the proofs and compare the generated runtime table byte for byte. After a policy change, run `lean --run formal/RiskTiers.lean --write` and review the table diff.
+
 ## Demo
 
 Try the same eight-hour request in two revisions before you recommend release. For a second handoff, revisit November’s payroll close and see what Finance receives after a targeted retry. Both cases use synthetic records. The separate application implements employee self-service, access controls and payroll calculations for testing and education. [Technical guide](https://safetymp.github.io/HR-ERP/#/technical?panel=request) · [Case sources and checks](demo/README.md)

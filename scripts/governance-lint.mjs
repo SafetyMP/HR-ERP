@@ -166,7 +166,7 @@ function validatePrBody(body, suggestedTier, strict, options = {}) {
     issues.push("PR body missing riskTier declaration (T0–T4)");
   } else if (tierM) {
     const declared = tierM[1].toUpperCase();
-    if (TIER_ORDER.indexOf(declared) < TIER_ORDER.indexOf(suggestedTier)) {
+    if (!tierAtLeast(declared, suggestedTier)) {
       const msg = `Declared ${declared} is below suggested ${suggestedTier} from diff paths`;
       if (strict || failOnUnderTier) issues.push(msg);
       else warnings.push(msg);
