@@ -16,6 +16,7 @@
     "packages/*"
   ],
   "scripts": {
+    "verify:lean": "lean -DwarningAsError=true --run formal/RiskTiers.lean",
     "dev": "next dev",
     "build": "prisma generate && next build --webpack --experimental-app-only",
     "start": "next start",
@@ -175,7 +176,7 @@
     "braces": "file:vendor/braces",
     "npm": "file:vendor/npm-cli-stub",
     "tailwindcss": "^4",
-    "tar": "7.5.22",
+    "tar": "8.1.5",
     "tsx": "^4.23.12",
     "typescript": "^6",
     "vite-tsconfig-paths": "^6.1.1",
@@ -207,7 +208,7 @@
     "browserslist": "4.28.9",
     "deepmerge-ts": "8.0.2",
     "mysql2": "3.24.3",
-    "tar": "7.5.22",
+    "tar": "$tar",
     "npm": "$npm",
     "@hono/node-server": "2.1.8",
     "@neondatabase/auth": {
@@ -216,7 +217,7 @@
     "@better-auth/passkey": "1.7.25",
     "deepmerge": "$deepmerge",
     "minimatch@<4": "3.1.5",
-    "minimatch@>=7 <12": "11.0.8",
+    "minimatch@>=7 <12": "11.0.11",
     "brace-expansion@<2": "1.1.21",
     "brace-expansion@^2.0.0": "2.1.7",
     "brace-expansion@^5.0.0": "5.0.12",

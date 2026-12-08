@@ -42,5 +42,5 @@ function patchVendored(pkgName, expectedVersion) {
 
 patchVendored("brace-expansion", "5.0.12");
 patchVendored("ip-address", "10.7.6");
-patchVendored("tar", "7.5.22");
+patchVendored("tar", require("../package.json").devDependencies.tar);
 patchVendored("undici", "7.30.2");

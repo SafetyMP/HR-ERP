@@ -42,6 +42,9 @@ additionalPathTriggers:
     paths:
       - ".cursor/**"
       - "scripts/governance-*"
+      - "formal/RiskTiers.lean"
+      - "lean-toolchain"
+      - ".github/workflows/lean.yml"
       - "docs/meta/cursor-*"
       - "specs/alignment/decisions/001*.md"
     minTier: T3
