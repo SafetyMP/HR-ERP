@@ -1,3 +1,4 @@
+import { matchesPartnerArtifact } from "./partner-export-binding";
 import { ApiError } from "@/lib/api/v1/errors";
 import { enqueueIntegrationJob } from "@/lib/integrations/queue/integration-queue";
 import {
@@ -80,6 +81,13 @@ export async function triggerPayrollPartnerExport(
           },
         },
       });
+
+      if (!matchesPartnerArtifact(existing ?? {
+        tenantId: auth.tenantId, integrationId: integration.id, payrollPeriodId,
+        exportId, payloadHash: artifact.payloadHash,
+      }, artifact)) {
+        throw new ApiError(409, { code: "conflict", message: "partner_export_artifact_mismatch" });
+      }
 
       if (existing?.status === "SUCCESS") {
         return {
