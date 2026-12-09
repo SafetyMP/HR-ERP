@@ -9,6 +9,7 @@ import {
 } from "@/lib/payroll/payroll-jurisdiction";
 import { ISO_DATE } from "@/lib/payroll/run-payroll";
 import { statusAfterArtifact } from "@/lib/payroll/payroll-period-lifecycle";
+import { payrollLock } from "@/lib/payroll/period-close.generated";
 import type { AuthContext } from "@/lib/security/auth-context";
 import { prisma } from "@/lib/prisma";
 import { withAuthorizedTransaction } from "@/lib/security/with-authorized-transaction";
@@ -52,43 +53,32 @@ export async function lockPayrollPeriod(auth: AuthContext, payrollPeriodId: stri
       resourceClassification: "confidential",
     },
     async (tx) => {
-      const period = await tx.payrollPeriod.findFirst({
-        where: { id: payrollPeriodId, tenantId: auth.tenantId },
-      });
-      if (!period) {
-        throw new ApiError(404, {
-          code: "not_found",
-          message: "payroll_period_not_found",
-        });
-      }
-      if (period.status === "LOCKED" || period.status === "ARTIFACT_GENERATED") {
-        throw new ApiError(409, {
-          code: "conflict",
-          message: "payroll_period_already_locked",
-        });
-      }
-      if (period.status === "OPEN") {
-        throw new ApiError(409, {
-          code: "conflict",
-          message: "payroll_period_not_computed",
-        });
-      }
-
-      const updated = await tx.payrollPeriod.update({
-        where: { id: period.id },
+      const scope = { id: payrollPeriodId, tenantId: auth.tenantId };
+      const [updated] = await tx.payrollPeriod.updateManyAndReturn({
+        where: { ...scope, status: payrollLock.from },
         data: {
-          status: "LOCKED",
+          status: payrollLock.to,
           lockedAt: new Date(),
           lockedBySubjectId: auth.subjectId,
         },
       });
+      if (!updated) {
+        const period = await tx.payrollPeriod.findFirst({ where: scope, select: { status: true } });
+        if (!period) {
+          throw new ApiError(404, { code: "not_found", message: "payroll_period_not_found" });
+        }
+        throw new ApiError(409, {
+          code: "conflict",
+          message: period.status === "OPEN" ? "payroll_period_not_computed" : "payroll_period_already_locked",
+        });
+      }
 
       await enqueueEvent(tx, {
         tenantId: auth.tenantId,
         category: "domain.payroll",
         eventType: "payroll.period.locked",
         correlationId: auth.correlationId,
-        payload: { payrollPeriodId: period.id },
+        payload: { payrollPeriodId: updated.id },
       });
 
       return {

@@ -20,6 +20,8 @@ The manager leave endpoint also takes its required source status from Lean. Only
 
 Try the same eight-hour request in two revisions before you recommend release. For a second handoff, revisit November’s payroll close and see what Finance receives after a targeted retry. Both cases use synthetic records. The separate application implements employee self-service, access controls and payroll calculations for testing and education. [Technical guide](https://safetymp.github.io/HR-ERP/#/technical?panel=request) · [Case sources and checks](demo/README.md)
 
+A payroll administrator can close a computed period once. The database update checks the tenant and Lean-generated source status before recording the closer and queuing the lock event in the same transaction. The pay-run writer uses the same model to reject locked and filed periods. Lean checks these state transitions. The PostgreSQL integration test checks the stored reviewer and event count when closes compete. Payroll amounts, statutory rules and filing contents have separate tests. [Model](formal/PayrollClose.lean) · [Close writer](lib/payroll/payroll-filing-service.ts)
+
 ### Trace the release evidence
 
 - **Reproduce Alex’s balance.** Choose a revision and request state in the case. The guide compares that selection with a recorded browser run. In the application, the manager’s service records the decision and the employee’s balance reader loads the latest dated balance under a tenant-scoped transaction. [Case inspector](demo/app/leave-inspector.tsx) · [Manager decision](lib/leave/manager-team-time-off-service.ts) · [Employee balance](lib/pto/get-pto-summary.ts)
