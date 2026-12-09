@@ -1,3 +1,4 @@
+import { filingInstructionNet } from "./filing-currency";
 import type { Prisma } from "@/app/generated/prisma/client";
 
 import { ApiError } from "@/lib/api/v1/errors";
@@ -138,19 +139,11 @@ export async function generateFilingArtifact(
       });
 
       const instructionRows = period.paymentInstructions.map((pi) => {
-        const netPayMinor = pi.lines.reduce((sum, line) => {
-          const sign =
-            line.lineType === "TAX_WITHHOLDING" || line.lineType === "PRE_TAX_DEDUCTION"
-              ? -1
-              : 1;
-          return sum + sign * (line.amountMinor ?? 0);
-        }, 0);
         return {
           employeeId: pi.employeeId,
           paymentInstructionId: pi.id,
           inputsFingerprintSha256: parseMemoFingerprint(pi.memo),
-          netPayMinor,
-          currencyCode: pi.lines[0]?.currencyCode ?? "USD",
+          ...filingInstructionNet(pi.lines),
           ukStatutory: parseUkStatutory(pi.memo),
         };
       });

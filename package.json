@@ -16,7 +16,7 @@
     "packages/*"
   ],
   "scripts": {
-    "verify:lean": "lean -DwarningAsError=true --run formal/RiskTiers.lean && lean -DwarningAsError=true --run formal/LeaveDecision.lean && lean -DwarningAsError=true --run formal/PayrollClose.lean",
+    "verify:lean": "lean -DwarningAsError=true --run formal/RiskTiers.lean && lean -DwarningAsError=true --run formal/LeaveDecision.lean && lean -DwarningAsError=true --run formal/PayrollClose.lean && lean -DwarningAsError=true --run formal/FilingCurrency.lean",
     "dev": "next dev",
     "build": "prisma generate && next build --webpack --experimental-app-only",
     "start": "next start",
