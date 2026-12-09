@@ -1,3 +1,4 @@
+import { filingTotal } from "./filing-currency";
 import {
   CALC_SEMANTIC_VERSION,
 } from "@/lib/payroll/policy-defaults";
@@ -31,7 +32,7 @@ export function buildUkFilingArtifact(input: UkFilingArtifactBuildInput) {
     calcSemanticVersion: CALC_SEMANTIC_VERSION,
     policyReleaseId,
     employeeCount: input.instructions.length,
-    totalNetPayMinor: input.instructions.reduce((s, r) => s + r.netPayMinor, 0),
+    totalNetPayMinor: filingTotal(input.instructions),
     openExceptionCount: input.openExceptionCount,
     employees: input.instructions.map((r) => ({
       employeeId: r.employeeId,
