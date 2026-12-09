@@ -8,7 +8,7 @@ describe("filing money", () => {
     expect(filingTotal([])).toBe(0);
     expect(() => filingInstructionNet([])).toThrow("filing_requires_known_amounts_in_one_currency");
   });
-  it("requires monetary amounts and a fiat denomination on every supplied payout", () => {
+  it("requires monetary amounts, a three-letter currency code and no crypto asset on each payout", () => {
     const line = { currencyCode: "GBP", cryptoAssetId: null, amountMinor: 0, lineType: "SALARY" };
     expect(filingInstructionNet([line])).toEqual({ currencyCode: "GBP", netPayMinor: 0 });
     for (const invalid of [{ currencyCode: null }, { currencyCode: "" }, { cryptoAssetId: "asset" }, { amountMinor: null }]) {
