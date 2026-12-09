@@ -2,13 +2,10 @@ import type { PayrollPeriodStatus } from "@/app/generated/prisma/client";
 
 import { ApiError } from "@/lib/api/v1/errors";
 
-const TERMINAL_STATUSES: ReadonlySet<PayrollPeriodStatus> = new Set([
-  "LOCKED",
-  "ARTIFACT_GENERATED",
-]);
+import { payrollLock, permitsPayRun } from "./period-close.generated";
 
 export function assertPeriodAllowsPayRun(status: PayrollPeriodStatus): void {
-  if (TERMINAL_STATUSES.has(status)) {
+  if (!permitsPayRun[status]) {
     throw new ApiError(409, {
       code: "conflict",
       message: "payroll_period_locked",
@@ -20,7 +17,7 @@ export function statusAfterPayRun(
   computedCount: number,
   current: PayrollPeriodStatus,
 ): PayrollPeriodStatus {
-  if (TERMINAL_STATUSES.has(current)) {
+  if (!permitsPayRun[current]) {
     return current;
   }
   if (computedCount > 0) {
@@ -30,7 +27,7 @@ export function statusAfterPayRun(
 }
 
 export function statusAfterLock(): PayrollPeriodStatus {
-  return "LOCKED";
+  return payrollLock.to;
 }
 
 export function statusAfterArtifact(): PayrollPeriodStatus {

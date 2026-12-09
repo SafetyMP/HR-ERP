@@ -133,6 +133,12 @@ export async function runPayroll(
       prismaTx: { isolationLevel: "Serializable", timeout: 60_000 },
     },
     async (tx) => {
+      // A rerun of a computed period may leave its status unchanged. Hold the
+      // period lock until its payout and outbox writes have committed so a
+      // concurrent close cannot publish a locked ledger while they are in flight.
+      await tx.$queryRaw`SELECT id FROM payroll_periods
+        WHERE id = ${input.payrollPeriodId} AND tenant_id = ${auth.tenantId}
+        FOR NO KEY UPDATE`;
       const period = await tx.payrollPeriod.findFirst({
         where: { id: input.payrollPeriodId, tenantId: auth.tenantId },
         include: { organization: true },
