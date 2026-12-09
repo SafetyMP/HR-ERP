@@ -1,3 +1,4 @@
+import { matchesPartnerArtifact } from "@/lib/payroll/partner-export-binding";
 import { randomUUID } from "node:crypto";
 
 import { deliverWebhookHttp } from "@/lib/webhooks/deliver-http";
@@ -109,6 +110,11 @@ export async function processPayrollPartnerExport(data: {
       });
       throw new IntegrationJobError("filing_artifact_not_found", "fatal");
     }
+
+    if (integration.vendorKey !== VENDOR_KEYS.PAYROLL_PARTNER || !matchesPartnerArtifact(row, artifact)) {
+      throw new IntegrationJobError("partner_export_artifact_mismatch", "fatal");
+    }
+    if (row.status === "SUCCESS") return null;
 
     return {
       rowId: row.id,
