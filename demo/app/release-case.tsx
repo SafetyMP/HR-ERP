@@ -11,6 +11,7 @@ import {
 import { PayrollClose } from "./payroll-close";
 import { openDesk } from "./payroll-close-model";
 import { LeaveInspector } from "./leave-inspector";
+import { StatementReview } from "./statement-review";
 
 const dollars = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -288,6 +289,12 @@ export function ReleaseCase({
                   checks the rota. Both turn to HR when the leave balance and
                   the request seem to disagree.
                 </p>
+                <a
+                  className="statement-primary statement-entry"
+                  href="#statement-review"
+                >
+                  Review the balance before release
+                </a>
               </div>
               <section
                 className="case-statement"
@@ -314,6 +321,7 @@ export function ReleaseCase({
             </div>
           </section>
           <div className="case-frame case-body">
+            <StatementReview />
             <section className="hr-brief">
               <h2>Why this lands on HR’s desk</h2>
               <p>

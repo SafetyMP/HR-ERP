@@ -6,7 +6,7 @@ import "./demo.css";
 export const metadata: Metadata = {
   title: "HR ERP · The leave-balance release review",
   description:
-    "Review two changes to an employee’s leave balance, follow the request through HR and weigh the cost of a review pilot.",
+    "Make a release recommendation about an employee’s dated PTO statement, then follow the request and evidence through HR.",
 };
 
 export default function DemoLayout({ children }: { children: ReactNode }) {

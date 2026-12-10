@@ -119,7 +119,7 @@ export function PtoClient({ initialBearerToken }: Props) {
         <Card className="overflow-hidden shadow-sm">
           <CardHeader className="border-b border-border bg-muted/20">
             <CardTitle>PTO balance</CardTitle>
-            <CardDescription>Hours available according to the latest balance HR posted.</CardDescription>
+            <CardDescription>Hours in the latest effective statement from HR. This is not a forecast or a leave approval.</CardDescription>
           </CardHeader>
           <CardContent className="pt-6">
             <p className="text-3xl font-semibold tabular-nums text-foreground">
@@ -136,7 +136,7 @@ export function PtoClient({ initialBearerToken }: Props) {
           <CardHeader>
             <CardTitle>PTO balance</CardTitle>
             <CardDescription>
-              HR hasn&apos;t posted a PTO balance to your profile yet. You may still see recorded
+              There is no effective PTO statement on your profile yet. You may still see recorded
               dates below if time off was logged on individual days.
             </CardDescription>
           </CardHeader>

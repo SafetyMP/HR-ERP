@@ -2,6 +2,7 @@ import { ApiError } from "@/lib/api/v1/errors";
 import { prisma } from "@/lib/prisma";
 import type { AuthContext } from "@/lib/security/auth-context";
 import { withAuthorizedTransaction } from "@/lib/security/with-authorized-transaction";
+import { effectiveStatementBound } from "./effective-statement";
 
 export type RecordedTimeOffRow = {
   requestDate: string;
@@ -26,6 +27,7 @@ export async function getPtoSummary(auth: AuthContext): Promise<PtoSummaryPayloa
     });
   }
 
+  const cutoff = new Date(Date.now());
   return withAuthorizedTransaction(
     prisma,
     auth,
@@ -47,7 +49,7 @@ export async function getPtoSummary(auth: AuthContext): Promise<PtoSummaryPayloa
       }
 
       const balanceRow = await tx.ptoBalance.findFirst({
-        where: { employeeId },
+        where: { employeeId, asOfDate: effectiveStatementBound(cutoff) },
         orderBy: [{ asOfDate: "desc" }, { id: "desc" }],
       });
 
