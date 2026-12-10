@@ -18,8 +18,14 @@ test("People Ops makes a scoped release call and can take away the evidence", as
       unexpected.push(request.url());
   });
   await page.goto(base + "/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Should QA hold the PTO balance update?",
+  );
+  await expect(
+    page.getByText("Reopen the November payroll handoff", { exact: true }),
+  ).toHaveCount(0);
   await page
-    .getByRole("link", { name: "Review the balance before release" })
+    .getByRole("link", { name: "Start the PTO regression check" })
     .press("Enter", { timeout: 5000 });
   const desk = page.getByRole("region", { name: "Can this balance go live?" });
   await expect(
@@ -48,6 +54,14 @@ test("People Ops makes a scoped release call and can take away the evidence", as
   ]);
   const note = await readFile(await download.path(), "utf8");
   expect(note).toMatch(/2026-12-10T12:00:00.000Z/);
+  expect(note).toContain("Candidate: Build A");
+  expect(note).toContain(
+    "Fixture state: Effective and future-dated statements both present",
+  );
+  expect(note).toContain("Next owner: QA release reviewer");
+  await expect(
+    result.getByText("Start with the single regression test"),
+  ).toBeVisible();
   expect(note).toContain("Observed: 88 h");
   expect(note).toContain("Expected: 72 h");
   expect(note).toContain("Not a release approval or leave decision");

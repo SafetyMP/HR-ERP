@@ -12,18 +12,21 @@ const trials = {
   "future-first": {
     label: "Build A · Two statements",
     build: "A",
+    state: "Effective and future-dated statements both present",
     rows: [current, planned],
     observed: planned,
   },
   effective: {
     label: "Build B · Same two statements",
     build: "B",
+    state: "Effective and future-dated statements both present",
     rows: [current, planned],
     observed: current,
   },
   "future-only": {
     label: "Build A · No effective statement",
     build: "A",
+    state: "Only a future-dated statement present",
     rows: [planned],
     observed: planned,
   },
@@ -46,6 +49,7 @@ export function StatementReview() {
     packet.observed.id === expected?.id &&
     packet.observed.hours === expected?.hours;
   const title = agrees ? "This balance check passes" : "Hold this build for QA";
+  const owner = agrees ? "Release approver" : "QA release reviewer";
   const next = agrees
     ? "Share the passing fixture with the release approver. Other release checks still apply."
     : "Ask QA to reproduce the employee’s view at the captured read time. Do not use the later statement as the current balance.";
@@ -62,10 +66,13 @@ export function StatementReview() {
   function download() {
     const note = [
       "SYNTHETIC · HR-ERP release check · Employee PTO statement",
-      `Packet: ${packet.label} · Read cutoff ${cutoff.toISOString()}`,
+      `Candidate: Build ${packet.build}`,
+      `Fixture state: ${packet.state}`,
+      `Read cutoff: ${cutoff.toISOString()}`,
       `Observed: ${quantity(packet.observed)} · ${packet.observed.id} · ${packet.observed.asOfDate.toISOString()}`,
       `Expected: ${quantity(expected)}${expected ? ` · ${expected.id} · ${expected.asOfDate.toISOString()}` : " — absence is not zero hours"}`,
-      `Next: ${title}. ${next}`,
+      `People Operations recommendation: ${title}.`,
+      `Next owner: ${owner}. ${next}`,
       "Not a release approval or leave decision. No employee record was changed.",
       "",
     ].join("\n");
@@ -214,6 +221,16 @@ export function StatementReview() {
             </p>
             <dl>
               <div>
+                <dt>Candidate and fixture</dt>
+                <dd>
+                  Build {packet.build} · {packet.state}
+                </dd>
+              </div>
+              <div>
+                <dt>Captured read time</dt>
+                <dd>{cutoff.toISOString().slice(0, 10)} at 12:00 UTC</dd>
+              </div>
+              <div>
                 <dt>Build showed</dt>
                 <dd>{quantity(packet.observed)}</dd>
               </div>
@@ -223,7 +240,7 @@ export function StatementReview() {
               </div>
             </dl>
             <p>
-              <b>{title}.</b> {next}
+              <b>{title}.</b> <b>Next owner: {owner}.</b> {next}
             </p>
             {!expected && (
               <p>
@@ -254,6 +271,15 @@ export function StatementReview() {
                 Try this packet again
               </button>
             </div>
+            <details>
+              <summary>Start with the single regression test</summary>
+              <p>
+                Run the cutoff check in CI alongside the release note. Compare
+                misses, unnecessary holds and reviewer time before paying for a
+                broader harness. Keep the one test if it catches this error just
+                as reliably.
+              </p>
+            </details>
           </section>
         )}
       </div>

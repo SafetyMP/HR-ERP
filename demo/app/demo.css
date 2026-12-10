@@ -674,3 +674,9 @@ select {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* The release brief is prose, not a large-number payslip. */
+.case-opening .case-brief, .case-opening .case-statement { min-width: 0; }
+.case-opening .case-statement dl { grid-template-columns: minmax(0, 1fr); margin-top: .6rem; }
+.case-opening .case-statement dl div + div { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid #6f8965; padding-top: .55rem; }
+.case-opening .case-statement dd { font-size: 1.1rem; line-height: 1.4; }
