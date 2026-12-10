@@ -11,6 +11,7 @@ import {
 import { PayrollClose } from "./payroll-close";
 import { openDesk } from "./payroll-close-model";
 import { LeaveInspector } from "./leave-inspector";
+import { StatementReview } from "./statement-review";
 
 const dollars = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -278,79 +279,83 @@ export function ReleaseCase({
             <div className="case-frame case-opening">
               <div className="case-brief">
                 <p className="case-kicker">
-                  People operations · Fictional HR service desk
+                  People Operations · Fictional release rehearsal
                 </p>
-                <h1>Can Alex count on those hours?</h1>
+                <h1>Should QA hold the PTO balance update?</h1>
                 <p className="case-deck">
-                  People Operations supports a team that plans shift coverage
-                  around time off. Alex Morgan wants one day off in December.
-                  Alex checks the portal before making plans, while the manager
-                  checks the rota. Both turn to HR when the leave balance and
-                  the request seem to disagree.
+                  Alex checks the leave portal before asking for a day off. The
+                  release candidate might show hours that are not effective yet.
+                  As People Operations, compare what the build shows with the
+                  statement in force at the captured read time. Give QA one
+                  recommendation it can reproduce.
                 </p>
+                <a
+                  className="statement-primary statement-entry"
+                  href="#statement-review"
+                >
+                  Start the PTO regression check
+                </a>
               </div>
               <section
                 className="case-statement"
-                aria-labelledby="statement-heading"
+                aria-labelledby="release-stake"
               >
-                <h2 id="statement-heading">One day off, three views</h2>
-                <ol className="hr-route">
-                  <li>
-                    <b>Employee</b>
-                    <span>Requests eight hours for December 14.</span>
-                  </li>
-                  <li>
-                    <b>Manager</b>
-                    <span>Reviews the request and records a decision.</span>
-                  </li>
-                  <li>
-                    <b>People operations</b>
-                    <span>
-                      Checks the decision against the balance Alex sees.
-                    </span>
-                  </li>
-                </ol>
+                <h2 id="release-stake">What QA needs</h2>
+                <dl>
+                  <div>
+                    <dt>Candidate</dt>
+                    <dd>The build Alex saw</dd>
+                  </div>
+                  <div>
+                    <dt>Read time</dt>
+                    <dd>December 10 at noon UTC</dd>
+                  </div>
+                  <div>
+                    <dt>Reproduction</dt>
+                    <dd>
+                      What the portal showed and which statement was actually in
+                      effect
+                    </dd>
+                  </div>
+                </dl>
               </section>
             </div>
           </section>
           <div className="case-frame case-body">
+            <StatementReview />
             <section className="hr-brief">
-              <h2>Why this lands on HR’s desk</h2>
+              <h2>One day off, three views</h2>
               <p>
-                In November, Payroll needed HR to find the right dated record
-                before sending a pay run to Finance. Now QA has two versions of
-                an agent-written change to the leave portal. HR must establish
-                which behavior employees can rely on. If the portal removes a
-                day too early, Alex might cancel plans and HR has to reconstruct
-                the request by hand.
+                In this separate leave-request exercise, Alex asks for one day
+                off, a manager records a decision, and People Operations checks
+                the result. Open the file to compare decision states. The
+                payroll example is separate too.
               </p>
-              <h3>How HR ERP helps review a change</h3>
-              <ol className="framework-strip">
-                <li>
-                  <b>Classify the change</b>
-                  <span>
-                    HR systems starts with what the software change could
-                    affect. The framework assigns a T0–T4 risk tier from the
-                    files it touches and identifies who needs to review it.
-                  </span>
-                </li>
-                <li>
-                  <b>Test the HR rule</b>
-                  <span>
-                    People operations defines when a day counts as used. QA
-                    compares what employees see across decision states in the
-                    same software revision.
-                  </span>
-                </li>
-                <li>
-                  <b>Hand off the evidence</b>
-                  <span>
-                    The HR systems owner gets the revision, state and observed
-                    result. The release approver can request a specific
-                    correction or accept the tested change.
-                  </span>
-                </li>
-              </ol>
+              <details>
+                <summary>How the broader governance review works</summary>
+                <ol className="framework-strip">
+                  <li>
+                    <b>Classify the change</b>
+                    <span>
+                      Use the files touched to identify the risk tier and
+                      reviewer.
+                    </span>
+                  </li>
+                  <li>
+                    <b>Test the HR rule</b>
+                    <span>
+                      Compare what employees see by decision state and revision.
+                    </span>
+                  </li>
+                  <li>
+                    <b>Hand off the evidence</b>
+                    <span>
+                      The release approver receives the tested revision, state
+                      and result.
+                    </span>
+                  </li>
+                </ol>
+              </details>
               <a
                 className="case-action"
                 href={viewLink(false, selection)}

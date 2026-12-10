@@ -4,7 +4,7 @@ import capture from "../../demo/app/leave-evidence.json";
 const base = process.env.DEMO_BASE_PATH ?? "/HR-ERP";
 const origin = process.env.DEMO_ORIGIN ?? "http://127.0.0.1:3109";
 const home = base + "/";
-const title = "Can Alex count on those hours?";
+const title = "Should QA hold the PTO balance update?";
 const inspector = "Trace the leave calculation";
 
 test("the primary case loads from Pages, offers the original release choices and keeps a funded pilot separate", async ({

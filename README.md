@@ -26,6 +26,8 @@ The US and UK filing fixtures publish one net-pay total in minor units. Their wr
 
 The partner export worker checks the filing period in both the artifact row and its body, the recorded payload digest, and the export ID reserved for the tenant and integration before sending. A conflicting retry is rejected before it can enqueue or send a different artifact. The check compares stored identities. Rehashing historic JSONB bodies and external partner acceptance require separate evidence. [Export model](formal/ExportBinding.lean) · [Worker](lib/integrations/vendors/phase-c-handlers.ts)
 
+**Check what Alex sees today.** The PTO reader now excludes statements that are not effective yet. In the [release walkthrough](https://safetymp.github.io/HR-ERP/#statement-review), read a QA packet, make the call and download the evidence note. [Workflow and public comparison](docs/product/pto-effective-statement-review.md).
+
 ### Trace the release evidence
 
 - **Reproduce Alex’s balance.** Choose a revision and request state in the case. The guide compares that selection with a recorded browser run. In the application, the manager’s service records the decision and the employee’s balance reader loads the latest dated balance under a tenant-scoped transaction. [Case inspector](demo/app/leave-inspector.tsx) · [Manager decision](lib/leave/manager-team-time-off-service.ts) · [Employee balance](lib/pto/get-pto-summary.ts)
