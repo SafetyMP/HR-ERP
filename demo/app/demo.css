@@ -598,12 +598,14 @@ select {
   border: 1px solid #155747;
   cursor: pointer;
 }
-.statement-primary {
+.statement-primary,
+.release-case a.statement-primary {
   color: #fff;
   background: #155747;
   font-weight: 650;
 }
-.statement-entry {
+.release-case a.statement-entry {
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   margin-top: 0.65rem;

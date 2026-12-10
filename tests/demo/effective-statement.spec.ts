@@ -3,6 +3,41 @@ import { expect, test } from "@playwright/test";
 
 const base = process.env.DEMO_BASE_PATH ?? "/HR-ERP";
 
+for (const width of [390, 1280]) {
+  test(`the opening PTO action has readable text at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 860 });
+    await page.goto(base + "/");
+    const entry = page.getByRole("link", {
+      name: "Start the PTO regression check",
+    });
+    await expect(entry).toBeVisible();
+    const contrast = await entry.evaluate((e) => {
+      const style = getComputedStyle(e);
+      const luminance = (color: string) => {
+        const channels = color
+          .match(/\d+/g)
+          ?.slice(0, 3)
+          .map((value) => {
+            const srgb = Number(value) / 255;
+            return srgb <= 0.04045
+              ? srgb / 12.92
+              : ((srgb + 0.055) / 1.055) ** 2.4;
+          });
+        if (!channels || channels.length !== 3)
+          throw new Error(`Unexpected color: ${color}`);
+        return (
+          0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+        );
+      };
+      const colors = [luminance(style.color), luminance(style.backgroundColor)];
+      return (Math.max(...colors) + 0.05) / (Math.min(...colors) + 0.05);
+    });
+    expect(contrast).toBeGreaterThanOrEqual(4.5);
+  });
+}
+
 test("People Ops makes a scoped release call and can take away the evidence", async ({
   page,
 }) => {
