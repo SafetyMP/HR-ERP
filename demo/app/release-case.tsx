@@ -12,6 +12,7 @@ import { PayrollClose } from "./payroll-close";
 import { openDesk } from "./payroll-close-model";
 import { LeaveInspector } from "./leave-inspector";
 import { BalanceReplay } from "./balance-replay";
+import { ChangeReview, type Reading } from "./change-review";
 import { StatementReview } from "./statement-review";
 
 const dollars = new Intl.NumberFormat("en-US", {
@@ -205,6 +206,7 @@ export function ReleaseCase({
   view: ReturnType<typeof readView>;
 }) {
   const { technical, selection } = view;
+  const [reading, setReading] = useState<Reading>("early");
   const [desk, setDesk] = useState(openDesk);
   const { revision, status } = selection;
   const [reviewed, setReviewed] = useState<Record<Revision, RequestStatus[]>>({
@@ -324,7 +326,8 @@ export function ReleaseCase({
             </div>
           </section>
           <div className="case-frame case-body">
-            <StatementReview />
+            <StatementReview onHandoff={setReading} />
+            <ChangeReview reading={reading} onReading={setReading} />
             <BalanceReplay />
             <section className="hr-brief">
               <h2>One day off, three views</h2>

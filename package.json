@@ -23,6 +23,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "security:scan": "node scripts/security-scan.mjs",
+    "review:change": "tsx scripts/review-change.ts",
     "governance:lint": "node scripts/governance-lint.mjs diff",
     "governance:lint:strict": "node scripts/governance-lint.mjs diff --strict",
     "governance:plan": "node scripts/governance-lint.mjs plan --json",

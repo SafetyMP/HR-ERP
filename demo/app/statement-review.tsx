@@ -36,7 +36,11 @@ type Answer = "hold" | "pass";
 const quantity = (row: { hours: number } | null) =>
   row ? `${row.hours} h` : "No effective statement";
 
-export function StatementReview() {
+export function StatementReview({
+  onHandoff,
+}: {
+  onHandoff: (reading: "early" | "corrected" | "unsupported") => void;
+}) {
   const [trial, setTrial] = useState<Trial>("future-first");
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -123,6 +127,9 @@ export function StatementReview() {
         </p>
         <p className="case-note">
           This exercise does not approve leave, earn hours, or release software.
+        </p>
+        <p>
+          <a href="#change-review">Plan the QA checks for a change</a>
         </p>
         <p>
           <a href="#balance-replay">Compare three builds at the cutoff</a>
@@ -276,6 +283,22 @@ export function StatementReview() {
                 Try this packet again
               </button>
             </div>
+            <p>
+              <a
+                href="#change-review"
+                onClick={() =>
+                  onHandoff(
+                    trial === "effective"
+                      ? "corrected"
+                      : trial === "future-only"
+                        ? "unsupported"
+                        : "early",
+                  )
+                }
+              >
+                Send this reading to the QA worksheet
+              </a>
+            </p>
             <details>
               <summary>Start with the single regression test</summary>
               <p>

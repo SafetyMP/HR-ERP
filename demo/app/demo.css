@@ -706,3 +706,21 @@ select {
 @media(max-width: 760px) {
   .pto-inputs, .pto-source, .pto-builds { grid-template-columns: minmax(0, 1fr); }
 }
+
+.hr-plan { overflow-wrap: anywhere; }
+.hr-plan select { min-width: 0; background: white; color: var(--ink); }
+.hr-plan .pto-inputs label { min-width: 0; }
+.hr-plan summary { cursor: pointer; font-weight: 600; padding-block: .6rem; min-height: 44px; color: #155747; }
+.hr-plan code { font-size: .9rem; white-space: normal; }
+.hr-plan button { margin-top: .75rem; }
+.hr-decision { padding: 1rem; background: #fff5e9; border-left: .3rem solid #934117; }
+.hr-decision[data-outcome="match"] { background: #e8f3ee; border-color: #286445; }
+.hr-decision dl { display: flex; gap: .75rem 3rem; flex-wrap: wrap; margin-top: .75rem; }
+.hr-decision dt { font-size: .9rem; }
+.hr-decision dd { font-weight: 650; font-variant-numeric: tabular-nums; }
+.hr-plan ol { margin: .5rem 0 1rem; border-bottom: 1px solid #bdcfc9; }
+.hr-plan li { padding: .9rem 0; border-top: 1px solid #bdcfc9; display: grid; grid-template-columns: 2fr 3fr; gap: .6rem 1rem; }
+.hr-plan h3 { font-size: 1.1rem; font-weight: 650; }
+@media (max-width: 760px) {
+  .hr-plan li { grid-template-columns: minmax(0,1fr); }
+}
