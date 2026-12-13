@@ -11,6 +11,7 @@ import {
 import { PayrollClose } from "./payroll-close";
 import { openDesk } from "./payroll-close-model";
 import { LeaveInspector } from "./leave-inspector";
+import { BalanceReplay } from "./balance-replay";
 import { StatementReview } from "./statement-review";
 
 const dollars = new Intl.NumberFormat("en-US", {
@@ -324,6 +325,7 @@ export function ReleaseCase({
           </section>
           <div className="case-frame case-body">
             <StatementReview />
+            <BalanceReplay />
             <section className="hr-brief">
               <h2>One day off, three views</h2>
               <p>

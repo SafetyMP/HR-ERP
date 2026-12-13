@@ -21,6 +21,8 @@ HR ERP is a teaching project for reviewing agent-written changes to a multi-tena
 
 The [statement review](https://safetymp.github.io/HR-ERP/#statement-review) runs without a database or sign-in. Compare two builds against the same records, then try a file with only a future statement. The release approver makes the final call.
 
+[Compare three candidate builds at noon](https://safetymp.github.io/HR-ERP/#balance-replay). A change can display 72 hours while silently using a later statement. Move the clock by a millisecond to see when the date becomes valid. Try two records from the same day and decide when QA needs a query trace. [Replay the exported case](docs/product/pto-effective-statement-review.md#replay-a-synthetic-qa-case) using the same two fields that the portal receives.
+
 Two separate exercises cover the manager’s response to Alex’s eight-hour request and a missing payment instruction at November’s payroll close. The [demo guide](demo/README.md) explains the examples and their tests.
 
 ## Quick start
