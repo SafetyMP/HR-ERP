@@ -1,4 +1,7 @@
-import { existsSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   changes,
@@ -75,4 +78,28 @@ describe("QA change worksheet", () => {
     ).toBeNull();
     expect(reviewExample("pay", "twin").finding.possibleTimes).toHaveLength(2);
   });
+});
+
+it("replays a bounded worksheet and rejects an extra byte or a directory", () => {
+  const dir = mkdtempSync(join(tmpdir(), "hr-review-"));
+  const file = join(dir, "review.json");
+  const replay = (target: string) =>
+    spawnSync(
+      process.execPath,
+      ["--import", "tsx", "scripts/review-change.ts", "--replay", target],
+      { encoding: "utf8" },
+    );
+  try {
+    const data = JSON.stringify(reviewExample("combined", "twin"));
+    const full = data + " ".repeat(32_768 - Buffer.byteLength(data));
+    writeFileSync(file, full);
+    expect(replay(file).status).toBe(0);
+    writeFileSync(file, full + " ");
+    expect(replay(file).stderr).toContain(
+      "Expected a small synthetic review file",
+    );
+    expect(replay(dir).status).not.toBe(0);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

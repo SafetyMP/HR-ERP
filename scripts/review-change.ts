@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync, statSync } from "node:fs";
+import { closeSync, constants, fstatSync, openSync, readSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import {
   changes,
@@ -13,11 +13,32 @@ function hasKey<T extends object>(values: T, key: unknown): key is keyof T {
   return typeof key === "string" && Object.hasOwn(values, key);
 }
 
+// Keep validation and the bounded read on one descriptor, even if the
+// download is replaced. Read one extra byte to detect growth after fstat.
+function readWorksheet(file: string): string {
+  const limit = 32_768;
+  const fd = openSync(file, constants.O_RDONLY | constants.O_NONBLOCK);
+  try {
+    const stat = fstatSync(fd);
+    if (!stat.isFile() || stat.size > limit)
+      throw new Error("Expected a small synthetic review file.");
+    const bytes = Buffer.alloc(limit + 1);
+    let used = 0;
+    while (used < bytes.length) {
+      const count = readSync(fd, bytes, used, bytes.length - used, null);
+      if (count === 0) break;
+      used += count;
+    }
+    if (used !== stat.size)
+      throw new Error("Worksheet size changed. Download the file again.");
+    return bytes.toString("utf8", 0, used);
+  } finally {
+    closeSync(fd);
+  }
+}
+
 function replay(file: string) {
-  const stat = statSync(file);
-  if (!stat.isFile() || stat.size > 32_768)
-    throw new Error("Expected a small synthetic review file.");
-  const packet: unknown = JSON.parse(readFileSync(file, "utf8"));
+  const packet: unknown = JSON.parse(readWorksheet(file));
   if (
     !packet ||
     typeof packet !== "object" ||
