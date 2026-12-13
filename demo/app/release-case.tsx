@@ -275,19 +275,21 @@ export function ReleaseCase({
       <main id="release-main" ref={mainRef} tabIndex={-1}>
         {technical && <LeaveInspector view={view} desk={desk} />}
         <div hidden={technical}>
-          <section className="case-intro">
+          <section className="case-intro" data-case-opening="hr">
             <div className="case-frame case-opening">
               <div className="case-brief">
                 <p className="case-kicker">
-                  People Operations · Fictional release rehearsal
+                  People Operations · Fictional case
                 </p>
-                <h1>Should QA hold the PTO balance update?</h1>
+                <h1>Can Alex trust this leave balance?</h1>
                 <p className="case-deck">
-                  Alex checks the leave portal before asking for a day off. The
-                  release candidate might show hours that are not effective yet.
-                  As People Operations, compare what the build shows with the
-                  statement in force at the captured read time. Give QA one
-                  recommendation it can reproduce.
+                  A coding agent changed how the employee portal selects a paid
+                  time off (PTO) statement. Alex is planning a day off. Counting
+                  future hours too early could leave Alex short.
+                </p>
+                <p className="case-deck mt-3">
+                  You’re the HR reviewer. Check the dates and tell quality
+                  assurance (QA) whether to hold the update.
                 </p>
                 <a
                   className="statement-primary statement-entry"
@@ -300,22 +302,21 @@ export function ReleaseCase({
                 className="case-statement"
                 aria-labelledby="release-stake"
               >
-                <h2 id="release-stake">What QA needs</h2>
+                <h2 id="release-stake">Alex’s portal check</h2>
                 <dl>
                   <div>
-                    <dt>Candidate</dt>
-                    <dd>The build Alex saw</dd>
-                  </div>
-                  <div>
-                    <dt>Read time</dt>
+                    <dt>When Alex looks</dt>
                     <dd>December 10 at noon UTC</dd>
                   </div>
                   <div>
-                    <dt>Reproduction</dt>
+                    <dt>What to compare</dt>
                     <dd>
-                      What the portal showed and which statement was actually in
-                      effect
+                      The displayed hours and the statement in effect then
                     </dd>
+                  </div>
+                  <div>
+                    <dt>What to send QA</dt>
+                    <dd>A note with the build, time and both balances</dd>
                   </div>
                 </dl>
               </section>

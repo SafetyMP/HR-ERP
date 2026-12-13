@@ -2,6 +2,15 @@
 
 The HR systems owner must decide how much review to fund. QA supplies outcome evidence, people operations defines the balance rule, and the existing release approver decides whether the change ships. One fixture makes an employee-visible discrepancy reproducible and keeps the economics open to local measurement. [Case, business sources and evidence provenance](../../../demo/README.md)
 
+## Opening case · Which statement applies?
+
+The first decision concerns what the portal shows when Alex checks a leave balance. The later manager decision concerns a different question. An HR reviewer should be able to identify the risk of counting future hours, open the dated statements, and pass a reproducible note to QA. The release approver retains authority.
+
+1. At phone and desktop widths, show the role, release decision, cutoff and start link on the opening page. The start link fits in the first viewport.
+2. Build A shows 88 hours where the December 10 statement supports 72. Build B uses the statement in effect. A file with only a later statement leaves the current balance unknown.
+
+[Opening and QA handoff tests](../../../tests/demo/effective-statement.spec.ts)
+
 ## Acceptance
 
 1. Both revisions begin with an approved example showing 72 hours. Approving either revision from that example alone yields an incomplete sign-off.

@@ -115,10 +115,9 @@ export function StatementReview() {
           Can this balance go live?
         </h2>
         <p>
-          Alex needs a reliable balance before making plans. A release candidate
-          may show a statement that hasn’t taken effect. Your job is to tell the
-          release approver what Alex would see now, not how much time off Alex
-          may earn later.
+          Start with Build A. Open the packet to see when each statement takes
+          effect. After you make your call, try Build B with the same records
+          and check whether your recommendation changes.
         </p>
         <p className="case-note">
           This exercise does not approve leave, earn hours, or release software.
