@@ -90,6 +90,7 @@ describe("protected branch release gate", () => {
       const result = spawnSync("bash", ["-e"], {
         input: `git() { test "$*" = "rev-parse HEAD" && echo "${sha}"; }\n${check.run}`,
         env: {
+          NODE_ENV: "test",
           GITHUB_EVENT_NAME: event,
           UPSTREAM_SHA: upstream,
           GITHUB_SHA: fallback,
