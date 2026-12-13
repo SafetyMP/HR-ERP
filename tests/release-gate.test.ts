@@ -1,4 +1,7 @@
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
+import { parse } from "yaml";
 import {
   githubClient,
   releaseTarget,
@@ -38,6 +41,67 @@ const jobs = [
 }));
 
 describe("protected branch release gate", () => {
+  it("checks out only literal protected refs and checks the SHA before install", () => {
+    const workflow = parse(
+      readFileSync(".github/workflows/semantic-release.yml", "utf8"),
+    );
+    const steps = workflow.jobs.release.steps;
+    const checkouts = steps.filter((step: { uses?: string }) =>
+      step.uses?.startsWith("actions/checkout@"),
+    );
+    expect(checkouts).toEqual(steps.slice(0, 2));
+    for (const [index, branch] of ["main", "master"].entries()) {
+      const checkout = checkouts[index];
+      expect(checkout.if).toBe(
+        `(github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/${branch}') || ` +
+          `(github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == '${branch}')`,
+      );
+      expect(checkout.with).toEqual({
+        ref: `refs/heads/${branch}`,
+        "fetch-depth": 0,
+        "persist-credentials": false,
+      });
+    }
+    expect(steps[2].env).toEqual({
+      UPSTREAM_SHA: "${{ github.event.workflow_run.head_sha }}",
+    });
+    expect(steps[3].uses).toMatch(/^actions\/setup-node@/);
+    expect(steps[4].run).toBe("npm ci --ignore-scripts");
+  });
+
+  it("requires the upstream SHA even if HEAD matches the default branch", () => {
+    const workflow = parse(
+      readFileSync(".github/workflows/semantic-release.yml", "utf8"),
+    );
+    const check = workflow.jobs.release.steps[2];
+    expect(check.if).toBeUndefined();
+    expect(check["continue-on-error"]).toBeUndefined();
+    const other = "b".repeat(40);
+    for (const [event, upstream, fallback, expected] of [
+      ["workflow_run", sha, other, 0],
+      ["workflow_run", other, sha, 1],
+      ["workflow_run", "", sha, 1],
+      ["workflow_dispatch", "", sha, 0],
+      ["workflow_dispatch", sha, other, 1],
+      ["workflow_dispatch", sha, "", 1],
+      ["pull_request", sha, sha, 1],
+    ] as const) {
+      // Run the actual pre-install step with a fixed checkout and synthetic event.
+      const result = spawnSync("bash", ["-e"], {
+        input: `git() { test "$*" = "rev-parse HEAD" && echo "${sha}"; }\n${check.run}`,
+        env: {
+          NODE_ENV: "test",
+          GITHUB_EVENT_NAME: event,
+          UPSTREAM_SHA: upstream,
+          GITHUB_SHA: fallback,
+        },
+      });
+      expect(result.status, `${event} with upstream SHA "${upstream}"`).toBe(
+        expected,
+      );
+    }
+  });
+
   it("accepts only explicit upstream identity fields and retains their trust checks", () => {
     const env = {
       GITHUB_EVENT_NAME: "workflow_run",
