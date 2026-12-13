@@ -59,14 +59,18 @@ test("the primary case loads from Pages, offers the original release choices and
     .getByRole("link", { name: "Inspect this balance calculation" })
     .click();
   await expect(page.getByRole("heading", { name: inspector })).toBeVisible();
-  await expect(page.getByRole("combobox")).toHaveValue("A-pending");
+  await expect(
+    page.getByRole("combobox", { name: "Recorded browser run" }),
+  ).toHaveValue("A-pending");
   await expect(page.locator(".trace-receipt")).toContainText(
     "8-hour shortfall",
   );
   await page.screenshot({
     path: "artifacts/navigation-redesign/leave-trace-desktop.png",
   });
-  await page.getByRole("combobox").selectOption("B-pending");
+  await page
+    .getByRole("combobox", { name: "Recorded browser run" })
+    .selectOption("B-pending");
   await expect(page.locator(".trace-receipt")).toContainText(
     "Different review conditions",
   );
@@ -101,16 +105,22 @@ test("the six archived observations reconcile with the selected model; bookmarks
     await page
       .getByRole("link", { name: "Inspect this balance calculation" })
       .click();
-    await expect(page.getByRole("combobox")).toHaveValue(run.id);
+    await expect(
+      page.getByRole("combobox", { name: "Recorded browser run" }),
+    ).toHaveValue(run.id);
     await expect(page.locator(".trace-receipt dd")).toHaveText([
       run.openingHours + " h",
       run.expectedHours + " h",
       run.displayedHours + " h",
     ]);
   }
-  await page.getByRole("combobox").selectOption("A-declined");
+  await page
+    .getByRole("combobox", { name: "Recorded browser run" })
+    .selectOption("A-declined");
   await page.reload();
-  await expect(page.getByRole("combobox")).toHaveValue("A-declined");
+  await expect(
+    page.getByRole("combobox", { name: "Recorded browser run" }),
+  ).toHaveValue("A-declined");
   await expect(page.locator(".case-guide")).toContainText("80 h displayed");
   await expect(page.locator(".trace-receipt")).toContainText(
     "Different review conditions",
@@ -121,7 +131,9 @@ test("the six archived observations reconcile with the selected model; bookmarks
   await expect(page.getByRole("radio", { name: "Revision B" })).toBeChecked();
   await expect(page.getByRole("radio", { name: "Declined" })).toBeChecked();
   await page.goBack();
-  await expect(page.getByRole("combobox")).toHaveValue("A-declined");
+  await expect(
+    page.getByRole("combobox", { name: "Recorded browser run" }),
+  ).toHaveValue("A-declined");
 });
 
 test("history keeps recommendations with the reviewed revision, state and evidence set", async ({
@@ -165,7 +177,9 @@ test("phone opens both current views and retired workspace bookmarks resolve to 
   await page
     .getByRole("link", { name: "Inspect this balance calculation" })
     .click();
-  await expect(page.getByRole("combobox")).toHaveValue("A-declined");
+  await expect(
+    page.getByRole("combobox", { name: "Recorded browser run" }),
+  ).toHaveValue("A-declined");
   expect(await fits()).toBe(true);
   await page.screenshot({
     path: "artifacts/navigation-redesign/leave-trace-mobile.png",

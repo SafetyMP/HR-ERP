@@ -2,7 +2,9 @@
 
 [Open the case](https://safetymp.github.io/HR-ERP/). Before Alex plans a day off, check whether the employee portal uses the leave statement in effect at noon UTC on December 10. Compare the two builds on the same records, then try a packet with only a future statement. Download your evidence for QA. A passing balance check leaves the release decision with the approver.
 
-The second exercise follows Alex’s eight-hour request for December 14. Open the leave file, compare revisions A and B, then record a hold or sign-off against the request states you inspected. A separate November payroll exercise includes the register, dated source records, targeted retry and Finance handoff. All three exercises use fictional records.
+[Compare three builds](https://safetymp.github.io/HR-ERP/#balance-replay) on the same statement history. Switch between dates, two identical readings on one day and a first zero balance. Shift the read time across noon, then export one synthetic case for QA. The [replay guide](../docs/product/pto-effective-statement-review.md#replay-a-synthetic-qa-case) explains what QA can infer from hours and a date.
+
+A separate exercise follows Alex’s eight-hour request for December 14. Open the leave file, compare revisions A and B, then record a hold or sign-off against the request states you inspected. A separate November payroll exercise includes the register, dated source records, targeted retry and Finance handoff. All exercises use fictional records.
 
 ## Framework and technical guide
 

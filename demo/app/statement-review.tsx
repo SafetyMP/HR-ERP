@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { latestEffectiveStatement } from "../../lib/pto/effective-statement";
+import { balanceRead, checkPtoRead } from "../../lib/qa/pto-release-check";
 
 const cutoff = new Date("2026-12-10T12:00:00.000Z");
 const current = { id: "PTO-1210", asOfDate: cutoff, hours: 72 };
@@ -44,10 +44,12 @@ export function StatementReview() {
   const question = useRef<HTMLHeadingElement>(null);
   const outcome = useRef<HTMLHeadingElement>(null);
   const packet = trials[trial];
-  const expected = latestEffectiveStatement(packet.rows, cutoff);
-  const agrees =
-    packet.observed.id === expected?.id &&
-    packet.observed.hours === expected?.hours;
+  const check = checkPtoRead(packet.rows, cutoff, balanceRead(packet.observed));
+  const expected =
+    check.expected.balanceHours === null
+      ? null
+      : { hours: check.expected.balanceHours };
+  const agrees = check.result === "match";
   const title = agrees ? "This balance check passes" : "Hold this build for QA";
   const owner = agrees ? "Release approver" : "QA release reviewer";
   const next = agrees
@@ -69,8 +71,8 @@ export function StatementReview() {
       `Candidate: Build ${packet.build}`,
       `Fixture state: ${packet.state}`,
       `Read cutoff: ${cutoff.toISOString()}`,
-      `Observed: ${quantity(packet.observed)} · ${packet.observed.id} · ${packet.observed.asOfDate.toISOString()}`,
-      `Expected: ${quantity(expected)}${expected ? ` · ${expected.id} · ${expected.asOfDate.toISOString()}` : " — absence is not zero hours"}`,
+      `Observed: ${quantity(packet.observed)} · ${check.observed.balanceAsOfDate}`,
+      `Expected: ${quantity(expected)}${expected ? ` · ${check.expected.balanceAsOfDate}` : " — absence is not zero hours"}`,
       `People Operations recommendation: ${title}.`,
       `Next owner: ${owner}. ${next}`,
       "Not a release approval or leave decision. No employee record was changed.",
@@ -122,6 +124,9 @@ export function StatementReview() {
         <p className="case-note">
           This exercise does not approve leave, earn hours, or release software.
         </p>
+        <p>
+          <a href="#balance-replay">Compare three builds at the cutoff</a>
+        </p>
       </header>
       <div className="statement-desk">
         <ol className="statement-steps" aria-label="Release review steps">
@@ -154,7 +159,8 @@ export function StatementReview() {
         <p className="statement-capture">
           <b>Dec 10 · 12:00 UTC</b>
           <span>
-            Build {packet.build} shows Alex {quantity(packet.observed)}.
+            Build {packet.build} shows Alex {quantity(packet.observed)} as of{" "}
+            {check.observed.balanceAsOfDate}.
           </span>
         </p>
         <button
