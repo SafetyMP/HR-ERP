@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
+import { parse } from "yaml";
 import {
   githubClient,
   releaseTarget,
@@ -38,6 +40,35 @@ const jobs = [
 }));
 
 describe("protected branch release gate", () => {
+  it("checks out only literal protected refs and checks the SHA before install", () => {
+    const workflow = parse(
+      readFileSync(".github/workflows/semantic-release.yml", "utf8"),
+    );
+    const steps = workflow.jobs.release.steps;
+    const checkouts = steps.filter((step: { uses?: string }) =>
+      step.uses?.startsWith("actions/checkout@"),
+    );
+    expect(checkouts).toEqual(steps.slice(0, 2));
+    for (const [index, branch] of ["main", "master"].entries()) {
+      const checkout = checkouts[index];
+      expect(checkout.if).toBe(
+        `(github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/${branch}') || ` +
+          `(github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == '${branch}')`,
+      );
+      expect(checkout.with).toEqual({
+        ref: `refs/heads/${branch}`,
+        "fetch-depth": 0,
+        "persist-credentials": false,
+      });
+    }
+    expect(steps[2]).toMatchObject({
+      env: {
+        TESTED_SHA: "${{ github.event.workflow_run.head_sha || github.sha }}",
+      },
+      run: 'test "$(git rev-parse HEAD)" = "$TESTED_SHA"',
+    });
+  });
+
   it("accepts only explicit upstream identity fields and retains their trust checks", () => {
     const env = {
       GITHUB_EVENT_NAME: "workflow_run",
