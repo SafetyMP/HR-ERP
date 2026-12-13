@@ -10,11 +10,13 @@ Production images must be **minimal** (reduced attack surface), **portable** acr
 
 Innovation posture already limits **Wasm** to sandboxed, non-authoritative use (see [`docs/architecture/03-wasm-rust-adoption-triggers.md`](../../../docs/architecture/03-wasm-rust-adoption-triggers.md)); packaging must not weaken that boundary.
 
-## Base image update · 13 December 2026
+## Runtime update · 13 December 2026
 
-The [Distroless project](https://github.com/GoogleContainerTools/distroless#what-images-are-available) now maintains its Node 22 images on Debian 13. The original Debian 12 Node image no longer receives updates. The [Dockerfile](../../../Dockerfile) moves both stages together to preserve glibc compatibility. It pins the multi-platform indexes for `node:22-trixie-slim` and `gcr.io/distroless/nodejs22-debian13:nonroot`.
+This update supersedes the Debian 12 and Debian 13 runtime choices in decision 1. The [Dockerfile](../../../Dockerfile) pins the multi-platform indexes for the official Node 22 Trixie builder and [Chainguard glibc-dynamic](https://images.chainguard.dev/directory/image/glibc-dynamic/overview). The latter supplies glibc and libstdc++ without a shell or package manager. Run the standalone server as UID and GID 65532. The other requirements below still apply.
 
-The builder generates the Prisma client during `npm run build`. Next.js traces the runtime dependencies, including the PostgreSQL query compiler. Keep development tools in the builder and supply database and authentication settings only at runtime. Verify the standalone server and its Prisma imports when updating either pin. The nonroot, signing, multi-architecture and attestation requirements below remain in effect.
+The Debian 13 runtime had outstanding OS advisories with no fixed package versions in the scan. The replacement changes the OS packages while keeping the builder’s Node executable. Retain Wolfi’s APK records and check Node separately because the official binary comes from a tarball. Its license, SHA-256 and bundled library versions live under `/usr/local/share/doc/node/`. Review both pins for updates and compare the Node checksum with the corresponding official release for each architecture.
+
+The builder generates the Prisma client during `npm run build`. Next.js traces the runtime dependencies, including the PostgreSQL query compiler. Keep development tools in the builder and supply database and authentication settings only at runtime. When either pin changes, test the standalone server, Prisma imports and native dependencies on both architectures.
 
 ## Original decision
 
@@ -30,20 +32,20 @@ The builder generates the Prisma client during `npm run build`. Next.js traces t
 
 **Positive:** Smaller effective attack surface on the runtime, consistent cross-arch pulls, registry-verifiable SBOM/provenance, Cosign verification for admission controllers and SecOps.
 
-**Negative / trade-offs:** Multi-arch builds consume more CI time; distroless complicates ad hoc `docker exec` debugging (use debug images or local dev Compose only); Prisma/OpenSSL compatibility must stay aligned with Debian 12.
+**Negative / trade-offs:** Multi-arch builds consume more CI time. Use a debug image or local Compose for shell access. The runtime lacks OS timezone data. Use UTC for native code and Node’s bundled ICU for named time zones.
 
 **Operational:** Operators verify images with Cosign before deploy; cluster policy can require signed digests. Local dev remains **`docker compose`** and **`npm run dev`**; Compose service images are not required to be distroless.
 
 ## Alternatives considered
 
 1. **Keep Alpine final stage** — rejected: conflicts with “no package manager / minimal attack surface” goal; musl also complicates alignment if switching to glibc-based distroless.
-2. **Chainguard / Wolfi images** — viable later; Google distroless is chosen for broad familiarity and Node 22 alignment.
+2. **Chainguard / Wolfi images** — adopted in the runtime update. Copying Node from the builder keeps its patch level independent of Wolfi’s Node package.
 3. **Separate SBOM tool (Syft) only** — deferred; Buildx SBOM + provenance covers the primary registry-native path; Syft can be added if SPDX/CycloneDX files must be archived as CI artifacts.
 
 ## Implementation notes
 
 - App image: root [`Dockerfile`](../../../Dockerfile).
-- Publish workflow: [`.github/workflows/publish-ghcr.yml`](../../../.github/workflows/publish-ghcr.yml) (triggered by published GitHub Releases from [`.github/workflows/semantic-release.yml`](../../../.github/workflows/semantic-release.yml)).
+- Publish workflow: [`.github/workflows/publish-ghcr.yml`](../../../.github/workflows/publish-ghcr.yml) (called by [`.github/workflows/semantic-release.yml`](../../../.github/workflows/semantic-release.yml) after a release or dispatched manually for a verified release).
 - Compose overlay for local/GHCR pulls: [`docker/compose.app.yml`](../../../docker/compose.app.yml).
 - Python CI pins: [`services/pipelines/requirements-ci.txt`](../../../services/pipelines/requirements-ci.txt).
 - **Cosign verify** — use the **`sha256:DIGEST`** of the pushed manifest (from the workflow log, GHCR UI, or `docker buildx imagetools inspect`). Adjust `OWNER/REPO` to the lower-case `github.repository` slug:
@@ -54,7 +56,7 @@ cosign verify "ghcr.io/OWNER/REPO@sha256:DIGEST" \
   --certificate-oidc-issuer-regexp '^https://token.actions.githubusercontent.com$'
 ```
 
-Releases (`refs/tags/...`) and **`workflow_dispatch`** builds both match `publish-ghcr.yml@.*`; tightening the regexp is optional once your org standardizes refs.
+Verify the signing identity and protected branch for the release or manual run before deployment.
 
 - **Follow-up:** Containerize [`workers/outbox-publisher/`](../../../workers/outbox-publisher/) with a **distroless Node** (or **static binary**) image; production entry should run **`node`** on a compiled/bundled file, not `tsx`.
 
