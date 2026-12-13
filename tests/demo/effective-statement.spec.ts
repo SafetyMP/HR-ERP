@@ -12,7 +12,13 @@ for (const width of [390, 1280]) {
     const entry = page.getByRole("link", {
       name: "Start the PTO regression check",
     });
+    const opening = page.locator('[data-case-opening="hr"]');
+    await expect(opening).toContainText("You’re the HR reviewer");
+    await expect(opening).toContainText("paid time off (PTO)");
+    await expect(opening).toContainText("December 10 at noon UTC");
+    await expect(opening).toContainText("whether to hold the update");
     await expect(entry).toBeVisible();
+    await expect(entry).toBeInViewport({ ratio: 1 });
     const contrast = await entry.evaluate((e) => {
       const style = getComputedStyle(e);
       const luminance = (color: string) => {
@@ -54,7 +60,7 @@ test("People Ops makes a scoped release call and can take away the evidence", as
   });
   await page.goto(base + "/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Should QA hold the PTO balance update?",
+    "Can Alex trust this leave balance?",
   );
   await expect(
     page.getByText("Reopen the November payroll handoff", { exact: true }),

@@ -1,5 +1,9 @@
 # HR ERP
 
+**Can Alex trust the leave balance in the employee portal?** A coding agent has changed how the portal picks a paid time off statement. Alex wants to plan a day off. If the portal counts future hours too early, employees could make plans around time they cannot yet use.
+
+[**Take the People Operations role**](https://safetymp.github.io/HR-ERP/) and compare what Alex sees at noon on December 10 with the dated statements. Decide whether to hold the update or pass this check, then download a note that quality assurance (QA) can use to reproduce your finding.
+
 [![License](https://badgen.net/badge/license/Apache%202.0/blue)](./LICENSE)
 [![Node.js](https://badgen.net/badge/node.js/22/339933)](https://nodejs.org/)
 [![Quality gate](https://github.com/SafetyMP/HR-ERP/actions/workflows/quality-gate.yml/badge.svg?event=pull_request)](https://github.com/SafetyMP/HR-ERP/actions/workflows/quality-gate.yml)
@@ -11,13 +15,13 @@ HR ERP is a teaching project for reviewing agent-written changes to a multi-tena
 
 **Use synthetic data only.** This scaffold is unsuitable for production HR records, payroll processing or legal advice.
 
-**[Try the leave case](https://safetymp.github.io/HR-ERP/)** · [Quick start](#quick-start) · [Documentation](docs/README.md) · [Codebase map](docs/architecture/codebase.md) · [Releases](https://github.com/SafetyMP/HR-ERP/releases)
+[Quick start](#quick-start) · [Documentation](docs/README.md) · [Codebase map](docs/architecture/codebase.md) · [Releases](https://github.com/SafetyMP/HR-ERP/releases)
 
 ## Demo
 
-Alex asks for eight hours off. Compare the balance shown by two revisions of the employee portal, check what the manager decided, and give the release approver a reproducible result. The [browser walkthrough](https://safetymp.github.io/HR-ERP/) uses synthetic observations and runs without a database or sign-in.
+The [statement review](https://safetymp.github.io/HR-ERP/#statement-review) runs without a database or sign-in. Compare two builds against the same records, then try a file with only a future statement. The release approver makes the final call.
 
-Try the [statement review](https://safetymp.github.io/HR-ERP/#statement-review) to check which balance applies today, or follow a missing payment instruction through November’s payroll close. The [demo guide](demo/README.md) explains the examples and their tests.
+Two separate exercises cover the manager’s response to Alex’s eight-hour request and a missing payment instruction at November’s payroll close. The [demo guide](demo/README.md) explains the examples and their tests.
 
 ## Quick start
 

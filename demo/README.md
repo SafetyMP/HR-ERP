@@ -1,6 +1,8 @@
 # A day off and the HR service desk
 
-Alex asks for eight hours of leave for December 14. People Operations needs to know whether the employee portal agrees with the manager’s decision. Open the leave file, compare revisions A and B, then record a hold or sign-off against the states you inspected. A separate November payroll exercise brings back the register, dated source records, targeted retry and Finance handoff from the earlier close desk. Both are synthetic cases. [Open the case](https://safetymp.github.io/HR-ERP/).
+[Open the case](https://safetymp.github.io/HR-ERP/). Before Alex plans a day off, check whether the employee portal uses the leave statement in effect at noon UTC on December 10. Compare the two builds on the same records, then try a packet with only a future statement. Download your evidence for QA. A passing balance check leaves the release decision with the approver.
+
+The second exercise follows Alex’s eight-hour request for December 14. Open the leave file, compare revisions A and B, then record a hold or sign-off against the request states you inspected. A separate November payroll exercise includes the register, dated source records, targeted retry and Finance handoff. All three exercises use fictional records.
 
 ## Framework and technical guide
 
