@@ -10,7 +10,13 @@ Production images must be **minimal** (reduced attack surface), **portable** acr
 
 Innovation posture already limits **Wasm** to sandboxed, non-authoritative use (see [`docs/architecture/03-wasm-rust-adoption-triggers.md`](../../../docs/architecture/03-wasm-rust-adoption-triggers.md)); packaging must not weaken that boundary.
 
-## Decision
+## Base image update · 13 December 2026
+
+The [Distroless project](https://github.com/GoogleContainerTools/distroless#what-images-are-available) now maintains its Node 22 images on Debian 13. The original Debian 12 Node image no longer receives updates. The [Dockerfile](../../../Dockerfile) moves both stages together to preserve glibc compatibility. It pins the multi-platform indexes for `node:22-trixie-slim` and `gcr.io/distroless/nodejs22-debian13:nonroot`.
+
+The builder generates the Prisma client during `npm run build`. Next.js traces the runtime dependencies, including the PostgreSQL query compiler. Keep development tools in the builder and supply database and authentication settings only at runtime. Verify the standalone server and its Prisma imports when updating either pin. The nonroot, signing, multi-architecture and attestation requirements below remain in effect.
+
+## Original decision
 
 1. **Production runtime:** The Next.js release image **final stage** uses **Google distroless Node** (`gcr.io/distroless/nodejs22-debian12`, **`nonroot`** variant): no shell, no `apt`/`apk`, no build toolchain. **Build stages** use **Debian Bookworm / glibc** (`node:22-bookworm-slim`) so Prisma native engines and OpenSSL align with the distroless Debian 12 runtime.
 2. **Multi-architecture OCI:** Published images are **multi-platform manifest lists** with at least **`linux/amd64`** and **`linux/arm64`**, published under a **single tag** (Buildx).

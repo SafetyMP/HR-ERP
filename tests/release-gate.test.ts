@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  RELEASE_CHECKS,
   githubClient,
   releaseTarget,
   releaseTargetFromEnvironment,
@@ -22,7 +21,16 @@ const run = {
   status: "completed",
   conclusion: "success",
 };
-const jobs = RELEASE_CHECKS.map((name: string) => ({
+// Use GitHub's actual job labels independently of the validator's required list.
+const jobs = [
+  "ci / web",
+  "ci / container",
+  "ci / python-pipelines",
+  "qa / vitest-shard (1)",
+  "qa / vitest-shard (2)",
+  "qa / integration",
+  "qa / e2e",
+].map((name) => ({
   name,
   head_sha: sha,
   status: "completed",
@@ -130,46 +138,64 @@ describe("protected branch release gate", () => {
     ).toThrow();
   });
 
-  it("allows a protected-branch manual target but rejects feature branches and tag refs", () => {
-    expect(
-      releaseTarget(
-        "workflow_dispatch",
-        {},
-        repository,
-        "refs/heads/main",
-        sha,
-      ),
-    ).toEqual(target);
-    for (const ref of ["refs/heads/feature", "refs/tags/v1.0.0"]) {
+  it("allows manual releases only from full protected branch refs", () => {
+    for (const branch of ["main", "master"]) {
+      expect(
+        releaseTarget(
+          "workflow_dispatch",
+          {},
+          repository,
+          `refs/heads/${branch}`,
+          sha,
+        ),
+      ).toEqual({ repository, branch, sha });
+    }
+    for (const ref of [
+      "refs/heads/feature",
+      "refs/tags/v1.0.0",
+      "main",
+      "master",
+    ]) {
       expect(() =>
         releaseTarget("workflow_dispatch", {}, repository, ref, sha),
       ).toThrow();
     }
   });
 
-  it("requires all six successful jobs on the current exact SHA", () => {
+  it("requires the current protected branch head", () => {
     expect(() => validateReleaseGate(target, sha, run, jobs)).not.toThrow();
     expect(() =>
       validateReleaseGate(target, "b".repeat(40), run, jobs),
     ).toThrow(/no longer/);
-    expect(() => validateReleaseGate(target, sha, run, jobs.slice(1))).toThrow(
-      /check did not pass/,
-    );
-    for (const conclusion of ["failure", "skipped", "cancelled", "neutral"]) {
-      expect(() =>
-        validateReleaseGate(target, sha, run, [
-          { ...jobs[0], conclusion },
-          ...jobs.slice(1),
-        ]),
-      ).toThrow(/check did not pass/);
-    }
-    expect(() =>
-      validateReleaseGate(target, sha, run, [
-        { ...jobs[0], head_sha: "b".repeat(40) },
-        ...jobs.slice(1),
-      ]),
-    ).toThrow(/check did not pass/);
   });
+
+  it.each(jobs)(
+    "requires exactly one successful $name job for the tested SHA",
+    (job) => {
+      const others = jobs.filter(({ name }) => name !== job.name);
+      const error = `Release check did not pass: ${job.name}`;
+      expect(() => validateReleaseGate(target, sha, run, others)).toThrow(
+        error,
+      );
+      expect(() =>
+        validateReleaseGate(target, sha, run, [...jobs, job]),
+      ).toThrow(error);
+      for (const change of [
+        { head_sha: "b".repeat(40) },
+        { status: "in_progress" },
+        ...["failure", "skipped", "cancelled", "neutral"].map((conclusion) => ({
+          conclusion,
+        })),
+      ]) {
+        expect(() =>
+          validateReleaseGate(target, sha, run, [
+            ...others,
+            { ...job, ...change },
+          ]),
+        ).toThrow(error);
+      }
+    },
+  );
 
   it("rejects a successful lookalike workflow or still-running rerun", () => {
     expect(() =>
@@ -206,7 +232,7 @@ describe("protected branch release gate", () => {
       if (path.includes("/runs?")) return { workflow_runs: [run] };
       return {
         jobs: path.endsWith("page=1") ? jobs.slice(0, 3) : jobs.slice(3),
-        total_count: 6,
+        total_count: jobs.length,
       };
     };
     await expect(verifyReleaseGate(target, get)).resolves.toEqual(run);

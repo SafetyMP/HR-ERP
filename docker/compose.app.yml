@@ -13,12 +13,13 @@
 services:
   app:
     build:
-      context: ..
+      # Compose resolves overrides from the first file, docker-compose.yml at the repo root.
+      context: .
       dockerfile: Dockerfile
     image: ${HR_ERP_IMAGE:-hr-erp-app:local}
     restart: unless-stopped
     ports:
-      - "${HR_ERP_APP_PORT:-3000}:3000"
+      - "127.0.0.1:${HR_ERP_APP_PORT:-3000}:3000"
     environment:
       DATABASE_URL: ${DATABASE_URL:-postgresql://hr_erp:hr_erp_dev_password@postgres:5432/hr_erp?schema=public}
       JWT_SECRET: ${JWT_SECRET:-docker-dev-jwt-secret-change-me-32chars-minimum-xx}

@@ -27,3 +27,34 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+  - package-ecosystem: npm
+    directory: /packages/payroll-calc
+    # The root workspace job owns package.json changes. This lock is separate.
+    versioning-strategy: lockfile-only
+    open-pull-requests-limit: 1
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directories:
+      - /services/ml-serving
+      - /services/pipelines
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+
+  - package-ecosystem: terraform
+    directory: /deploy/terraform/modules/hr-erp-app
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1

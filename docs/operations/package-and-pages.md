@@ -4,8 +4,8 @@ The full application is a self-hosted source/container package. GitHub Pages is 
 
 ## Release sequence
 
-1. Changes reach `main` through a pull request and the six required CI/QA checks. Branch protection and rulesets remain in force.
-2. `Main validation and demo` repeats the six checks on the merged commit. Only then does it call the reusable Pages workflow to build and test `demo/out`, record the commit in `release.json`, and upload that exact directory.
+1. Changes reach `main` through a pull request subject to the repository's required checks, branch protection and rulesets.
+2. `Main validation and demo` runs seven CI/QA jobs on the merged commit, including a container build and HTTP smoke test. Only then does it call the reusable Pages workflow to build and test `demo/out`, record the commit in `release.json`, and upload that exact directory.
 3. The deploy job refuses an obsolete main commit, then publishes the uploaded artifact with GitHub's Pages actions. The hosted verification job checks `release.json` and runs the four browser scenarios against the deployed URL. A failed live check fails the workflow; inspect it before claiming delivery.
 4. Semantic release follows successful main validation. It creates a tag and GitHub Release on the tested commit, using `GITHUB_TOKEN`. It does not create a version-bump commit, change branch protection, or need a bypass identity. Tags and release notes are the version authority; tracked package manifests remain unchanged.
 5. The release workflow calls container publishing explicitly for the released commit. GitHub source archives and signed GHCR containers are the distribution packages. No npm registry publication is configured.
@@ -26,4 +26,4 @@ The reusable workflow builds assets under the repository path and takes the live
 
 Use a reviewed revert PR to restore application or demo code. Do not force-push main, weaken required checks, move an existing release tag, or replay an obsolete Pages artifact over a newer release. Inspect the failed workflow and re-run only the relevant failed jobs where possible. Container publishing can be retried for the immutable release tag without creating another release version.
 
-After a change, verify the exact main SHA, all six CI/QA jobs, the Pages deployment and hosted browser checks, the release tag, and the container build/signature result. Compare the live `release.json` commit with main. Snapshot branch protection and rulesets before and after infrastructure repairs to establish that they did not change.
+After a change, verify the exact main SHA, all seven CI/QA jobs, the Pages deployment and hosted browser checks, the release tag, and the container build/signature result. Compare the live `release.json` commit with main. Snapshot branch protection and rulesets before and after infrastructure repairs to establish that they did not change.

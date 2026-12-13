@@ -19,7 +19,7 @@ Select **these checks** via the picker after one clean run on `main` (exact labe
 
 ### From **`Quality gate`**
 
-Triggered on PRs (`pull_request`). Require **all**:
+Triggered on PRs (`pull_request`). The `main` ruleset requires the six checks listed below. The workflow also runs `ci / container`, which the release validator requires on the merged commit.
 
 - **`ci`** (parent) **or**, if GitHub flattens the graph, select every child reusable job emitted by [.github/workflows/reusable-ci.yml](../../.github/workflows/reusable-ci.yml):
 
@@ -46,7 +46,7 @@ If GitHub ever omits aggregated parents and only exposes leaf nodes, requiring *
 
 [`.github/workflows/semantic-release.yml`](../../.github/workflows/semantic-release.yml) runs after a successful **Main validation and demo** push run from this repository. Manual dispatch is limited to `main`/`master` and must pass the same exact-commit gate.
 
-The release validator requires the current protected branch head, the successful upstream run, and all six successful CI/QA jobs for that SHA. It rejects stale heads, failed or incomplete reruns, skipped checks, other workflows, fork runs, and pull request runs. Semantic-release attaches that tested commit to a local branch so its internal fetch cannot replace a detached checkout with newer code.
+The release validator requires a successful upstream run on the current protected branch head. All seven CI/QA jobs, including the `ci / container` image build and smoke test, must each report success exactly once for that SHA. The validator rejects stale heads, failed or incomplete reruns, skipped checks, other workflows, fork runs, and pull request runs. Semantic-release attaches that tested commit to a local branch so its internal fetch cannot replace a detached checkout with newer code.
 
 Releases use the short-lived repository **`GITHUB_TOKEN`**. The active configuration creates a Git tag and GitHub Release on the tested commit; it makes **no version-bump commit or remote branch update**. The tracked `package.json` version and historical `CHANGELOG.md` are not updated automatically. GitHub Releases and container version/revision labels identify published versions. This private application is not published to npm.
 
