@@ -14,8 +14,8 @@
 | --- | --- | --- | --- | --- | ---: | --- | --- |
 | 1 | View current earnings statement | Employee | Home signed in | Heading “Current earnings statement” visible | **10,000** | [001](./feature-briefs/001-employee-paystub-self-service.md) | `paystub-feature-001` |
 | 2 | See today’s clock status | Employee | Home signed in | Clocked-in / not clocked-in / no punches copy | **30,000** | [002](./feature-briefs/002-time-attendance-self-service.md) | `time-attendance-feature-002` |
-| 3 | View PTO balance + recorded time off | Employee | Home signed in | “Your PTO” + balance + recorded list | **30,000** | [005](./feature-briefs/005-pto-balance-and-recorded-time-off.md) | `pto-feature-005` |
-| 4 | Review profile sections | Employee | Home signed in | Identity, mailing, emergency headings | **90,000** | [004](./feature-briefs/004-employee-profile-self-service.md) | `profile-feature-004` |
+| 3 | View PTO balance + recorded time off | Employee | Home signed in | “Your PTO” + balance + recorded list | **30,000** | [005](./feature-briefs/005-pto-leave-self-service.md) | `pto-feature-005` |
+| 4 | Review profile sections | Employee | Home signed in | Identity, mailing, emergency headings | **90,000** | [004](./feature-briefs/004-core-hr-employee-profile-self-service.md) | `profile-feature-004` |
 | 5 | View benefits enrollments | Employee | Home signed in | “Your enrollments” + plan row or empty state | **45,000** | [003](./feature-briefs/003-benefits-enrollment-summary.md) | `benefits-feature-003` |
 | 6 | Submit election change intent | Employee | `/employee/benefits` | Confirmation with request id or timestamp | **45,000** | [026](./feature-briefs/026-benefits-election-change-intent.md) | `benefits-election-change-friction` |
 

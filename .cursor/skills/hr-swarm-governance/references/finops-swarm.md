@@ -38,5 +38,5 @@ infra flag: none/spot-serverless-review ___ | ADR0001 N/A (agent-only) ___
 
 ## References
 
-- [swarm-multiagent-rerun-checklist.md](../../../specs/templates/swarm-multiagent-rerun-checklist.md)
-- [ADR 0001 — SLM-first inference routing](../../../docs/architecture/adrs/0001-slm-first-inference-routing.md)
+- [swarm-multiagent-rerun-checklist.md](../../../../specs/templates/swarm-multiagent-rerun-checklist.md)
+- [ADR 0001 — SLM-first inference routing](../../../../docs/architecture/adrs/0001-slm-first-inference-routing.md)

@@ -4,7 +4,7 @@
 **Denominator:** 8 numbered UAC  
 **Result:** **8 / 8 Met** (engineering + E2E smoke)
 
-Evidence: [`hr-payroll-period-client.tsx`](../../src/app/hr/payroll-runs/[periodId]/hr-payroll-period-client.tsx), `tests/e2e/partner-filing-feature-028.spec.ts`.
+Evidence: [`hr-payroll-period-client.tsx`](../../../src/app/hr/payroll-runs/[periodId]/hr-payroll-period-client.tsx), `tests/e2e/partner-filing-feature-028.spec.ts`.
 
 ---
 

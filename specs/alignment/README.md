@@ -23,7 +23,7 @@ When Architecture, Security, Integrations, QA, or Legal-process guidance **confl
 
 **Orchestrator** keeps `specs/alignment/decisions/` the single source for phase topology and governance ADRs ([0010](decisions/0010-agent-risk-tier-governance.md), [0011](decisions/0011-function-lane-orchestration.md)). **Step 1 — PO gate** via `@hr-product-gate`; then **function-lane DAG** per [`.cursor/rules/orchestrator-hr-erp.mdc`](../../.cursor/rules/orchestrator-hr-erp.mdc) (not a linear Arch→Legal→Impl waterfall).
 
-**Competitive / operate TCO:** [Competitive analysis & roadmap](../competitive-analysis-roadmap.md) (parity matrix, funding tiers); executive brief and TCO worksheet under [`docs/product/`](../docs/product/).
+**Competitive / operate TCO:** [Competitive analysis & roadmap](../competitive-analysis-roadmap.md) (parity matrix, funding tiers); executive brief and TCO worksheet under [`docs/product/`](../../docs/product/).
 
 ## Conflict log (optional table in PR)
 

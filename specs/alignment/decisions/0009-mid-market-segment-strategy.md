@@ -6,7 +6,7 @@
 
 ## Context
 
-Competitive analysis ([`specs/competitive-analysis-roadmap.md`](../../specs/competitive-analysis-roadmap.md)) compared HR ERP to Gusto, BambooHR, Rippling, UKG, and Workday. Track A product UAC (**155/155**, briefs **001–022**) and Tier 2 compliance spikes are in flight; we must choose **who we sell to** and **what we refuse to build**.
+Competitive analysis ([`specs/competitive-analysis-roadmap.md`](../../competitive-analysis-roadmap.md)) compared HR ERP to Gusto, BambooHR, Rippling, UKG, and Workday. Track A product UAC (**155/155**, briefs **001–022**) and Tier 2 compliance spikes are in flight; we must choose **who we sell to** and **what we refuse to build**.
 
 ## Decision
 
@@ -29,8 +29,8 @@ Competitive analysis ([`specs/competitive-analysis-roadmap.md`](../../specs/comp
 
 1. **Keep Phase 1 monolith** until ADR 0001 triggers (no Kafka/multi-DB for parity).
 2. **Wire UK bootstrap** in `runPayroll` when `organization.jurisdictionCountry` is GB/UK (see `lib/payroll/payroll-jurisdiction.ts`).
-3. **Run workers in production** — [phase1-production-checklist.md](../../docs/operations/phase1-production-checklist.md).
-4. **COBRA/834** blocked on [cobra-aca-counsel-gate.md](../../docs/compliance/cobra-aca-counsel-gate.md).
+3. **Run workers in production** — [phase1-production-checklist.md](../../../docs/operations/phase1-production-checklist.md).
+4. **COBRA/834** blocked on [cobra-aca-counsel-gate.md](../../../docs/compliance/cobra-aca-counsel-gate.md).
 
 ## Alternatives considered
 
@@ -39,5 +39,5 @@ Competitive analysis ([`specs/competitive-analysis-roadmap.md`](../../specs/comp
 
 ## References
 
-- [competitive-benchmark-executive-brief.md](../../docs/product/competitive-benchmark-executive-brief.md)
-- [deferred-platform-track.md](../../docs/product/deferred-platform-track.md)
+- [competitive-benchmark-executive-brief.md](../../../docs/product/competitive-benchmark-executive-brief.md)
+- [deferred-platform-track.md](../../../docs/product/deferred-platform-track.md)

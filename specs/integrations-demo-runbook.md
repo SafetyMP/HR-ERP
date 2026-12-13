@@ -3,7 +3,7 @@
 Local prerequisites:
 
 1. Postgres and Redis (`docker compose up -d`).
-2. Copy [.env.example](.env.example) to `.env` and align `DATABASE_URL`, `REDIS_URL`, `INTEGRATION_SECRET_KEY`, `DEMO_WEBHOOK_SECRET`.
+2. Copy [.env.example](../.env.example) to `.env` and align `DATABASE_URL`, `REDIS_URL`, `INTEGRATION_SECRET_KEY`, `DEMO_WEBHOOK_SECRET`.
 3. Apply schema: `npx prisma migrate deploy` (or `npm run db:migrate` during development).
 4. Run Next (`npm run dev`) **and** the worker in a second terminal: `npm run worker:integrations`.
 

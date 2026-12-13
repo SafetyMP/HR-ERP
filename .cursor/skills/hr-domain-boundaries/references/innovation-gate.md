@@ -12,7 +12,7 @@ Before proposing: Edge-only rewrite, multi-DB day-one, Kafka before outbox proof
 2. **Additive vs replace** — Is this expand–migrate–contract, not big-bang?
 3. **Bounded context** — Single writer per aggregate preserved?
 4. **Cost of failure** — What breaks if the spike is wrong? Rollback path?
-5. **PO value** — Which stakeholder outcome from [stakeholder-value-plan.md](../../../docs/product/stakeholder-value-plan.md)?
+5. **PO value** — Which stakeholder outcome from [stakeholder-value-plan.md](../../../../docs/product/stakeholder-value-plan.md)?
 
 ## Outcomes
 

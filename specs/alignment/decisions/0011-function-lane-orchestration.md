@@ -8,7 +8,7 @@
 
 ## Context
 
-ADR 0010 introduced risk tiers and a modular manifest, but orchestration rules still implied a **linear waterfall** (PO → Architecture → Legal → Implementation → Security → QA). Audits ([composer-2-orchestration-vs-opus-4.7-repair.md](../../../docs/meta/composer-2-orchestration-vs-opus-4.7-repair.md)) showed specialist **lanes were not invoked** while token cost rose from repeated skill/plugin dumps per Task.
+ADR 0010 introduced risk tiers and a modular manifest, but orchestration rules still implied a **linear waterfall** (PO → Architecture → Legal → Implementation → Security → QA). Audits ([composer-2-orchestration-vs-opus-4.7-repair.md](../../../docs/_archived/meta/composer-2-orchestration-vs-opus-4.7-repair.md)) showed specialist **lanes were not invoked** while token cost rose from repeated skill/plugin dumps per Task.
 
 Google **Antigravity 2.0** (May 2026) centers a **single agent harness** with parallel subagents, dynamic pipelines, and lazy skill loading across IDE/CLI/SDK surfaces. HR ERP stays on **Cursor**; we adopt the harness patterns, not the Gemini runtime.
 

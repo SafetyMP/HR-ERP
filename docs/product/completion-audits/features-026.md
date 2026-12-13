@@ -4,7 +4,7 @@
 **Denominator:** 6 numbered UAC  
 **Result:** **6 / 6 Met** (engineering + E2E)
 
-Evidence: [`benefits-client.tsx`](../../src/app/employee/benefits/benefits-client.tsx), [`benefits-election-intent-client.tsx`](../../src/app/employee/benefits/election-change/benefits-election-intent-client.tsx), [`hr-election-change-requests-client.tsx`](../../src/app/hr/benefits/election-change-requests/hr-election-change-requests-client.tsx), `tests/e2e/benefits-election-change-feature-026.spec.ts`.
+Evidence: [`benefits-client.tsx`](../../../src/app/employee/benefits/benefits-client.tsx), [`benefits-election-intent-client.tsx`](../../../src/app/employee/benefits/election-change/benefits-election-intent-client.tsx), [`hr-election-change-requests-client.tsx`](../../../src/app/hr/benefits/election-change-requests/hr-election-change-requests-client.tsx), `tests/e2e/benefits-election-change-feature-026.spec.ts`.
 
 ---
 

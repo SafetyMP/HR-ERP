@@ -7,7 +7,7 @@ Operational guide for **synthetic fixtures**, **layered tests**, **temporal haza
 | Path                                                              | Purpose                                                                                                              |
 | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | [`tests/fixtures/employees/`](../tests/fixtures/employees/)       | `EmployeeScenario` factories, tag overlays, curated JSON                                                             |
-| [`tests/generated/`](../tests/generated/)                         | Mega-batches from [`scripts/qa-generate-fixture-batch.ts`](../scripts/qa-generate-fixture-batch.ts) (**gitignored**) |
+| `tests/generated/`                                                | Local batches from [`scripts/qa-generate-fixture-batch.ts`](../scripts/qa-generate-fixture-batch.ts) (**gitignored**) |
 | [`tests/unit/domain/`](../tests/unit/domain/)                     | Pure rules + fixture determinism                                                                                     |
 | [`tests/integration/workflows/`](../tests/integration/workflows/) | Postgres + Prisma + concurrency                                                                                      |
 | [`tests/e2e/`](../tests/e2e/)                                     | Playwright — `/qa-lab` correlation surface                                                                           |

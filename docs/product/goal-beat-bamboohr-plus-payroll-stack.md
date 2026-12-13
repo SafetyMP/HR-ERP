@@ -3,7 +3,7 @@
 **Status:** Active north star (product)  
 **Set:** 2026-05-18  
 **Competitive anchor:** [Competitive analysis §2 — selective mid-market overtake](../../specs/competitive-analysis-roadmap.md)  
-**Segment:** [ADR 0009](../alignment/decisions/0009-mid-market-segment-strategy.md) — mid-market 250–5k, US + UK, build platform buyers
+**Segment:** [ADR 0009](../../specs/alignment/decisions/0009-mid-market-segment-strategy.md) — mid-market 250–5k, US + UK, build platform buyers
 
 ---
 

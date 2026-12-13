@@ -1,6 +1,6 @@
 # Payroll calculation kernel (L3)
 
-Canonical: [packages/payroll-calc/](../../../packages/payroll-calc/)
+Canonical: [packages/payroll-calc/](../../../../packages/payroll-calc/)
 
 ## Source of truth
 
