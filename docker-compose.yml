@@ -7,7 +7,7 @@ services:
     image: redis:7-alpine
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -19,7 +19,7 @@ services:
     restart: unless-stopped
     ports:
       # Host 5432 often conflicts with a local Postgres installation; override here if needed.
-      - "${HR_ERP_PG_PUBLISH:-15432}:5432"
+      - "127.0.0.1:${HR_ERP_PG_PUBLISH:-15432}:5432"
     environment:
       POSTGRES_USER: hr_erp
       POSTGRES_PASSWORD: hr_erp_dev_password
@@ -47,8 +47,8 @@ services:
     depends_on:
       - zookeeper
     ports:
-      - "9092:9092"
-      - "9101:9101"
+      - "127.0.0.1:9092:9092"
+      - "127.0.0.1:9101:9101"
     environment:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
@@ -68,7 +68,7 @@ services:
     depends_on:
       - kafka
     ports:
-      - "8081:8081"
+      - "127.0.0.1:8081:8081"
     environment:
       SCHEMA_REGISTRY_HOST_NAME: schema-registry
       SCHEMA_REGISTRY_LISTENERS: http://0.0.0.0:8081
@@ -79,7 +79,7 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     environment:
       POSTGRES_USER: core_hr
       POSTGRES_PASSWORD: core_hr_dev_password
@@ -97,7 +97,7 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     ports:
-      - "5434:5432"
+      - "127.0.0.1:5434:5432"
     environment:
       POSTGRES_USER: payroll
       POSTGRES_PASSWORD: payroll_dev_password

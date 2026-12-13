@@ -1,6 +1,7 @@
 /** Validate the exact protected-branch commit before granting release writes. */
 export const RELEASE_CHECKS = [
   "ci / web",
+  "ci / container",
   "ci / python-pipelines",
   "qa / vitest-shard (1)",
   "qa / vitest-shard (2)",
@@ -49,7 +50,7 @@ export function releaseTarget(eventName, event, repository, ref, sha) {
     branch = run.head_branch;
     commit = run.head_sha;
   } else if (eventName === "workflow_dispatch") {
-    branch = ref?.replace(/^refs\/heads\//, "");
+    branch = /^refs\/heads\/(main|master)$/.exec(ref ?? "")?.[1];
     commit = sha;
   } else {
     throw new Error("Unsupported release event");

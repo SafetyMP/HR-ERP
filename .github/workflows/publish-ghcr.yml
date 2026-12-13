@@ -32,12 +32,14 @@ on:
 
 permissions:
   contents: read
-  packages: write
-  id-token: write
-  attestations: write
 
 jobs:
   build-and-push:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
     runs-on: ubuntu-latest
     # Serialize release/manual callers from latest-tag validation through push.
     # A slower older build must not overwrite latest after a newer release build.

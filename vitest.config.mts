@@ -4,10 +4,10 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: {
     alias: {
-      "@/tests": path.resolve(__dirname, "tests"),
-      "@/lib": path.resolve(__dirname, "lib"),
-      "@/app": path.resolve(__dirname, "src/app"),
-      "@": path.resolve(__dirname, "src"),
+      "@/tests": path.resolve(import.meta.dirname, "tests"),
+      "@/lib": path.resolve(import.meta.dirname, "lib"),
+      "@/app": path.resolve(import.meta.dirname, "src/app"),
+      "@": path.resolve(import.meta.dirname, "src"),
     },
   },
   test: {
