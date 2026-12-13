@@ -1,13 +1,13 @@
 # Backend compliance (L3)
 
-Canonical: [docs/compliance/](../../../docs/compliance/)
+Canonical: [docs/compliance/](../../../../docs/compliance/)
 
 ## First read
 
-1. [docs/compliance/README.md](../../../docs/compliance/README.md)
-2. [docs/compliance/v1-scope.md](../../../docs/compliance/v1-scope.md)
-3. [docs/compliance/jurisdiction-matrix-pay-premiums.yaml](../../../docs/compliance/jurisdiction-matrix-pay-premiums.yaml)
-4. [docs/compliance/pay-premiums-constraints.md](../../../docs/compliance/pay-premiums-constraints.md)
+1. [docs/compliance/README.md](../../../../docs/compliance/README.md)
+2. [docs/compliance/v1-scope.md](../../../../docs/compliance/v1-scope.md)
+3. [docs/compliance/jurisdiction-matrix-pay-premiums.yaml](../../../../docs/compliance/jurisdiction-matrix-pay-premiums.yaml)
+4. [docs/compliance/pay-premiums-constraints.md](../../../../docs/compliance/pay-premiums-constraints.md)
 
 ## Role boundaries
 

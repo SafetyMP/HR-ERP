@@ -1,10 +1,12 @@
-# Architecture governance — HR ERP
+# HR ERP architecture
 
-Principal systems architecture for bounded contexts, databases, APIs, and async boundaries. **Payroll (and any non-owner context) must not mutate Core HR data stores**; integration is via **Kafka events** and **explicit read APIs** only.
+The default application runs as one Next.js service with a PostgreSQL database accessed through Prisma. Requests pass through identity and policy checks. Tenant-scoped transactions use PostgreSQL row-level security. Domain modules in `lib/` have explicit import boundaries.
 
-**Agent skills:** Load **`@hr-domain-boundaries`** ([`.cursor/skills/hr-domain-boundaries/SKILL.md`](../../.cursor/skills/hr-domain-boundaries/SKILL.md)) for bounded contexts, Kafka/outbox, and contracts. For DDL, migrations, backfills, and verification hooks, load **`@hr-data-custody`** ([`.cursor/skills/hr-data-custody/SKILL.md`](../../.cursor/skills/hr-data-custody/SKILL.md)).
+Core HR owns employee records. Payroll and other domains must use explicit read APIs or events to integrate with Core HR. Changes to the database layout and event transport are tracked separately in the architecture decisions.
 
-**Phase 1 runtime:** Single Next.js app + one Prisma database ([ADR 0001 phase1 scope](../../specs/alignment/decisions/0001-phase1-scope.md)). Target multi-DB topology: [ADR 0002](../../specs/alignment/decisions/0002-postgres-kafka-context-boundaries.md); payroll extraction: [ADR 0012](../../specs/alignment/decisions/0012-payroll-db-extraction.md).
+[Codebase map](codebase.md) · [Frontend conventions](frontend.md) · [Formal checks](verification.md) · [Project scope](../meta/evergreen-open-source-positioning.md) · [Documentation](../README.md)
+
+See the [current runtime scope](../../specs/alignment/decisions/0001-phase1-scope.md), [proposed multi-database design](../../specs/alignment/decisions/0002-postgres-kafka-context-boundaries.md) and [payroll extraction plan](../../specs/alignment/decisions/0012-payroll-db-extraction.md).
 
 ## Where to start
 
@@ -15,9 +17,13 @@ Principal systems architecture for bounded contexts, databases, APIs, and async 
 | [Bounded contexts](./bounded-contexts.md) | Default service map and ownership |
 | [lib/ module boundaries](./lib-module-boundaries.md) | Monolith import discipline + `npm run check:lib-boundaries` |
 | [lib/README.md](../../lib/README.md) | Folder map for server modules |
-| [CODEBASE.md](../../CODEBASE.md) | Repo-wide code navigation (`src/`, `scripts/`, `tests/`) |
+| [Codebase map](codebase.md) | Repo-wide code navigation (`src/`, `scripts/`, `tests/`) |
 | [SLO & load gates](./slo-and-load-gates.md) | Pooling, deadlock posture, observability checklist |
 | [Database migrations & state custody](./database-migrations-and-state.md) | Multi-surface migrations, expand–contract, RLS, verification & fixtures |
 | [contracts/README.md](../../contracts/README.md) | Buf (gRPC), OpenAPI (REST), lint/version policy |
 
 Related product flow: [Feature brief template](../product/feature-brief-template.md) → architecture module proposal → implementation.
+
+## Contributor tools
+
+**Agent skills:** Load **`@hr-domain-boundaries`** ([`.cursor/skills/hr-domain-boundaries/SKILL.md`](../../.cursor/skills/hr-domain-boundaries/SKILL.md)) for bounded contexts, Kafka/outbox, and contracts. For DDL, migrations, backfills, and verification hooks, load **`@hr-data-custody`** ([`.cursor/skills/hr-data-custody/SKILL.md`](../../.cursor/skills/hr-data-custody/SKILL.md)).

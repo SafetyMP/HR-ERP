@@ -9,7 +9,7 @@ Operator runtime: [cursor-3-native-runtime.md](cursor-3-native-runtime.md) · Te
 | Plane | Owns | Key artifacts |
 |-------|------|----------------|
 | **Policy** | Tiers, lanes, rules, skills | [governance-manifest.yaml](../../.cursor/governance/governance-manifest.yaml), ADRs, feature briefs |
-| **Runtime** | Hooks, lane state, MCP allowlist | [hooks.json](../../.cursor/hooks.json), session-lane-state |
+| **Runtime** | Shared hook libraries, lane state, MCP allowlist | [Hook libraries](../../.cursor/hooks/), [archived v4 configuration](../../_archives/harness-v4/20260717T201555Z/.cursor/hooks.json), session-lane-state |
 | **Evidence** | CI, handoffs, bundles, VDR | `governance:ci`, evidence bundles, value-delivery-record |
 | **Adaptation** | Ledger, reflect, promote | `@hr-governance-learning`, DMAIC/PDCA |
 | **Collaboration** | Harness HITL loop, human decisions | `@hr-human-collaboration`, [collaboration-plan.md](../../specs/templates/collaboration-plan.md), `collaborationPlan` JSON |

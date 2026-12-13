@@ -6,10 +6,10 @@ Principal Systems Auditor: grade **process integrity** and **traceability**, not
 
 | Artifact | Purpose |
 | --- | --- |
-| [specs/templates/golden-thread-trace-table.md](../../../specs/templates/golden-thread-trace-table.md) | PR traceability stub |
-| [specs/templates/golden-thread-regulated-payroll-drill.md](../../../specs/templates/golden-thread-regulated-payroll-drill.md) | Full golden thread for pay/time |
-| [specs/templates/swarm-multiagent-rerun-checklist.md](../../../specs/templates/swarm-multiagent-rerun-checklist.md) | Remediate rubric-A decomposition |
-| [docs/meta/agent-team-map.md](../../../docs/meta/agent-team-map.md) | Lane roster |
+| [specs/templates/golden-thread-trace-table.md](../../../../specs/templates/golden-thread-trace-table.md) | PR traceability stub |
+| [specs/templates/golden-thread-regulated-payroll-drill.md](../../../../specs/templates/golden-thread-regulated-payroll-drill.md) | Full golden thread for pay/time |
+| [specs/templates/swarm-multiagent-rerun-checklist.md](../../../../specs/templates/swarm-multiagent-rerun-checklist.md) | Remediate rubric-A decomposition |
+| [docs/meta/agent-team-map.md](../../../../docs/meta/agent-team-map.md) | Lane roster |
 
 ## Audit sections
 

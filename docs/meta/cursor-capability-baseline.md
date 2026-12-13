@@ -11,7 +11,7 @@ Baseline inventory before Cursor 3 native runtime unlock. **Current operator mod
 | `.cursor/rules/orchestrator-hr-erp.mdc` | Repo quick start + team map link | yes |
 | `.cursor/rules/repo-boundaries.mdc` | Domain invariants | yes |
 
-Process enforcement lives in [`.cursor/hooks.json`](../../.cursor/hooks.json) (`enforce` per [hook-mode.json](../../.cursor/governance/hook-mode.json)). Target: ≤1k tokens from always-on project rules; global skill index at `~/.cursor/skills/README.md`; framework facades load JIT via `pathTriggers`.
+At the time of this audit, the [archived v4 configuration, `.cursor/hooks.json`](../../_archives/harness-v4/20260717T201555Z/.cursor/hooks.json) registered the hooks described below. The current repository keeps [shared libraries](../../.cursor/hooks/) and [mode settings](../../.cursor/governance/hook-mode.json). Target: ≤1k tokens from always-on project rules; global skill index at `~/.cursor/skills/README.md`; framework facades load JIT via `pathTriggers`.
 
 ## Harness vs Cursor 3.2 capability matrix (post-unlock)
 

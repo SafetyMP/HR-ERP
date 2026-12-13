@@ -26,7 +26,7 @@ Adopt a **five-level risk tier (T0–T4)** for **Cursor IDE agent orchestration*
 **Separate axes (never merge with T0–T4):**
 
 - **Cursor Task model tier** — `fast` / `medium` / `largest` (delegated Task cost; `hr-erp-finops-swarm`)
-- **Product inference tier** — A / B / C (runtime LLM budgets; [ADR 0001](../../architecture/adrs/0001-slm-first-inference-routing.md))
+- **Product inference tier** — A / B / C (runtime LLM budgets; [ADR 0001](../../../docs/architecture/adrs/0001-slm-first-inference-routing.md))
 - **Product MCP tool class** — `read_internal` / `read_confidential` / `propose_side_effect` (in-app copilot MCP exposure; project skill `@hr-product-mcp-governance` when present)
 
 **Split orchestration:**
@@ -43,7 +43,7 @@ Adopt a **five-level risk tier (T0–T4)** for **Cursor IDE agent orchestration*
 | Plane | Boundary | Governance |
 |-------|----------|------------|
 | **Cursor IDE** | Developer orchestration, Task subagents, skills/rules | T0–T4 manifest, core-orchestrator, PR/handoff schema |
-| **Product runtime** | HR copilot, MCP tools, in-app scoring | [`docs/security/agent-mcp-threat-model.md`](../../security/agent-mcp-threat-model.md), [`lib/governance/`](../../../lib/governance/), HITL per [`docs/ai-governance/`](../../ai-governance/) |
+| **Product runtime** | HR copilot, MCP tools, in-app scoring | [`docs/security/agent-mcp-threat-model.md`](../../../docs/security/agent-mcp-threat-model.md), [`lib/governance/`](../../../lib/governance/), HITL per [`docs/ai-governance/`](../../../docs/ai-governance/) |
 
 Changes that touch **both** (e.g. new MCP tool + Cursor MLOps skill) must satisfy **T3** on the IDE side and product threat-model invariants on the runtime side.
 
@@ -74,7 +74,7 @@ Default: all tiers follow orchestration. FinOps model tier ≠ risk tier.
 
 - Run `npm run governance:lint` locally and in CI
 - Update manifest version when adding skills or path triggers
-- Other repos copy overlay pattern from [`docs/meta/global-agent-governance-overlay.md`](../../meta/global-agent-governance-overlay.md)
+- Other repos copy overlay pattern from [`docs/meta/global-agent-governance-overlay.md`](../../../docs/meta/global-agent-governance-overlay.md)
 
 ## Alternatives considered
 
@@ -93,6 +93,6 @@ Default: all tiers follow orchestration. FinOps model tier ≠ risk tier.
 ## References
 
 - Plan audit: risk-tier agent governance (2026-05-28)
-- [`docs/meta/composer-2-orchestration-vs-opus-4.7-repair.md`](../../meta/composer-2-orchestration-vs-opus-4.7-repair.md) — premium exemption rationale
-- [`docs/security/agent-mcp-threat-model.md`](../../security/agent-mcp-threat-model.md)
+- [`docs/meta/composer-2-orchestration-vs-opus-4.7-repair.md`](../../../docs/_archived/meta/composer-2-orchestration-vs-opus-4.7-repair.md) — premium exemption rationale
+- [`docs/security/agent-mcp-threat-model.md`](../../../docs/security/agent-mcp-threat-model.md)
 - [`.cursor/skills/README.md`](../../../.cursor/skills/README.md)

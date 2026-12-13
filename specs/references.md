@@ -1,6 +1,6 @@
 # Governance references (in-repo canon)
 
-Use **only** these paths for agent and human planning. External `~/.cursor/plans/*.plan.md` files are archived; excerpts live under [`docs/_archived/planning/2026-05-28-stakeholder-reset/`](../../docs/_archived/planning/2026-05-28-stakeholder-reset/).
+Use **only** these paths for agent and human planning. External `~/.cursor/plans/*.plan.md` files are archived; excerpts live under [`docs/_archived/planning/2026-05-28-stakeholder-reset/`](../docs/_archived/planning/2026-05-28-stakeholder-reset/).
 
 | Topic | Path |
 | --- | --- |
@@ -20,4 +20,4 @@ Use **only** these paths for agent and human planning. External `~/.cursor/plans
 
 When archived docs and ADRs disagree, **ADRs in `specs/alignment/decisions/` win** for execution phase.
 
-Historical external plan excerpts: [`docs/_archived/planning/2026-05-28-stakeholder-reset/external-plans/`](../../docs/_archived/planning/2026-05-28-stakeholder-reset/external-plans/)
+Historical external plan excerpts: [`docs/_archived/planning/2026-05-28-stakeholder-reset/external-plans/`](../docs/_archived/planning/2026-05-28-stakeholder-reset/external-plans/)
