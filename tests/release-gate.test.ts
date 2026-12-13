@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { parse } from "yaml";
@@ -61,12 +62,43 @@ describe("protected branch release gate", () => {
         "persist-credentials": false,
       });
     }
-    expect(steps[2]).toMatchObject({
-      env: {
-        TESTED_SHA: "${{ github.event.workflow_run.head_sha || github.sha }}",
-      },
-      run: 'test "$(git rev-parse HEAD)" = "$TESTED_SHA"',
+    expect(steps[2].env).toEqual({
+      UPSTREAM_SHA: "${{ github.event.workflow_run.head_sha }}",
     });
+    expect(steps[3].uses).toMatch(/^actions\/setup-node@/);
+    expect(steps[4].run).toBe("npm ci --ignore-scripts");
+  });
+
+  it("requires the upstream SHA even if HEAD matches the default branch", () => {
+    const workflow = parse(
+      readFileSync(".github/workflows/semantic-release.yml", "utf8"),
+    );
+    const check = workflow.jobs.release.steps[2];
+    expect(check.if).toBeUndefined();
+    expect(check["continue-on-error"]).toBeUndefined();
+    const other = "b".repeat(40);
+    for (const [event, upstream, fallback, expected] of [
+      ["workflow_run", sha, other, 0],
+      ["workflow_run", other, sha, 1],
+      ["workflow_run", "", sha, 1],
+      ["workflow_dispatch", "", sha, 0],
+      ["workflow_dispatch", sha, other, 1],
+      ["workflow_dispatch", sha, "", 1],
+      ["pull_request", sha, sha, 1],
+    ] as const) {
+      // Run the actual pre-install step with a fixed checkout and synthetic event.
+      const result = spawnSync("bash", ["-e"], {
+        input: `git() { test "$*" = "rev-parse HEAD" && echo "${sha}"; }\n${check.run}`,
+        env: {
+          GITHUB_EVENT_NAME: event,
+          UPSTREAM_SHA: upstream,
+          GITHUB_SHA: fallback,
+        },
+      });
+      expect(result.status, `${event} with upstream SHA "${upstream}"`).toBe(
+        expected,
+      );
+    }
   });
 
   it("accepts only explicit upstream identity fields and retains their trust checks", () => {
