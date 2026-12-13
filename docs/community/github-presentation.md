@@ -48,6 +48,6 @@ GitHub reports a community-health percentage under **Insights -> Community Stand
 ## Optional, later
 
 - **Social preview image** — Settings -> Social preview. This is the Open Graph card shown when the repo is shared; it is separate from the README hero and can reuse a rendered version of the demo image.
-- **OpenSSF Best Practices badge** — worth enrolling if the project pursues broader supply-chain assurance signals (complements the Scorecard workflow above).
+- **OpenSSF Best Practices** — Maintainers with edit access can review the [existing HR-ERP assessment](https://www.bestpractices.dev/en/projects/13491/passing) against the [passing criteria](https://www.bestpractices.dev/en/criteria/0). Verify the result there before displaying any earned badge.
 
 Related: [github-branch-protection.md](github-branch-protection.md) for required checks and rulesets.
