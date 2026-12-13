@@ -27,5 +27,5 @@ Disable Payroll port wiring via `PAYROLL_DB_MODE=monolith` (default) to keep rea
 
 ## Links
 
-- [bounded-contexts.md](../../docs/architecture/bounded-contexts.md)
+- [bounded-contexts.md](../../../docs/architecture/bounded-contexts.md)
 - `lib/payroll/ports/`

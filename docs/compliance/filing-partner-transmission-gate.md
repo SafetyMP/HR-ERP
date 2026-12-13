@@ -1,8 +1,8 @@
 # Filing partner transmission — counsel gate
 
 **Status:** Required before production partner handoff  
-**Brief:** [024-payroll-partner-export-connector](../../product/feature-briefs/024-payroll-partner-export-connector.md)  
-**Related:** [reference-customer-exit-runbook](../../product/reference-customer-exit-runbook.md)
+**Brief:** [024-payroll-partner-export-connector](../product/feature-briefs/024-payroll-partner-export-connector.md)<br>
+**Related:** [reference-customer-exit-runbook](../product/reference-customer-exit-runbook.md)
 
 ## Scope
 

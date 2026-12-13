@@ -1,15 +1,15 @@
 # Cursor 3 native runtime — HR ERP operator guide
 
-Operator guide for **Cursor 3.x** (3.6+) native agent runtime aligned with ADR [0011](../../specs/alignment/decisions/0011-function-lane-orchestration.md) function lanes. Process enforcement lives in [`.cursor/hooks.json`](../../.cursor/hooks.json); this doc maps **lanes → native commands**.
+Operator guide for **Cursor 3.x** (3.6+) native agent runtime aligned with ADR [0011](../../specs/alignment/decisions/0011-function-lane-orchestration.md) function lanes. The [`.cursor/hooks.json`](../../_archives/harness-v4/20260717T201555Z/.cursor/hooks.json) registration file is archived. This checkout uses [shared hook libraries](../../.cursor/hooks/) in governance scripts. Run the checks in [AGENTS.md](../../AGENTS.md) before merging.
 
-**Prerequisites:** Cursor 3.6+, Agents Window (`Cmd+Shift+P → Agents Window`), **Auto-review** as the recommended Run Mode (Settings → Agents). Prefer Auto-review over Run Everything; pair it with repo hooks and CI — see [Defense in depth](#defense-in-depth-mid-2026).
+**Prerequisites:** Cursor 3.6+, Agents Window (`Cmd+Shift+P → Agents Window`), **Auto-review** as the recommended Run Mode (Settings → Agents). Pair Auto-review with CI. See [Defense in depth](#defense-in-depth-mid-2026).
 
 ## Defense in depth (mid-2026)
 
 | Layer | Control | Nature | Role |
 |-------|---------|--------|------|
 | 1 | **Auto-review** Run Mode | Probabilistic classifier + sandbox | Local autonomy with scrutiny on higher-risk shell/MCP/Fetch |
-| 2 | Repo **hooks** (`.cursor/hooks.json`) | Deterministic local | Tier gates, MCP allowlist, destructive-command guards |
+| 2 | Archived v4 hooks | Historical local controls | Tier gates, MCP allowlist, destructive-command guards |
 | 3 | **`npm run governance:ci`** / **`./scripts/verify.sh`** | Deterministic merge bar | Lint, handoffs, evidence, build, unit tests |
 
 Rules and skills steer; they are not a hard security boundary. Do not weaken CI because Auto-review is enabled.
@@ -58,7 +58,7 @@ Before fan-out, emit machine-readable plan:
 node scripts/governance-lint.mjs plan --json
 ```
 
-The `subagentStart` hook injects tier preamble from this output. Paste into handoff JSON or PR **`delegatedTaskPlan`**.
+Copy the plan into the handoff JSON or the pull request’s `delegatedTaskPlan` field. The archived `subagentStart` hook used this output for its tier preamble.
 
 ## Native commands reference
 
@@ -72,7 +72,7 @@ The `subagentStart` hook injects tier preamble from this output. Paste into hand
 
 ## Hooks (shadow → enforce)
 
-Canonical schedule: [`.cursor/governance/hook-mode.json`](../../.cursor/governance/hook-mode.json) (`defaultMode`, `enforceAfter`). Override with `GOVERNANCE_HOOK_MODE=shadow|enforce`. IDE `beforeMCPExecution` uses `failClosed: true` when hooks are enabled.
+The archived hooks used [`.cursor/governance/hook-mode.json`](../../.cursor/governance/hook-mode.json) for the mode schedule. This table describes their behavior when registered.
 
 | Hook | Replaces |
 |------|----------|
@@ -140,12 +140,12 @@ Industry mapping: [cursor-industry-alignment.md](cursor-industry-alignment.md).
 
 | Plane | Config | Governance |
 |-------|--------|------------|
-| **Cursor IDE** | `.cursor/mcp.json` | Hooks + team allowlist |
+| **Cursor IDE** | `.cursor/mcp.json` | Team allowlist and historical v4 hooks |
 | **Product runtime** | `lib/copilot/mcp-server.ts` | Cedar + RBAC; see [hr-copilot-mcp.md](../architecture/hr-copilot-mcp.md) |
 
 Do not conflate IDE MCP plugins with in-app copilot tools.
 
-**Hooks vs permissions:** `~/.cursor/permissions.json` controls auto-run allowlists; hooks (`beforeShellExecution`, `preToolUse`) enforce conditional policy. Do not duplicate the same rule in both without documenting precedence (hooks win on conflict).
+The archived v4 hooks handled conditional policy separately from the user’s `~/.cursor/permissions.json` settings.
 
 ## Related
 

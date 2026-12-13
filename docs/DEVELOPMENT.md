@@ -4,8 +4,8 @@ This guide gets a **working app + database** on your machine. For architecture t
 
 ## Prerequisites
 
-- **Node.js** 22+ (matches CI, production container, and [`README.md`](../README.md)).
-- **npm** (repo uses `package-lock.json`).
+- **Node.js** 22 (matches CI, production container, and [`README.md`](../README.md)).
+- **npm** 10.9.2 or newer in the 10.x series. Use the committed lockfile.
 - **Docker Desktop** (or compatible engine) for Postgres and Redis.
 
 Optional:
@@ -108,7 +108,7 @@ Use the printed Bearer token in `curl` or API clients for `/api/v1/*` smoke test
 
 ## 7. Repository layout (where code lives)
 
-**Code map:** [`CODEBASE.md`](../CODEBASE.md) — links to per-tree indexes below.
+**Code map:** [Repository layout](architecture/codebase.md) — links to per-tree indexes below.
 
 | Path | Index |
 | --- | --- |
@@ -160,10 +160,20 @@ OpenAPI lives in `contracts/openapi/`; Spectral rules in `contracts/.spectral.ya
 | Kafka / outbox errors | `npm run db:up:arch`; brokers in `.env`; correct `OUTBOX_DATABASE_URL` |
 | Prisma client drift | `npm run db:generate` after schema changes |
 
+## Verify a release image
+
+The [container workflow](../.github/workflows/publish-ghcr.yml) signs the image digest. Choose the release you intend to run and replace `DIGEST` below with its SHA-256 hex value. Use the [Compose guide](../docker/README.md) for a local build.
+
+```bash
+cosign verify "ghcr.io/safetymp/hr-erp@sha256:DIGEST" \
+  --certificate-identity-regexp '^https://github\.com/SafetyMP/HR-ERP/\.github/workflows/publish-ghcr\.yml@.*$' \
+  --certificate-oidc-issuer 'https://token.actions.githubusercontent.com'
+```
+
 ## Further reading
 
 - [README.md](../README.md) — overview and links
-- [FRONTEND.md](../FRONTEND.md) — UI patterns (employee shell, ESS prefetch)
+- [Frontend conventions](architecture/frontend.md) — UI patterns (employee shell, ESS prefetch)
 - [product/stakeholder-value-plan.md](./product/stakeholder-value-plan.md) — active forward plan
 - [product/reference-customer-exit-runbook.md](./product/reference-customer-exit-runbook.md) — reference customer exit
 - [security/agent-mcp-threat-model.md](./security/agent-mcp-threat-model.md) — agents and MCP boundaries

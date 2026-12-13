@@ -27,8 +27,8 @@ Cross-cutting harness work: manifest, hooks, lint, industry alignment. **Human i
 1. Classify: `npm run governance:lint`
 2. Emit DAG: `npm run governance:plan`
 3. Parallel lanes: `/multitask` per `@hr-orchestration-lanes`
-4. DDL: `/worktree` + [worktrees.json](../worktrees.json)
-5. Cloud verify: [environment.json](../environment.json) → `npm run governance:ci`
+4. DDL: `/worktree` + [worktrees.json](../../worktrees.json)
+5. Cloud verify: [environment.json](../../environment.json) → `npm run governance:ci`
 6. Evidence (ADR 0019): `npm run governance:evidence collect|verify`
 7. Cloud session ledger: `npm run governance:cloud-session emit`
 8. Handoff: `specs/**/orchestrator-handoff.json` with `delegatedTaskPlan`

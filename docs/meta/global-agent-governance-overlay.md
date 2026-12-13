@@ -4,7 +4,7 @@ This guide explains how to adopt the **risk-tier modular governance** framework 
 
 **HR ERP as reference consumer:** This repo is an evergreen OSS **application + harness** showcase — not only a governance adopter. Scope and pairing with external agent-security OSS: [evergreen-open-source-positioning.md](./evergreen-open-source-positioning.md).
 
-**Normative ADR (seed):** [specs/alignment/decisions/0010-agent-risk-tier-governance.md](../alignment/decisions/0010-agent-risk-tier-governance.md)
+**Normative ADR (seed):** [specs/alignment/decisions/0010-agent-risk-tier-governance.md](../../specs/alignment/decisions/0010-agent-risk-tier-governance.md)
 
 ## Architecture
 
@@ -120,7 +120,7 @@ Other repos may start advisory; HR ERP blocks on missing `riskTier`, golden thre
 ## Step 6 — PR and handoff intake
 
 - PR template: declare **`riskTier`**, PO checkpoint, golden-thread table (see [`.github/pull_request_template.md`](../../.github/pull_request_template.md))
-- Issue handoff JSON: use [`orchestrator-human-issue-handoff.schema.json`](../templates/orchestrator-human-issue-handoff.schema.json) with enum-validated `conditionalSkills`
+- Issue handoff JSON: use [`orchestrator-human-issue-handoff.schema.json`](../../specs/templates/orchestrator-human-issue-handoff.schema.json) with enum-validated `conditionalSkills`
 
 ## Pinning manifest version
 
@@ -171,7 +171,7 @@ Do not enumerate global skills in repo `AGENTS.md` — link `~/.cursor/skills/RE
 
 ## Function-lane harness (v2)
 
-Manifest `agentFunctions` + `executionGraph` replace linear PO→Arch→Legal→Impl waterfalls. Operator guide: [cursor-3-native-runtime.md](cursor-3-native-runtime.md). ADR: [0011](../alignment/decisions/0011-function-lane-orchestration.md).
+Manifest `agentFunctions` + `executionGraph` replace linear PO→Arch→Legal→Impl waterfalls. Operator guide: [cursor-3-native-runtime.md](cursor-3-native-runtime.md). ADR: [0011](../../specs/alignment/decisions/0011-function-lane-orchestration.md).
 
 ## Product runtime MCP (Antigravity)
 
@@ -196,7 +196,7 @@ Software-native **S&OP**, **IBP**, and **value delivery** for agents managing CI
 | Rules | `core-devops-lifecycle.mdc`, `agent-devops-lifecycle.mdc` | Same agent rule copied for repo portability |
 | Lane | `release_ops` in manifest `agentFunctions` | Path trigger `devops_lifecycle` → required `release_ops` |
 | Templates | `references/sop-cycle.md` in skill folder | `specs/templates/sop-cycle.md`, `value-delivery-record.md` |
-| ADR | — | [0015](../alignment/decisions/0015-devops-product-lifecycle-framework.md) |
+| ADR | — | [0015](../../specs/alignment/decisions/0015-devops-product-lifecycle-framework.md) |
 
 **Adoption on a new repo:**
 

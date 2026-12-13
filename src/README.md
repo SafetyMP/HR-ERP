@@ -30,7 +30,7 @@ Layouts: root [`layout.tsx`](app/layout.tsx) · employee [`employee/layout.tsx`]
 
 ## Conventions
 
-- Server Components: prefetch + `MeQueryHydrator` on hot ESS paths — see [FRONTEND.md](../FRONTEND.md).
+- Server Components: prefetch + `MeQueryHydrator` on hot ESS paths — see [frontend conventions](../docs/architecture/frontend.md).
 - API routes: `defineV1Route` from `@/lib/api/v1` — policies in `lib/security/route-policies.ts`.
 - Generated Prisma client may appear under `app/generated/prisma/` — build output.
 

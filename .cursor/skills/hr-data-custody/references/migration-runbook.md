@@ -1,6 +1,6 @@
 # Database migrations & state (pointer)
 
-Canonical: [docs/architecture/database-migrations-and-state.md](../../../docs/architecture/database-migrations-and-state.md)
+Canonical: [docs/architecture/database-migrations-and-state.md](../../../../docs/architecture/database-migrations-and-state.md)
 
 ## Three surfaces
 

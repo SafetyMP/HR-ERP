@@ -2,11 +2,11 @@
 
 Read in order:
 
-1. [docs/architecture/README.md](../../../docs/architecture/README.md)
-2. [docs/architecture/bounded-contexts.md](../../../docs/architecture/bounded-contexts.md)
-3. [docs/architecture/module-proposal-template.md](../../../docs/architecture/module-proposal-template.md)
-4. [docs/architecture/slo-and-load-gates.md](../../../docs/architecture/slo-and-load-gates.md)
-5. [specs/alignment/decisions/0002-postgres-kafka-context-boundaries.md](../../../specs/alignment/decisions/0002-postgres-kafka-context-boundaries.md)
+1. [docs/architecture/README.md](../../../../docs/architecture/README.md)
+2. [docs/architecture/bounded-contexts.md](../../../../docs/architecture/bounded-contexts.md)
+3. [docs/architecture/module-proposal-template.md](../../../../docs/architecture/module-proposal-template.md)
+4. [docs/architecture/slo-and-load-gates.md](../../../../docs/architecture/slo-and-load-gates.md)
+5. [specs/alignment/decisions/0002-postgres-kafka-context-boundaries.md](../../../../specs/alignment/decisions/0002-postgres-kafka-context-boundaries.md)
 
 ## Non-negotiables
 

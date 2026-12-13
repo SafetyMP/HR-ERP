@@ -13,7 +13,7 @@
 | --- | --- |
 | [`fixtures/employees/`](fixtures/employees/) | `EmployeeScenario` factories |
 | [`helpers/`](helpers/) | Shared test utilities |
-| [`generated/`](generated/) | Large batches (gitignored) — `npm run qa:fixtures` |
+| `generated/` | Run `npm run qa:fixtures` to [generate batches locally](../scripts/qa-generate-fixture-batch.ts). Git ignores the output. |
 
 ## E2E auth
 

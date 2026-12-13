@@ -1,6 +1,6 @@
 # HR Product Owner operating model (pointer)
 
-Canonical: [docs/product/hr-product-owner-operating-model.md](../../../docs/product/hr-product-owner-operating-model.md)
+Canonical: [docs/product/hr-product-owner-operating-model.md](../../../../docs/product/hr-product-owner-operating-model.md)
 
 ## PO orchestration checkpoint (≤6 lines)
 
