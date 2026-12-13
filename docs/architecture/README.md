@@ -20,6 +20,7 @@ See the [current runtime scope](../../specs/alignment/decisions/0001-phase1-scop
 | [Codebase map](codebase.md) | Repo-wide code navigation (`src/`, `scripts/`, `tests/`) |
 | [SLO & load gates](./slo-and-load-gates.md) | Pooling, deadlock posture, observability checklist |
 | [Database migrations & state custody](./database-migrations-and-state.md) | Multi-surface migrations, expand–contract, RLS, verification & fixtures |
+| [Payroll run HTTP guide](./payroll-runs-api.md) | List, execute and inspect fixture payroll runs, with examples and known OpenAPI differences |
 | [contracts/README.md](../../contracts/README.md) | Buf (gRPC), OpenAPI (REST), lint/version policy |
 
 Related product flow: [Feature brief template](../product/feature-brief-template.md) → architecture module proposal → implementation.
