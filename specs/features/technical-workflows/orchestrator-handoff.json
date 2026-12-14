@@ -1,0 +1,54 @@
+{
+  "ticketId": "technical-workflows",
+  "riskTier": "T1",
+  "intent": "Run workspace search and proposal checks in the opt-in technical preview.",
+  "requiresPoCheckpoint": true,
+  "poCheckpoint": "Three acceptance checks cover task lookup, proposal rules and continuity with the existing trace.",
+  "suspectedPaths": [
+    "README.md",
+    "demo/app/balance-replay.tsx",
+    "demo/app/demo.css",
+    "demo/app/feature-explorer.tsx",
+    "demo/app/planner.css",
+    "demo/app/product-workflows.tsx",
+    "demo/app/proposal-review.ts",
+    "demo/tsconfig.json",
+    "specs/features/technical-workflows/orchestrator-handoff.json",
+    "specs/features/technical-workflows/value-delivery-record.md",
+    "src/app/employee/hr-request/hr-case-client.tsx",
+    "src/app/globals.css",
+    "src/app/hr/onboarding-templates/page.tsx",
+    "src/app/hr/review-queue/page.tsx",
+    "src/app/manager/punch-corrections/page.tsx",
+    "src/app/manager/team-attendance/page.tsx",
+    "src/app/manager/team-leave/page.tsx",
+    "src/components/layout/app-top-bar.tsx",
+    "src/components/ui/button.tsx",
+    "tests/demo/contrast.spec.ts",
+    "tests/demo/product-workflows.spec.ts",
+    "tests/e2e/navigation-redesign.spec.ts",
+    "tests/helpers/text-contrast.ts",
+    "tests/unit/proposal-review.test.ts"
+  ],
+  "delegatedTaskPlan": [
+    {
+      "function": "builder",
+      "intent": "Implement the browser-only task and proposal flows and their developer guide.",
+      "riskTier": "T1"
+    },
+    {
+      "function": "verifier",
+      "intent": "Verify role and transition boundaries, source links, both viewport journeys and color contrast under system and explicit themes.",
+      "riskTier": "T1",
+      "readonly": true,
+      "dependsOn": [
+        "builder"
+      ]
+    }
+  ],
+  "sopCycleId": "2026-12-technical-workflows",
+  "valueDeliveryRecordPath": "specs/features/technical-workflows/value-delivery-record.md",
+  "collaborationPlan": {
+    "decisionOverview": "The feature developer supplies the implementation and local tests. The coordinating reviewer checks the branch and hosted gates before publication."
+  }
+}

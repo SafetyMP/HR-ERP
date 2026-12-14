@@ -227,7 +227,7 @@ export function HrCaseRequestClient({ initialBearerToken }: Props) {
             <textarea
               id="case-body"
               rows={5}
-              className="mt-1 w-full rounded-md border border-border bg-background p-2 text-sm"
+              className="mt-1 w-full rounded-md border border-border bg-background p-2 text-sm placeholder:text-muted-foreground"
               value={body}
               onChange={(e) => setBody(e.target.value)}
               placeholder="Include dates, amounts, or policy names if helpful — avoid sharing full bank or government IDs here."

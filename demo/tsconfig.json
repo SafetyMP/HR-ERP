@@ -15,6 +15,7 @@
     "incremental": true,
     "plugins": [{ "name": "next" }],
     "paths": {
+      "@/lib/governance/errors": ["../lib/governance/errors.ts"],
       "@/*": ["../src/*"]
     }
   },
