@@ -44,6 +44,12 @@ For the full application, follow [local development](docs/community/local-develo
 | Exercise service workflows | `npm run test:integration` | [Test configuration](tests/README.md) and disposable infrastructure |
 | Check six models and generated artifacts | `npm run verify:lean` | [Lean toolchain](lean-toolchain) |
 
+### Navigate the application
+
+After signing in, use **Find a task** on the home page. Pick a workspace and search for “vacation”, “offers” or “close”. These are [workspace links](src/app/workspace-tasks.tsx) drawn from [role navigation](src/lib/navigation/role-nav.ts). The filter never switches identities or grants access. Choose an existing requisition or pay period inside its workspace to open the corresponding detail page.
+
+Under `npm run dev`, the [developer tools](src/app/home-dev-footer.tsx) connect example screens, analytics, localization and the QA fixture viewer. Opening a globalization page can seed or refresh data. Use a disposable database. Expand **Services, review tools and work in progress** for runtime requirements and source checks. Run `npm run test:navigation` for the [browser checks](tests/e2e/navigation-redesign.spec.ts) with synthetic session responses. The [UI test](tests/unit/components/workspace-tasks.test.tsx) verifies link coverage and the production footer boundary.
+
 ## Feature directory
 
 Expand an area to find the first implementation file and a related check. Each check covers a specific behavior. In **Technical review → Explore all features**, select a topic for the rest of its sources, page and API handlers, working examples and verification limits. The [coverage test](tests/unit/technical-coverage.test.ts) checks that every page and route appears exactly once.
@@ -125,7 +131,7 @@ Expand an area to find the first implementation file and a related check. Each c
 <details>
 <summary><strong>Analytics</strong> · skills and benchmarks, churn training and scoring</summary>
 
-Model scoring requires a loaded artifact. The CI link shows build coverage only.
+Model scoring requires a loaded artifact. The CI link shows a training smoke test. It does not establish prediction quality.
 
 | Task | Entry point | Related check |
 | --- | --- | --- |

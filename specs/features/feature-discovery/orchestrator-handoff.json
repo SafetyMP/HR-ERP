@@ -1,0 +1,45 @@
+{
+  "ticketId": "feature-discovery",
+  "riskTier": "T1",
+  "intent": "Connect the application, review tools and module checks through a shared feature map.",
+  "requiresPoCheckpoint": true,
+  "poCheckpoint": "Four acceptance checks cover trace preservation, source coverage, workspace search and development-only previews.",
+  "suspectedPaths": [
+    "README.md",
+    "demo/README.md",
+    "demo/app/balance-replay.tsx",
+    "demo/app/feature-explorer.tsx",
+    "demo/app/planner.css",
+    "specs/features/feature-discovery/orchestrator-handoff.json",
+    "specs/features/feature-discovery/value-delivery-record.md",
+    "src/app/home-dev-footer.tsx",
+    "src/app/home-landing-client.tsx",
+    "src/app/workspace-tasks.tsx",
+    "src/lib/navigation/feature-map.ts",
+    "tests/demo/feature-explorer.spec.ts",
+    "tests/e2e/navigation-redesign.spec.ts",
+    "tests/unit/components/workspace-tasks.test.tsx",
+    "tests/unit/technical-coverage.test.ts"
+  ],
+  "delegatedTaskPlan": [
+    {
+      "function": "builder",
+      "intent": "Add scoped navigation, the technical explorer and regression cases.",
+      "riskTier": "T1"
+    },
+    {
+      "function": "verifier",
+      "intent": "Check path coverage, unchanged access boundaries and both browser widths.",
+      "riskTier": "T1",
+      "readonly": true,
+      "dependsOn": [
+        "builder"
+      ]
+    }
+  ],
+  "sopCycleId": "2026-12-feature-discovery",
+  "valueDeliveryRecordPath": "specs/features/feature-discovery/value-delivery-record.md",
+  "collaborationPlan": {
+    "decisionOverview": "The feature developer supplies the implementation and local tests. The coordinating reviewer checks the branch and hosted gates before publication."
+  }
+}
