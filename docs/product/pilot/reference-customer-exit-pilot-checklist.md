@@ -1,8 +1,8 @@
 # Reference customer exit — pilot execution checklist
 
 **Status:** Active  
-**Parent:** [reference-customer-exit-runbook.md](./reference-customer-exit-runbook.md)  
-**Appendix:** [reference-customer-exit-appendix-template.md](./reference-customer-exit-appendix-template.md)
+**Parent:** [reference-customer-exit-runbook.md](reference-customer-exit-runbook.md)
+**Appendix:** [reference-customer-exit-appendix-template.md](reference-customer-exit-appendix-template.md)
 
 Use this checklist when walking a **pilot reference customer** through Phase B exit. Store signed appendix outside the repo (customer success system).
 
@@ -14,7 +14,7 @@ Use this checklist when walking a **pilot reference customer** through Phase B e
 | --- | --- | --- |
 | 1 | `npm run verify:reference-exit` — all artifacts present | Engineering |
 | 2 | Production env: no `NEXT_PUBLIC_ALLOW_DEMO_DEV_SIGNIN` | Security |
-| 3 | OIDC/Neon per [phase1-production-checklist.md](../operations/phase1-production-checklist.md) | Platform |
+| 3 | OIDC/Neon per [phase1-production-checklist.md](../../operations/phase1-production-checklist.md) | Platform |
 | 4 | Workers: `worker:webhooks`, `worker:integrations` running | Platform |
 | 5 | ESS friction (**required** gate): `HR_ERP_ESS_E2E_JWT=… npm run test:e2e -- tests/e2e/ess-friction-budgets.spec.ts` — must pass on demo employee JWT before pilot sign-off | QA |
 
@@ -51,7 +51,7 @@ Use this checklist when walking a **pilot reference customer** through Phase B e
 
 ## Sign-off
 
-1. Copy [reference-customer-exit-appendix-template.md](./reference-customer-exit-appendix-template.md) per customer.
+1. Copy [reference-customer-exit-appendix-template.md](reference-customer-exit-appendix-template.md) per customer.
 2. Mark runbook criteria 1–11 Y/N with evidence links (criterion 11 requires green ESS friction suite on pilot JWT).
 3. Obtain HR lead + payroll lead signatures.
 4. Record in Track B OKR: reference exit signed.
@@ -62,4 +62,4 @@ Use this checklist when walking a **pilot reference customer** through Phase B e
 
 - No live IRS/HMRC e-file (partner handoff only — W3 Partial until counsel signoff).
 - No COBRA notice PDF (workflow start only — W7 Partial until 027).
-- No Track D surfaces in buyer script ([deferred-platform-track.md](./deferred-platform-track.md)).
+- No Track D surfaces in buyer script ([deferred-platform-track.md](../deferred-platform-track.md)).

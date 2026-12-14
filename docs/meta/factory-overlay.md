@@ -1,6 +1,6 @@
 # Site contract (factory overlay)
 
-Corporate/site harness overlay for site id `hr-erp`. Community and Copilot agents should start at [AGENTS.md](../AGENTS.md). This page is the factory voice that used to live at the root of that file.
+Corporate/site harness overlay for site id `hr-erp`. Community and Copilot agents should start at [AGENTS.md](../../AGENTS.md). This page is the factory voice that used to live at the root of that file.
 
 ## Gates
 
@@ -29,6 +29,6 @@ Before pushing a feature branch or opening a PR:
 
 This mirrors the `ci / web` job (lint, governance, build, unit tests). CI uses **Node 22 + npm 10** — `package.json` pins `packageManager: npm@10.9.2`; do not regenerate `package-lock.json` with npm 11.
 
-Full QA parity (integration + e2e) requires Postgres and demo seed — see [docs/QA.md](./QA.md#ci-e2e-prerequisites).
+Full QA parity (integration + e2e) requires Postgres and demo seed — see [docs/QA.md](../QA.md#ci-e2e-prerequisites).
 
-Positioning for this site: [DESIGN-PIVOT.md](./DESIGN-PIVOT.md).
+Positioning for this site: [DESIGN-PIVOT.md](../DESIGN-PIVOT.md).

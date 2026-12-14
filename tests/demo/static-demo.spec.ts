@@ -4,10 +4,10 @@ import capture from "../../demo/app/leave-evidence.json";
 const base = process.env.DEMO_BASE_PATH ?? "/HR-ERP";
 const origin = process.env.DEMO_ORIGIN ?? "http://127.0.0.1:3109";
 const home = base + "/";
-const title = "Can Alex trust this leave balance?";
+const title = "Leave and payroll exercises";
 const inspector = "Trace the leave calculation";
 
-test("the primary case loads from Pages, offers the original release choices and keeps a funded pilot separate", async ({
+test("the exercise library loads from Pages, offers the original release choices and keeps a funded pilot separate", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -21,6 +21,7 @@ test("the primary case loads from Pages, offers the original release choices and
     if (response.status() >= 400) errors.push(response.url());
   });
   await page.goto(home);
+  await page.getByRole("link", { name: "QA exercises" }).click();
   await expect(page.getByRole("heading", { name: title })).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "One day off, three views" }),
@@ -163,6 +164,7 @@ test("phone opens both current views and retired workspace bookmarks resolve to 
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(home);
+  await page.getByRole("link", { name: "QA exercises" }).click();
   await expect(page.getByRole("heading", { name: title })).toBeVisible();
   await page.screenshot({
     path: "artifacts/navigation-redesign/leave-release-mobile.png",

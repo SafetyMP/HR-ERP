@@ -6,3 +6,6 @@ These records keep the original wording, paths and conversation references of pa
 | --- | --- |
 | [Planning before the stakeholder reset](planning/) | [Current workflow plan](../product/stakeholder-value-plan.md) and [deferred features](../product/deferred-platform-track.md) |
 | [Earlier collaboration reviews](meta/) | [Team responsibilities](../meta/agent-team-map.md) and [repository checks](../../AGENTS.md) |
+| [Earlier market goals](product/goal-beat-bamboohr-plus-payroll-stack.md) | [Current project scope](../DESIGN-PIVOT.md) |
+| [Benchmark brief](product/competitive-benchmark-executive-brief.md), [cost worksheet](product/competitive-ops-tco-worksheet.md) and [inventory](product/competitive-ops-inventory.md) | [Operations](../operations/package-and-pages.md) |
+| [Navigation redesign](product/navigation-redesign.md) and [completion baseline](product/codebase-completion-baseline.md) | [Product examples](../product/README.md) |

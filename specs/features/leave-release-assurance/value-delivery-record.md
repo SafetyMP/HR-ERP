@@ -2,7 +2,18 @@
 
 The HR systems owner must decide how much review to fund. QA supplies outcome evidence, people operations defines the balance rule, and the existing release approver decides whether the change ships. One fixture makes an employee-visible discrepancy reproducible and keeps the economics open to local measurement. [Case, business sources and evidence provenance](../../../demo/README.md)
 
-## Opening case · Which statement applies?
+## Booking impact
+
+The HR reviewer should be able to explain why an apparently affordable trip needs another check before an update reaches employees. QA should receive a reproducible case without retyping the numbers. The model covers hypothetical whole days at eight hours each. It neither calculates policy entitlement nor approves leave.
+
+1. Change the trip from nine days to ten. In the early reading, the display still covers it while the dated statement is eight hours short.
+2. Review the fix, then test equal hours from the wrong date. A matching number alone does not clear the change.
+3. Carry the plan and changed files into the QA download. Local replay rejects inconsistent fields and reports the manifest tier.
+4. Keep the previous [QA exercises](https://safetymp.github.io/HR-ERP/#exercises) accessible through their original bookmarks. Check for horizontal overflow at phone and desktop widths.
+
+[Day-by-day checks](../../../tests/unit/leave-plan.test.ts) · [Browser and exported file tests](../../../tests/demo/leave-planner.spec.ts)
+
+## Earlier case · Which statement applies?
 
 The first decision concerns what the portal shows when Alex checks a leave balance. The later manager decision concerns a different question. An HR reviewer should be able to identify the risk of counting future hours, open the dated statements, and pass a reproducible note to QA. The release approver retains authority.
 

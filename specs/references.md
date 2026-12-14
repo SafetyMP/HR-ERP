@@ -5,8 +5,8 @@ Use **only** these paths for agent and human planning. External `~/.cursor/plans
 | Topic | Path |
 | --- | --- |
 | **Forward plan (single source)** | [`docs/product/stakeholder-value-plan.md`](../docs/product/stakeholder-value-plan.md) |
-| Product north star | [`docs/product/goal-beat-bamboohr-plus-payroll-stack.md`](../docs/product/goal-beat-bamboohr-plus-payroll-stack.md) |
-| UAC measurement | [`docs/product/codebase-completion-baseline.md`](../docs/product/codebase-completion-baseline.md) |
+| Product north star | [`docs/_archived/product/goal-beat-bamboohr-plus-payroll-stack.md`](../docs/_archived/product/goal-beat-bamboohr-plus-payroll-stack.md) |
+| UAC measurement | [`docs/_archived/product/codebase-completion-baseline.md`](../docs/_archived/product/codebase-completion-baseline.md) |
 | Completion audits | [`docs/product/completion-audits/`](../docs/product/completion-audits/) |
 | Deferred / demo scope | [`docs/product/deferred-platform-track.md`](../docs/product/deferred-platform-track.md) |
 | PO operating model | [`docs/product/hr-product-owner-operating-model.md`](../docs/product/hr-product-owner-operating-model.md) |

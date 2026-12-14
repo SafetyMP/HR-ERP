@@ -28,7 +28,7 @@
 
 | Wave | Briefs | UAC | Status | Audit |
 | --- | --- | ---: | --- | --- |
-| ESS + manager core | 001–013 | 85 | Met | [baseline §3](./codebase-completion-baseline.md) |
+| ESS + manager core | 001–013 | 85 | Met | [baseline §3](../_archived/product/codebase-completion-baseline.md) |
 | Tier 1 mid-market | 014–017 | 30 | Met | [features-014-017](./completion-audits/features-014-017.md) |
 | Phase B bundle | 018–021 | 32 | Met | [features-018-021](./completion-audits/features-018-021.md) |
 | Product shell | 022 | 8 | Met | [features-022](./completion-audits/features-022.md) |
@@ -68,7 +68,7 @@ Track A **155/155** measures **feature audit closure**. Track B measures **refer
 
 | OKR | Target | Evidence |
 | --- | --- | --- |
-| Reference exit signed | 1 customer appendix complete | [reference-customer-exit-appendix-template.md](./reference-customer-exit-appendix-template.md) + `npm run verify:reference-exit` |
+| Reference exit signed | 1 customer appendix complete | [reference-customer-exit-appendix-template.md](pilot/reference-customer-exit-appendix-template.md) + `npm run verify:reference-exit` |
 | ESS friction | Top-5 tasks within scorecard budgets (**required** gate) | [ess-friction-scorecard.md](./ess-friction-scorecard.md) + `tests/e2e/ess-friction-budgets.spec.ts` |
 | W3 counsel | `w3_counsel_signoff_date` recorded | [counsel-track-w3-w7.md](./counsel-track-w3-w7.md) + [us-federal-withholding-placeholder.md](../compliance/us-federal-withholding-placeholder.md) |
 | W7 COBRA | `w7_cobra_notice_state` = `workflow_only` until 027 | [cobra-aca-counsel-gate.md](../compliance/cobra-aca-counsel-gate.md) |
@@ -88,10 +88,10 @@ Track A **155/155** measures **feature audit closure**. Track B measures **refer
 
 | Stakeholder | Outcome | Workstreams |
 | --- | --- | --- |
-| **Buyer / demo** | Unified HR+payroll story without platform-preview confusion | [Executive brief](./competitive-benchmark-executive-brief.md), demo runbook, hide Track D from buyer inventory |
-| **Reference customer** | Cancel BambooHR + payroll vendor for ESS + routine pay runs | [Reference customer exit runbook](./reference-customer-exit-runbook.md) |
+| **Buyer / demo** | Unified HR+payroll story without platform-preview confusion | [Executive brief](../_archived/product/competitive-benchmark-executive-brief.md), demo runbook, hide Track D from buyer inventory |
+| **Reference customer** | Cancel BambooHR + payroll vendor for ESS + routine pay runs | [Reference customer exit runbook](pilot/reference-customer-exit-runbook.md) |
 | **Engineering** | Plans match repo; in-repo canon only | This doc, [specs/references.md](../../specs/references.md), ADR cleanup |
-| **Finance / ops** | Honest TCO vs SaaS | [TCO worksheet](./competitive-ops-tco-worksheet.md) — inventory counts only updated |
+| **Finance / ops** | Honest TCO vs SaaS | [TCO worksheet](../_archived/product/competitive-ops-tco-worksheet.md) — inventory counts only updated |
 
 ---
 
@@ -105,7 +105,7 @@ Track A **155/155** measures **feature audit closure**. Track B measures **refer
 
 ### P1 — Reference customer exit (1–2 weeks)
 
-- [reference-customer-exit-runbook.md](./reference-customer-exit-runbook.md)
+- [reference-customer-exit-runbook.md](pilot/reference-customer-exit-runbook.md)
 - Filing via **partner handoff** from 018 JSON artifacts — no live agency e-file
 - COBRA: document **workflow start** vs **notice PDF** gap ([counsel gate](../compliance/cobra-aca-counsel-gate.md))
 
@@ -121,7 +121,7 @@ Track A **155/155** measures **feature audit closure**. Track B measures **refer
 
 ### P3 — Track B buyer-ready (ongoing)
 
-- [reference-customer-exit-runbook.md](./reference-customer-exit-runbook.md) + `npm run verify:reference-exit` — signed appendix for ≥1 reference customer
+- [reference-customer-exit-runbook.md](pilot/reference-customer-exit-runbook.md) + `npm run verify:reference-exit` — signed appendix for ≥1 reference customer
 - [ess-friction-scorecard.md](./ess-friction-scorecard.md) — Playwright budgets for top-5 ESS (**required** exit gate)
 - Brief **026** election change intent — **shipped** — [features-026](./completion-audits/features-026.md)
 - Brief **028** partner filing UX — **shipped** — [features-028](./completion-audits/features-028.md); record `w3_counsel_signoff_date` via [counsel-track-w3-w7.md](./counsel-track-w3-w7.md)
@@ -162,8 +162,8 @@ Track A **155/155** measures **feature audit closure**. Track B measures **refer
 
 | Track | Documents |
 | --- | --- |
-| **North star** | [goal-beat-bamboohr-plus-payroll-stack.md](./goal-beat-bamboohr-plus-payroll-stack.md) |
-| **Track A (155 UAC)** | [codebase-completion-baseline.md](./codebase-completion-baseline.md) · [completion-audits/README.md](./completion-audits/README.md) |
+| **North star** | [goal-beat-bamboohr-plus-payroll-stack.md](../_archived/product/goal-beat-bamboohr-plus-payroll-stack.md) |
+| **Track A (155 UAC)** | [codebase-completion-baseline.md](../_archived/product/codebase-completion-baseline.md) · [completion-audits/README.md](./completion-audits/README.md) |
 | **Phase C / 023–028** | [completion-audits/features-023-025.md](./completion-audits/features-023-025.md) · [features-026.md](./completion-audits/features-026.md) · [features-027.md](./completion-audits/features-027.md) · [features-028.md](./completion-audits/features-028.md) |
-| **Track B exit** | [reference-customer-exit-runbook.md](./reference-customer-exit-runbook.md) · [ess-friction-scorecard.md](./ess-friction-scorecard.md) · [counsel-track-w3-w7.md](./counsel-track-w3-w7.md) |
+| **Track B exit** | [reference-customer-exit-runbook.md](pilot/reference-customer-exit-runbook.md) · [ess-friction-scorecard.md](./ess-friction-scorecard.md) · [counsel-track-w3-w7.md](./counsel-track-w3-w7.md) |
 | **Platform / demo** | [deferred-platform-track.md](./deferred-platform-track.md) · [competitive-analysis-roadmap.md](../../specs/competitive-analysis-roadmap.md) |

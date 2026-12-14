@@ -65,6 +65,8 @@ const routes = [
       "lib/qa/change-review.ts",
       "scripts/review-change.ts",
       "demo/app/change-review.tsx",
+      "demo/app/leave-planner.tsx",
+      "lib/qa/leave-plan.ts",
     ],
     owner: "QA lead",
     question:

@@ -13,7 +13,7 @@
 
 ## Key docs
 
-- [competitive-ops-inventory.md](../../../../docs/product/competitive-ops-inventory.md)
+- [competitive-ops-inventory.md](../../../../docs/_archived/product/competitive-ops-inventory.md)
 - [phase1-production-checklist.md](../../../../docs/operations/phase1-production-checklist.md)
 - [vercel-managed-phase1-environment.md](../../../../docs/operations/vercel-managed-phase1-environment.md)
 

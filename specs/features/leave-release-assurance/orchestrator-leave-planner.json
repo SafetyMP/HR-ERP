@@ -1,0 +1,174 @@
+{
+  "ticketId": "leave-planner",
+  "riskTier": "T3",
+  "intent": "Explain and reproduce the booking consequence of an incorrect portal balance.",
+  "requiresPoCheckpoint": true,
+  "poCheckpoint": "The four booking impact checks in the value delivery record cover the employee, HR reviewer and QA.",
+  "suspectedPaths": [
+    ".cursor/rules/agent-devops-lifecycle.mdc",
+    ".cursor/skills/hr-devops-lifecycle/references/hr-erp-ops.md",
+    ".cursor/skills/hr-quality-lab/references/qa-playbook.md",
+    ".github/CODE_OF_CONDUCT.md",
+    ".github/CONTRIBUTING.md",
+    ".github/ISSUE_TEMPLATE/bug_report.yml",
+    ".github/copilot-instructions.md",
+    ".github/pull_request_template.md",
+    "AGENTS.md",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "demo/README.md",
+    "demo/app/change-review.tsx",
+    "demo/app/demo-client.tsx",
+    "demo/app/layout.tsx",
+    "demo/app/leave-planner.tsx",
+    "demo/app/planner.css",
+    "demo/app/release-case.tsx",
+    "docs/DESIGN-PIVOT.md",
+    "docs/DEVELOPMENT.md",
+    "docs/README.md",
+    "docs/_archived/README.md",
+    "docs/_archived/planning/2026-05-28-stakeholder-reset/README.md",
+    "docs/_archived/product/codebase-completion-baseline.md",
+    "docs/_archived/product/competitive-benchmark-executive-brief.md",
+    "docs/_archived/product/competitive-ops-inventory.md",
+    "docs/_archived/product/competitive-ops-tco-worksheet.md",
+    "docs/_archived/product/goal-beat-bamboohr-plus-payroll-stack.md",
+    "docs/_archived/product/navigation-redesign.md",
+    "docs/anonymization.md",
+    "docs/community/README.md",
+    "docs/community/github-branch-protection.md",
+    "docs/community/github-presentation.md",
+    "docs/compliance/filing-partner-transmission-gate.md",
+    "docs/factory-overlay.md",
+    "docs/meta/devops-product-lifecycle-framework.md",
+    "docs/meta/evergreen-open-source-positioning.md",
+    "docs/meta/factory-overlay.md",
+    "docs/operations/package-and-pages.md",
+    "docs/operations/phase1-production-checklist.md",
+    "docs/product/README.md",
+    "docs/product/codebase-completion-baseline.md",
+    "docs/product/competitive-benchmark-executive-brief.md",
+    "docs/product/competitive-ops-inventory.md",
+    "docs/product/competitive-ops-tco-worksheet.md",
+    "docs/product/completion-audits/README.md",
+    "docs/product/completion-audits/features-006-013.md",
+    "docs/product/completion-audits/features-018-021.md",
+    "docs/product/completion-audits/reference-customer-exit-validation.md",
+    "docs/product/deferred-platform-track.md",
+    "docs/product/ess-friction-scorecard.md",
+    "docs/product/feature-briefs/024-payroll-partner-export-connector.md",
+    "docs/product/goal-beat-bamboohr-plus-payroll-stack.md",
+    "docs/product/navigation-redesign.md",
+    "docs/product/pilot/reference-customer-exit-appendix-template.md",
+    "docs/product/pilot/reference-customer-exit-pilot-checklist.md",
+    "docs/product/pilot/reference-customer-exit-runbook.md",
+    "docs/product/pilot/track-d-po-decision.md",
+    "docs/product/reference-customer-exit-appendix-template.md",
+    "docs/product/reference-customer-exit-pilot-checklist.md",
+    "docs/product/reference-customer-exit-runbook.md",
+    "docs/product/stakeholder-value-plan.md",
+    "docs/product/track-d-po-decision.md",
+    "docs/security/anonymization.md",
+    "lib/qa/change-review.ts",
+    "lib/qa/leave-plan.ts",
+    "llms.txt",
+    "scripts/reference-customer-exit-verify.mjs",
+    "scripts/review-change.ts",
+    "specs/alignment/decisions/0009-mid-market-segment-strategy.md",
+    "specs/alignment/decisions/0015-devops-product-lifecycle-framework.md",
+    "specs/competitive-analysis-roadmap.md",
+    "specs/features/leave-release-assurance/orchestrator-leave-planner.json",
+    "specs/features/leave-release-assurance/value-delivery-record.md",
+    "specs/features/navigation-redesign/value-delivery-record.md",
+    "specs/governance/evidence/bundles/leave-planner.json",
+    "specs/governance/evidence/lane-signoffs/leave-planner.json",
+    "specs/references.md",
+    "specs/templates/ibp-checkpoint.md",
+    "tests/demo/effective-statement.spec.ts",
+    "tests/demo/leave-planner.spec.ts",
+    "tests/demo/static-demo.spec.ts",
+    "tests/unit/leave-plan.test.ts"
+  ],
+  "delegatedTaskPlan": [
+    {
+      "function": "scout",
+      "riskTier": "T3",
+      "parallelGroup": "discover",
+      "dependsOn": [],
+      "intent": "The prior eight-hour plan fits both balances. A ten-day plan exposes the booking consequence."
+    },
+    {
+      "function": "architect",
+      "riskTier": "T3",
+      "parallelGroup": "discover",
+      "dependsOn": [],
+      "intent": "Reuse the dated statement oracle and file routing. Keep the static browser exercise separate from employee actions."
+    },
+    {
+      "function": "counsel",
+      "riskTier": "T3",
+      "dependsOn": [
+        "architect"
+      ],
+      "intent": "Check that link moves preserve the filing review requirements and synthetic scope. No legal opinion."
+    },
+    {
+      "function": "release_ops",
+      "riskTier": "T3",
+      "dependsOn": [
+        "architect"
+      ],
+      "intent": "Retain the existing main validation, Pages publication and hosted verification workflow. Roll back via reviewed revert."
+    },
+    {
+      "function": "ai_governance_reviewer",
+      "riskTier": "T3",
+      "dependsOn": [
+        "architect"
+      ],
+      "readonly": true,
+      "intent": "Check link-only changes to governance references. No runtime review policy or authorization changes."
+    },
+    {
+      "function": "builder",
+      "riskTier": "T3",
+      "dependsOn": [
+        "counsel"
+      ],
+      "intent": "Add the trip planner, replayable case and task-based documentation."
+    },
+    {
+      "function": "sentinel",
+      "riskTier": "T3",
+      "parallelGroup": "validate",
+      "dependsOn": [
+        "builder"
+      ],
+      "intent": "Review synthetic inputs, bounded local replay and absence of new data access."
+    },
+    {
+      "function": "verifier",
+      "riskTier": "T3",
+      "parallelGroup": "validate",
+      "dependsOn": [
+        "builder"
+      ],
+      "intent": "Check all 144 supported combinations of trip length, reading and changed files, plus invalid inputs."
+    }
+  ],
+  "sopCycleId": "2026-12-hr-release-review",
+  "valueDeliveryRecordPath": "specs/features/leave-release-assurance/value-delivery-record.md",
+  "laneSignoffPath": "specs/governance/evidence/lane-signoffs/leave-planner.json",
+  "evidenceBundlePath": "specs/governance/evidence/bundles/leave-planner.json",
+  "humanDecisionRecord": {
+    "principal": "Repository owner",
+    "chosenStrategy": "Authorize comprehensive public demo redesign and documentation reorganization. Implementation details are engineering choices."
+  },
+  "collaborationPlan": {
+    "decisionOverview": "T3 comes from updating links in compliance and governance files. Independent review covers the local changes and does not approve deployment.",
+    "revalidationConfirmed": true,
+    "outputReviewRequired": true,
+    "outputReviewPassed": true
+  }
+}

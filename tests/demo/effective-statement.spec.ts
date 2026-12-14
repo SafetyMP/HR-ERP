@@ -9,14 +9,14 @@ for (const width of [390, 1280]) {
   }) => {
     await page.setViewportSize({ width, height: 860 });
     await page.goto(base + "/");
-    const entry = page.getByRole("link", {
-      name: "Start the PTO regression check",
+    const entry = page.getByRole("button", {
+      name: "Check the statement",
     });
     const opening = page.locator('[data-case-opening="hr"]');
     await expect(opening).toContainText("You’re the HR reviewer");
     await expect(opening).toContainText("paid time off (PTO)");
     await expect(opening).toContainText("December 10 at noon UTC");
-    await expect(opening).toContainText("whether to hold the update");
+    await expect(opening).toContainText("before the update goes live");
     await expect(entry).toBeVisible();
     await expect(entry).toBeInViewport({ ratio: 1 });
     const contrast = await entry.evaluate((e) => {
@@ -60,11 +60,12 @@ test("People Ops makes a scoped release call and can take away the evidence", as
   });
   await page.goto(base + "/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Can Alex trust this leave balance?",
+    "Can Alex cover ten days off?",
   );
   await expect(
     page.getByText("Reopen the November payroll handoff", { exact: true }),
   ).toHaveCount(0);
+  await page.getByRole("link", { name: "QA exercises" }).press("Enter");
   await page
     .getByRole("link", { name: "Start the PTO regression check" })
     .press("Enter", { timeout: 5000 });

@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import "./demo.css";
+import "./planner.css";
 
 export const metadata: Metadata = {
-  title: "HR ERP · The leave-balance release review",
+  title: "HR ERP · Can Alex cover ten days off?",
   description:
-    "Make a release recommendation about an employee’s dated PTO statement, then follow the request and evidence through HR.",
+    "Review a coding agent’s portal change before Alex books a trip. Check the leave statement, compare a fix and send QA a reproducible example.",
 };
 
 export default function DemoLayout({ children }: { children: ReactNode }) {

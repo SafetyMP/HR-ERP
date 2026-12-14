@@ -1,12 +1,12 @@
 # Package releases and the GitHub Pages demo
 
-The full application is a self-hosted source/container package. GitHub Pages is the maintained hosted demo at <https://safetymp.github.io/HR-ERP/>. Its leave-balance review and technical inspector use one synthetic employee request and six archived browser observations. The export runs entirely in the browser.
+The full application is a self-hosted source/container package. GitHub Pages is the maintained hosted demo at <https://safetymp.github.io/HR-ERP/>. The [leave planner](../../demo/README.md) compares an employee’s proposed trip against dated statements. The separate technical inspector retains six archived browser observations. The export runs entirely in the browser.
 
 ## Release sequence
 
 1. Changes reach `main` through a pull request subject to the repository's required checks, branch protection and rulesets.
 2. `Main validation and demo` runs seven CI/QA jobs on the merged commit, including a container build and HTTP smoke test. Only then does it call the reusable Pages workflow to build and test `demo/out`, record the commit in `release.json`, and upload that exact directory.
-3. The deploy job refuses an obsolete main commit, then publishes the uploaded artifact with GitHub's Pages actions. The hosted verification job checks `release.json` and runs the four browser scenarios against the deployed URL. A failed live check fails the workflow; inspect it before claiming delivery.
+3. The deploy job refuses an obsolete main commit, then publishes the uploaded artifact with GitHub's Pages actions. The hosted verification job checks `release.json` and runs the browser suite against the deployed URL. A failed live check fails the workflow; inspect it before claiming delivery.
 4. Semantic release follows successful main validation. It creates a tag and GitHub Release on the tested commit, using `GITHUB_TOKEN`. It does not create a version-bump commit, change branch protection, or need a bypass identity. Tags and release notes are the version authority; tracked package manifests remain unchanged.
 5. The release workflow calls container publishing explicitly for the released commit. GitHub source archives and signed GHCR containers are the distribution packages. No npm registry publication is configured.
 

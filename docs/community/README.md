@@ -10,7 +10,7 @@ Maintainers: after the first green Actions run, mirror required checks from [**`
 
 2. **Open-ended questions** — Setup, architecture, or "how does this work" questions go through the [documentation issue template](../../.github/ISSUE_TEMPLATE/documentation.yml) (GitHub Discussions is not enabled). Never post undisclosed vulnerabilities as issues — use [`SECURITY.md`](../../SECURITY.md).
 
-3. **Pull requests** — We follow the checklist in [`.github/pull_request_template.md`](../../.github/pull_request_template.md). Docs-only edits can use the [lightweight PR path](../../CONTRIBUTING.md#lightweight-prs-docs-only). Maintainers and automation aim for feedback that is **clear, kind, and actionable**: blocking findings are labeled as such; suggestions stay optional.
+3. **Pull requests** — We follow the checklist in [`.github/pull_request_template.md`](../../.github/pull_request_template.md). Docs-only edits can use the [lightweight PR path](../../.github/CONTRIBUTING.md#lightweight-prs-docs-only). Maintainers and automation aim for feedback that is **clear, kind, and actionable**: blocking findings are labeled as such; suggestions stay optional.
 
 4. **Agents** — Cursor and delegated tasks follow the community contract in [`AGENTS.md`](../../AGENTS.md). That keeps security, compliance, and QA expectations consistent—**not** to replace human reviewers.
 

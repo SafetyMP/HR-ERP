@@ -5,7 +5,7 @@
 **Forward plan:** [stakeholder-value-plan.md](../docs/product/stakeholder-value-plan.md)  
 **Phase anchor:** [ADR 0001 phase1 scope](alignment/decisions/0001-phase1-scope.md)
 
-Detailed TCO: [competitive-ops-tco-worksheet.md](../docs/product/competitive-ops-tco-worksheet.md) · Executive summary: [competitive-benchmark-executive-brief.md](../docs/product/competitive-benchmark-executive-brief.md)
+Detailed TCO: [competitive-ops-tco-worksheet.md](../docs/_archived/product/competitive-ops-tco-worksheet.md) · Executive summary: [competitive-benchmark-executive-brief.md](../docs/_archived/product/competitive-benchmark-executive-brief.md)
 
 ---
 
@@ -42,13 +42,13 @@ HR ERP is a **Phase 1 modular monolith** (Next.js + **single Postgres**) with en
 
 ### Segment verdict
 
-- **Mid-market target:** [BambooHR + separate payroll](../docs/product/goal-beat-bamboohr-plus-payroll-stack.md) — **W1–W5 met** for demo; **W6–W7 partial** until Phase C + counsel paths complete.
+- **Mid-market target:** [BambooHR + separate payroll](../docs/_archived/product/goal-beat-bamboohr-plus-payroll-stack.md) — **W1–W5 met** for demo; **W6–W7 partial** until Phase C + counsel paths complete.
 
 ---
 
 ## 4. Operations benchmark
 
-See [competitive-ops-inventory.md](../docs/product/competitive-ops-inventory.md). HR ERP wins on **control and extensibility**; SaaS wins on **operate cost per employee** unless a dedicated platform team exists.
+See [competitive-ops-inventory.md](../docs/_archived/product/competitive-ops-inventory.md). HR ERP wins on **control and extensibility**; SaaS wins on **operate cost per employee** unless a dedicated platform team exists.
 
 ---
 
@@ -119,6 +119,6 @@ See [competitive-ops-inventory.md](../docs/product/competitive-ops-inventory.md)
 | Artifact | Path |
 | --- | --- |
 | Stakeholder value plan | [stakeholder-value-plan.md](../docs/product/stakeholder-value-plan.md) |
-| Reference customer exit | [reference-customer-exit-runbook.md](../docs/product/reference-customer-exit-runbook.md) |
-| Completion baseline | [codebase-completion-baseline.md](../docs/product/codebase-completion-baseline.md) |
+| Reference customer exit | [reference-customer-exit-runbook.md](../docs/product/pilot/reference-customer-exit-runbook.md) |
+| Completion baseline | [codebase-completion-baseline.md](../docs/_archived/product/codebase-completion-baseline.md) |
 | Archive (pre-reset) | [planning archive](../docs/_archived/planning/2026-05-28-stakeholder-reset/) |

@@ -17,7 +17,7 @@ Routes and surfaces that support demos, QA, or architecture previews but are **n
 
 ## Track D — API scaffold (no Feature brief) — **quarantined in production**
 
-**PO decision (2026-05-30):** Quarantine until brief **029** funds one surface or code is removed. Production returns **404** `track_d_api_not_shipped` unless `TRACK_D_API_ENABLED=1` (Human authorization). **Decision record:** [track-d-po-decision.md](./track-d-po-decision.md) — remain quarantined; Brief 029 not funded.
+**PO decision (2026-05-30):** Quarantine until brief **029** funds one surface or code is removed. Production returns **404** `track_d_api_not_shipped` unless `TRACK_D_API_ENABLED=1` (Human authorization). **Decision record:** [track-d-po-decision.md](pilot/track-d-po-decision.md) — remain quarantined; Brief 029 not funded.
 
 Implementation: [`lib/api/v1/track-d-guard.ts`](../../lib/api/v1/track-d-guard.ts) at route entry.
 
@@ -40,7 +40,7 @@ Implementation: [`lib/api/v1/track-d-guard.ts`](../../lib/api/v1/track-d-guard.t
 | [026](./feature-briefs/026-benefits-election-change-intent.md) | In-app election change intent | **Shipped** — [audit](./completion-audits/features-026.md) |
 | [027](./feature-briefs/027-cobra-notice-pdf.md) | COBRA notice PDF | **Blocked (counsel)** — [audit](./completion-audits/features-027.md) |
 | [028](./feature-briefs/028-partner-filing-ux-counsel-package.md) | Partner filing UX + counsel package (W3) | **Shipped** — [audit](./completion-audits/features-028.md) |
-| 029 (optional) | Promote **one** Track D surface with UAC or delete scaffold | **Deferred** — [track-d-po-decision.md](./track-d-po-decision.md) |
+| 029 (optional) | Promote **one** Track D surface with UAC or delete scaffold | **Deferred** — [track-d-po-decision.md](pilot/track-d-po-decision.md) |
 
 ## Archived future-platform docs
 

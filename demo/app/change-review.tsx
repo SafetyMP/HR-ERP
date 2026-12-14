@@ -15,6 +15,22 @@ function display(read: BalanceRead) {
     : read.balanceHours + " h · " + read.balanceAsOfDate;
 }
 
+export function downloadReview(
+  review: ReturnType<typeof reviewExample>,
+  file: string,
+) {
+  const url = URL.createObjectURL(
+    new Blob([JSON.stringify(review, null, 2) + "\n"], {
+      type: "application/json",
+    }),
+  );
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = file;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export function ChangeReview({
   reading,
   onReading,
@@ -26,18 +42,6 @@ export function ChangeReview({
   const review = reviewExample(change, reading);
   const { plan, finding } = review;
   const file = "hr-review.json";
-  function download() {
-    const url = URL.createObjectURL(
-      new Blob([JSON.stringify(review, null, 2) + "\n"], {
-        type: "application/json",
-      }),
-    );
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = file;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
   return (
     <section
       id="change-review"
@@ -129,7 +133,11 @@ export function ChangeReview({
         ))}
       </ol>
       <p>{plan.scope}</p>
-      <button type="button" className="statement-primary" onClick={download}>
+      <button
+        type="button"
+        className="statement-primary"
+        onClick={() => downloadReview(review, file)}
+      >
         Download QA worksheet
       </button>
       <details>

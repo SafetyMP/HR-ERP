@@ -19,7 +19,7 @@ cd /path/to/HR-ERP
 npm ci
 ```
 
-If `npm ci` fails repeatedly under cloud-synced folders (for example **Downloads** with iCloud), clone or copy the repo to a local-only path and retry once. See [CONTRIBUTING.md](../CONTRIBUTING.md).
+If `npm ci` fails repeatedly under cloud-synced folders (for example **Downloads** with iCloud), clone or copy the repo to a local-only path and retry once. See [CONTRIBUTING.md](../.github/CONTRIBUTING.md).
 
 ## 2. Environment variables
 
@@ -175,5 +175,5 @@ cosign verify "ghcr.io/safetymp/hr-erp@sha256:DIGEST" \
 - [README.md](../README.md) — overview and links
 - [Frontend conventions](architecture/frontend.md) — UI patterns (employee shell, ESS prefetch)
 - [product/stakeholder-value-plan.md](./product/stakeholder-value-plan.md) — active forward plan
-- [product/reference-customer-exit-runbook.md](./product/reference-customer-exit-runbook.md) — reference customer exit
+- [product/reference-customer-exit-runbook.md](product/pilot/reference-customer-exit-runbook.md) — reference customer exit
 - [security/agent-mcp-threat-model.md](./security/agent-mcp-threat-model.md) — agents and MCP boundaries

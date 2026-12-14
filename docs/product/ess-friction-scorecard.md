@@ -71,4 +71,4 @@ Per-feature env vars (`HR_ERP_PAYSTUB_E2E_JWT`, etc.) remain supported in indivi
 | Benefits/PTO/Time > budget | Migrate client to `useAuthenticatedResource`; dedupe waterfall fetches; RSC prefetch on employee pages |
 | Profile >90s | Reduce section count above fold or server-prefetch profile GET |
 
-**Related:** [codebase-completion-baseline.md](./codebase-completion-baseline.md) Track B buyer-ready OKRs in [stakeholder-value-plan.md](./stakeholder-value-plan.md).
+**Related:** [codebase-completion-baseline.md](../_archived/product/codebase-completion-baseline.md) Track B buyer-ready OKRs in [stakeholder-value-plan.md](./stakeholder-value-plan.md).

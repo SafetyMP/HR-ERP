@@ -1,3 +1,5 @@
+> Historical design record. For the current project scope, see the [governance scaffold](../../DESIGN-PIVOT.md).
+
 # Employee and HR navigation redesign
 
 ## User need and scope
@@ -71,7 +73,7 @@ Logs and screenshots are retained locally under `artifacts/navigation-redesign/`
 
 Run `npm run demo:build` then `npm run demo:preview`; open `http://127.0.0.1:3109/HR-ERP/`. The standalone demo has nine supported screens and in-memory synthetic actions. Full application routes remain in the normal Next.js runtime.
 
-The initial `.github/workflows/demo-pages.yml` candidate validated pull requests and proposed default-branch manual dispatch; no remote workflow had run at the historical baseline. The authorized release now requires a validated PR artifact published through `gh-pages`, with the source PR kept open to avoid the unrelated Vercel main deployment. See the amended acceptance checks above and [demo instructions](../../demo/README.md). Publication and exact-commit remote evidence must be recorded after observation; they are not claimed here.
+The initial `.github/workflows/demo-pages.yml` candidate validated pull requests and proposed default-branch manual dispatch; no remote workflow had run at the historical baseline. The authorized release now requires a validated PR artifact published through `gh-pages`, with the source PR kept open to avoid the unrelated Vercel main deployment. See the amended acceptance checks above and [demo instructions](../../../demo/README.md). Publication and exact-commit remote evidence must be recorded after observation; they are not claimed here.
 
 ### Environment notes
 

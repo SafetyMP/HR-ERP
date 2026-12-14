@@ -49,4 +49,4 @@ The GitHub name `HR-ERP` still reads as an HR product. A later program may propo
 
 - Evergreen copy for forks and demos: [meta/evergreen-open-source-positioning.md](./meta/evergreen-open-source-positioning.md)
 - Community agent contract: [../AGENTS.md](../AGENTS.md)
-- Corporate/site overlay: [factory-overlay.md](./factory-overlay.md)
+- Corporate/site overlay: [factory-overlay.md](meta/factory-overlay.md)

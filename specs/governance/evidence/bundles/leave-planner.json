@@ -1,0 +1,12 @@
+{
+  "bundleId": "leave-planner",
+  "handoffPath": "specs/features/leave-release-assurance/orchestrator-leave-planner.json",
+  "sessionLaneStateHash": null,
+  "auditLogTailHash": null,
+  "ciRunUrl": null,
+  "principal": "Codex local engineering review",
+  "generatedAt": "2026-12-14T00:41:25.682Z",
+  "attestationVersion": 1,
+  "laneSignoffPath": "specs/governance/evidence/lane-signoffs/leave-planner.json",
+  "signature": null
+}

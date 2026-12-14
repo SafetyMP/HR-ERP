@@ -265,7 +265,9 @@ export function ReleaseCase({
       </a>
       <header className="case-top">
         <span>
-          <b>HR ERP</b> / Release review
+          <a href="#/">
+            <b>HR ERP</b> / Leave planner
+          </a>
         </span>
         {technical ? (
           <a href={viewLink(false, selection)}>Leave review</a>
@@ -278,51 +280,20 @@ export function ReleaseCase({
       <main id="release-main" ref={mainRef} tabIndex={-1}>
         {technical && <LeaveInspector view={view} desk={desk} />}
         <div hidden={technical}>
-          <section className="case-intro" data-case-opening="hr">
-            <div className="case-frame case-opening">
-              <div className="case-brief">
-                <p className="case-kicker">
-                  People Operations · Fictional case
-                </p>
-                <h1>Can Alex trust this leave balance?</h1>
-                <p className="case-deck">
-                  A coding agent changed how the employee portal selects a paid
-                  time off (PTO) statement. Alex is planning a day off. Counting
-                  future hours too early could leave Alex short.
-                </p>
-                <p className="case-deck mt-3">
-                  You’re the HR reviewer. Check the dates and tell quality
-                  assurance (QA) whether to hold the update.
-                </p>
-                <a
-                  className="statement-primary statement-entry"
-                  href="#statement-review"
-                >
-                  Start the PTO regression check
-                </a>
-              </div>
-              <section
-                className="case-statement"
-                aria-labelledby="release-stake"
+          <section className="case-intro">
+            <div className="case-frame">
+              <p className="case-kicker">Fictional records · QA lab</p>
+              <h1>Leave and payroll exercises</h1>
+              <p>
+                Replay the statement check, assign reviewers or inspect a
+                separate manager decision and payroll run.
+              </p>
+              <a
+                className="statement-primary statement-entry"
+                href="#statement-review"
               >
-                <h2 id="release-stake">Alex’s portal check</h2>
-                <dl>
-                  <div>
-                    <dt>When Alex looks</dt>
-                    <dd>December 10 at noon UTC</dd>
-                  </div>
-                  <div>
-                    <dt>What to compare</dt>
-                    <dd>
-                      The displayed hours and the statement in effect then
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>What to send QA</dt>
-                    <dd>A note with the build, time and both balances</dd>
-                  </div>
-                </dl>
-              </section>
+                Start the PTO regression check
+              </a>
             </div>
           </section>
           <div className="case-frame case-body">

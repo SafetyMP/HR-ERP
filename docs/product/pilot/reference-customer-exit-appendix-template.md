@@ -1,6 +1,6 @@
 # Reference customer exit — customer appendix (template)
 
-**Status:** Template — copy per customer; attach to [reference-customer-exit-runbook.md](./reference-customer-exit-runbook.md)  
+**Status:** Template — copy per customer; attach to [reference-customer-exit-runbook.md](reference-customer-exit-runbook.md)
 **Do not commit customer PII** in the shared repo; store signed copies in customer success systems.
 
 ---
@@ -37,9 +37,9 @@
 | 4 | Period lock + exceptions | | |
 | 5 | Partner filing handoff (not e-file) | | |
 | 6 | Benefits life events | | |
-| 7 | COBRA workflow start documented | | [counsel-track-w3-w7.md](./counsel-track-w3-w7.md) |
+| 7 | COBRA workflow start documented | | [counsel-track-w3-w7.md](../counsel-track-w3-w7.md) |
 | 8 | Webhooks + workers prod | | |
-| 9 | OIDC prod (no demo sign-in) | | [phase1-production-checklist.md](../operations/phase1-production-checklist.md) |
+| 9 | OIDC prod (no demo sign-in) | | [phase1-production-checklist.md](../../operations/phase1-production-checklist.md) |
 | 10 | Signed by HR + payroll leads | | This appendix |
 | 11 | ESS friction scorecard green on pilot JWT | | `ess-friction-budgets.spec.ts` output |
 

@@ -1,6 +1,6 @@
 # Copilot / community agents
 
-This repository is an **HR scaffold for testing agent governance** on a multi-tenant SaaS fixture. Do not move the community contract out of `AGENTS.md`. Factory/site overlay lives in `docs/factory-overlay.md`.
+This repository is an **HR scaffold for testing agent governance** on a multi-tenant SaaS fixture. Do not move the community contract out of `AGENTS.md`. Factory/site overlay lives in `docs/meta/factory-overlay.md`.
 
 ## Verify
 
