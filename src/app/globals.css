@@ -1,9 +1,12 @@
 @import "tailwindcss";
 
+/* Match next-themes, including a user override of the OS preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * Color-blind–friendly palette (Okabe–Ito–style-inspired):
  * — Primary actions: strong blue (not confused with red/green status pairs).
- * — Destructive: vermillion / orange-red (#D55E00), not pure “traffic green/red”.
+ * — Destructive: vermillion / orange-red (#AD4900), not pure “traffic green/red”.
  * — Neutrals for chrome; never rely on hue alone — pair with labels, weight, borders.
  * `.dark` is set by next-themes on <html>.
  */
@@ -20,7 +23,7 @@
   --primary-foreground: #ffffff;
   --primary-muted: #e8f2fa;
   /* Vermillion (Okabe–Ito) — high luminance contrast vs blue */
-  --destructive: #d55e00;
+  --destructive: #ad4900;
   --destructive-foreground: #ffffff;
   --ring: #0072b2;
   --muted: #e8eef4;

@@ -9,6 +9,10 @@
   font: 1.02rem/1.55 var(--font-geist-sans);
   font-variant-numeric: tabular-nums;
 }
+.lp ::selection {
+  background: #ffcf9e;
+  color: #32132d;
+}
 .lp :focus-visible {
   outline: 3px solid #6f32a8;
   outline-offset: 4px;
@@ -796,6 +800,10 @@
 }
 .hr-work .hr-files h3 {
   color: white;
+}
+.hr-picker input::placeholder {
+  color: #77536d;
+  opacity: 1;
 }
 .hr-actor {
   display: block;

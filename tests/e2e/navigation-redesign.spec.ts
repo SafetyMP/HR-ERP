@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { expectReadableText } from "../helpers/text-contrast";
 
 test.use({ serviceWorkers: "block" });
 
@@ -208,3 +209,54 @@ for (const width of [390, 1280])
       await expect(page).toHaveURL(/\/hr\/payroll-runs$/);
     },
   );
+
+for (const colorScheme of ["light", "dark"] as const) {
+  test(
+    "An explicit workspace theme overrides " + colorScheme + " system colors",
+    async ({ page }) => {
+      const opposite = colorScheme === "light" ? "dark" : "light";
+      await page.emulateMedia({ colorScheme });
+      await page.setViewportSize({ width: 320, height: 840 });
+      await page.goto("/manager/team-attendance");
+      const toggle = page.getByRole("button", { name: "Toggle theme" });
+      const heading = page.getByRole("heading", {
+        name: "Team attendance today",
+      });
+      await expect(page.getByRole("button", { name: "Account" })).toBeVisible();
+      await expect(page.locator("html")).toHaveCSS("color-scheme", colorScheme);
+      await expectReadableText(page.getByText("People leadership"));
+      await expectReadableText(heading);
+      await toggle.click();
+      await expect(page.locator("html")).toHaveCSS("color-scheme", opposite);
+      await expectReadableText(heading);
+      await expectReadableText(page.getByText(/Snapshot of who punched/));
+      await page.getByRole("button", { name: "Find a page" }).click();
+      const finder = page.getByRole("dialog");
+      await expect(finder.getByRole("textbox")).toBeFocused();
+      await expectReadableText(finder.getByRole("status"));
+      await page.keyboard.press("Escape");
+      await page.goto("/employee/hr-request");
+      const topic = page.getByLabel("Topic");
+      await expect(topic).toHaveCSS("color-scheme", opposite);
+      await expectReadableText(topic);
+      const send = page.getByRole("button", { name: "Submit to HR" });
+      await expect(send).toBeDisabled();
+      await expectReadableText(send);
+      await expectReadableText(
+        page.getByLabel("What do you need?"),
+        "::placeholder",
+      );
+      await page.getByLabel("What do you need?").fill("Sample question");
+      await expect(send).toBeEnabled();
+      await expectReadableText(send);
+      await toggle.click();
+      await expect(page.locator("html")).toHaveCSS("color-scheme", colorScheme);
+      await expectReadableText(topic);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+    },
+  );
+}

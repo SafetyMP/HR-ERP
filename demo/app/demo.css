@@ -25,6 +25,7 @@ select {
 }
 
 ::selection {
+  color: var(--foreground);
   background: var(--primary-muted);
 }
 
@@ -524,7 +525,7 @@ select {
 .close-actions button,.guide-tabs a,.close-case .case-links button {border:1px solid #889e7d;background:white;color:#2c5339;border-radius:.25rem;padding:.45rem .65rem;font:inherit;}
 .guide-tabs a {text-decoration:none;}
 .guide-tabs [aria-current] {background:#294d32;color:white;}
-.close-actions button:disabled {opacity:.48;cursor:default;}
+.close-actions button:disabled {background:#ebefe7;color:#495a4d;border-style:dashed;cursor:default;}
 .desk-feedback:not(:empty),.tech-panel {background:#f3f5ec;padding:.8rem 1rem;}
 .pay-register {border-collapse:collapse;width:100%;max-width:38rem;margin:.75rem 0;}
 .pay-register td,.pay-register th,.pay-register caption {text-align:left;padding:.25rem .4rem;border-bottom:1px solid #d2dcca;}
