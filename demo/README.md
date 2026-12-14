@@ -4,7 +4,11 @@
 
 1. Choose **Check the statement**. Ten days would leave eight hours according to the portal, but the effective balance is eight hours short.
 2. Recommend a hold or a pass. Compare **Corrected lookup** and **Equal hours, different dates**. Even when nine days fit, the wrong date is a reason to investigate.
-3. Change the files in the update. Open each reviewer’s assignment to see their check and its limits. Choose **Ask QA to trace the balance**. The trip, balance finding and reviewer list stay with you through the investigation.
+3. Choose **Review the corrected update**. The display now agrees with the dated statement. Take the role of the release approver. Compare **Release this update** with **Hold for evidence**, then try **Approval first** and **Denial first** for the same manager on two tabs. Each attempt starts with a fresh pending test request. One outcome means arranging cover, the other keeps the test employee on the schedule.
+4. Under **What else changed?**, split out the manager change with **Balance lookup only**. Compare the cost of waiting for an unrelated test with the risk of releasing an update that touches pay. Changing trip length or scope clears prior release evidence.
+5. Change the files in the update. Open each reviewer’s assignment to see their check and its limits. Choose **Ask QA to trace the balance**. The trip, balance finding and reviewer list stay with you through the investigation.
+
+The two-tab simulation uses the [generated status rule](../lib/leave/decision-source.generated.ts). It shows ordered transitions in memory. Only a separate [database test](../tests/integration/workflows/manager-leave-decision.integration.test.ts) exercises competing writes and checks the stored decision.
 
 ## Evaluate the review process
 

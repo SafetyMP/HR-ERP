@@ -10,6 +10,7 @@ The HR reviewer should be able to explain why an apparently affordable trip need
 2. Review the fix, then test equal hours from the wrong date. A matching number alone does not clear the change.
 3. Carry the plan and changed files into Technical review. Use the simulated trace and clock to distinguish identical readings, then return to the same plan. Keep the command-line replay checks for earlier examples.
 4. Keep the previous [QA exercises](https://safetymp.github.io/HR-ERP/#exercises) accessible through their original bookmarks. Check for horizontal overflow at phone and desktop widths.
+5. Recheck the corrected update as the release approver. Distinguish the risk of releasing a manager change based on the balance alone from the delay of holding a balance-only fix. Exercise both submission orders with the existing status rule. Retain the recommendation through Technical review and clear it when the trip or affected files change.
 
 [Day-by-day checks](../../../tests/unit/leave-plan.test.ts) · [Planner and source trace tests](../../../tests/demo/leave-planner.spec.ts)
 

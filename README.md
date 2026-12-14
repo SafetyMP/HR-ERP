@@ -2,7 +2,9 @@
 
 **Review an AI-written change before employees rely on it.** HR ERP is a teaching project for HR leaders, quality teams and engineers. It combines a fictional employee portal with file-based risk tiers and reproducible tests.
 
-[**Would you release this HR update?**](https://safetymp.github.io/HR-ERP/) Alex wants ten days off. The portal shows 88 hours. An 80-hour trip appears to fit, but only 72 hours are in effect today. Decide whether to hold the update, compare a correction and open **Technical review** to see what QA can prove from two identical readings. No login or database required.
+[**Would you release this HR update?**](https://safetymp.github.io/HR-ERP/) Alex wants ten days off. The portal shows 88 hours. An 80-hour trip appears to fit, but only 72 hours are in effect today. Make HR’s recommendation. Then take the release approver’s seat. The balance is fixed, but the update also changes manager approvals. Try conflicting submissions from two tabs and decide what can ship. No login or database required.
+
+[**SafetyMP · Before Alex books the flight**](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/hr.md) traces the move from building an employee portal to testing which checks should follow an AI-written change.
 
 ## What a team can learn
 

@@ -514,3 +514,50 @@
     max-width: 31rem;
   }
 }
+.lp .lp-next,
+.lp .lp-lesson,
+.lp-round > p + p,
+.lp-round .lp-actions,
+.lp-tab-report {
+  margin-top: 0.85rem;
+}
+.lp .lp-lesson {
+  color: var(--berry);
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+.lp .lp-round {
+  font-size: 0.97rem;
+}
+.lp .lp-round .lp-alt {
+  padding: 0.65rem 0.8rem;
+  min-height: 2.85rem;
+  font-size: 0.9rem;
+}
+.lp-verdict,
+.lp-tabs {
+  margin-top: 0.8rem;
+  padding: 0.9rem;
+  border-radius: 0.75rem;
+}
+.lp-verdict {
+  background: var(--plum);
+  color: white;
+}
+.lp-tabs {
+  background: #ffe1df;
+}
+.lp-tab-report p {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #d5a1b5;
+  padding-block: 0.38rem;
+}
+
+@media (min-width: 791px) {
+  .lp-brief:has(.lp-round) + .lp-pass {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+  }
+}
