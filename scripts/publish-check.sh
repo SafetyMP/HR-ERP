@@ -3,7 +3,7 @@
 #
 # HR ERP ships curated .cursor/ assets (mcp.json, skills/, governance/). Full
 # Cursor hooks.json may live at repo root (legacy harness) or under
-# `_archives/harness-v4/` when `.corp-harness/site.json` is present (site contract).
+# `docs/_archived/harness-v4/` when `.corp-harness/site.json` is present (site contract).
 # Generic `harness publish-doctor` warns on hooks/mcp; this script applies the
 # repo-specific policy and is the CI gate.
 set -euo pipefail
@@ -74,13 +74,13 @@ fi
 
 # OSS files
 missing=()
-for f in LICENSE README.md SECURITY.md; do
+for f in LICENSE README.md .github/SECURITY.md; do
   [[ -f "$ROOT/$f" ]] || missing+=("$f")
 done
 if ((${#missing[@]})); then
   bad "oss-files" "Missing OSS files: ${missing[*]}"
 else
-  ok "oss-files" "OSS files present: LICENSE, README.md, SECURITY.md"
+  ok "oss-files" "OSS files present: LICENSE, README.md, .github/SECURITY.md"
 fi
 
 # .opencode/
@@ -107,7 +107,7 @@ else
   if [[ "$site_contract" -eq 1 ]]; then
     # Site program: live Cursor hook entrypoint archived; keep shared libs for governance:ci.
     [[ -f "$cursor/hooks/lib.mjs" ]] || harness_issues+=("missing .cursor/hooks/lib.mjs (governance scripts)")
-    archived_hooks="$(find "$ROOT/_archives" -path '*/.cursor/hooks.json' 2>/dev/null | head -n 1 || true)"
+    archived_hooks="$(find "$ROOT/docs/_archived/harness-v4" -path '*/.cursor/hooks.json' 2>/dev/null | head -n 1 || true)"
     if [[ -z "$archived_hooks" && ! -f "$cursor/hooks.json" ]]; then
       harness_issues+=("site contract requires archived or live .cursor/hooks.json")
     fi

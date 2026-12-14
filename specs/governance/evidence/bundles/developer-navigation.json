@@ -1,0 +1,12 @@
+{
+  "bundleId": "developer-navigation",
+  "handoffPath": "specs/features/developer-navigation/orchestrator-handoff.json",
+  "sessionLaneStateHash": null,
+  "auditLogTailHash": null,
+  "ciRunUrl": null,
+  "principal": "Codex local verification only",
+  "generatedAt": "2026-12-14T04:52:21.936Z",
+  "attestationVersion": 1,
+  "laneSignoffPath": "specs/governance/evidence/lane-signoffs/developer-navigation.json",
+  "signature": null
+}

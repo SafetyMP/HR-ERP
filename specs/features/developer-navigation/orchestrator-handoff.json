@@ -1,0 +1,146 @@
+{
+  "ticketId": "developer-navigation",
+  "riskTier": "T3",
+  "intent": "Connect the technical replay to source and group supporting files without changing delivery settings.",
+  "requiresPoCheckpoint": true,
+  "poCheckpoint": "The value record covers the code trace, runner discovery and root layout.",
+  "suspectedPaths": [
+    ".dockerignore",
+    ".github/CODE_OF_CONDUCT.md",
+    ".github/CONTRIBUTING.md",
+    ".github/SECURITY.md",
+    ".github/workflows/demo-pages.yml",
+    ".prettierrc",
+    ".releaserc.json",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "README.md",
+    "SECURITY.md",
+    "_archives/harness-v4/**",
+    "demo/app/balance-replay.tsx",
+    "demo/app/change-review.tsx",
+    "demo/app/demo-model.ts",
+    "demo/app/leave-inspector.tsx",
+    "demo/app/leave-planner.tsx",
+    "demo/app/planner.css",
+    "demo/app/source-link.tsx",
+    "deploy/docker/README.md",
+    "deploy/docker/compose.app.yml",
+    "docker/README.md",
+    "docker/compose.app.yml",
+    "docs/DEVELOPMENT.md",
+    "docs/README.md",
+    "docs/_archived/CHANGELOG.md",
+    "docs/_archived/README.md",
+    "docs/_archived/harness-v4/**",
+    "docs/community/README.md",
+    "docs/community/local-development.md",
+    "docs/community/notebooks/README.md",
+    "docs/meta/README.md",
+    "docs/meta/agent-team-map.md",
+    "docs/meta/cursor-3-native-runtime.md",
+    "docs/meta/cursor-capability-baseline.md",
+    "docs/meta/factory-overlay.md",
+    "docs/meta/harness-operator-checklist.md",
+    "docs/meta/hook-rollout-schedule.md",
+    "docs/operations/phase1-production-checklist.md",
+    "llms.txt",
+    "notebooks/README.md",
+    "package.json",
+    "playwright.demo.config.ts",
+    "playwright.navigation.config.ts",
+    "scripts/publish-check.sh",
+    "specs/alignment/decisions/0003-container-supply-chain.md",
+    "specs/features/developer-navigation/orchestrator-handoff.json",
+    "specs/features/developer-navigation/value-delivery-record.md",
+    "specs/governance/evidence/bundles/developer-navigation.json",
+    "specs/governance/evidence/lane-signoffs/developer-navigation.json",
+    "tests/README.md",
+    "tests/demo/balance-replay.spec.ts",
+    "tests/playwright.demo.config.ts",
+    "tests/playwright.navigation.config.ts",
+    "tests/vitest.config.ui.mts",
+    "vitest.config.ui.mts"
+  ],
+  "delegatedTaskPlan": [
+    {
+      "function": "scout",
+      "riskTier": "T3",
+      "parallelGroup": "discover",
+      "dependsOn": [],
+      "intent": "Identify automatic config discovery, explicitly selected configurations and current source routes."
+    },
+    {
+      "function": "architect",
+      "riskTier": "T3",
+      "parallelGroup": "discover",
+      "dependsOn": [],
+      "intent": "Retain defaults at root, use package metadata for release and formatting, and group alternate test configurations under tests."
+    },
+    {
+      "function": "counsel",
+      "riskTier": "T3",
+      "dependsOn": [
+        "architect"
+      ],
+      "intent": "Limit review to preserving the security reporting channel and the synthetic exercise boundary. No legal or payroll approval."
+    },
+    {
+      "function": "release_ops",
+      "riskTier": "T3",
+      "dependsOn": [
+        "architect"
+      ],
+      "intent": "Check the moved Pages config, release and Compose settings and the publication check. Hosted rollout remains separate."
+    },
+    {
+      "function": "ai_governance_reviewer",
+      "riskTier": "T3",
+      "dependsOn": [
+        "architect"
+      ],
+      "readonly": true,
+      "intent": "Confirm that only link targets changed in the Cursor references and the frozen harness tree is identical."
+    },
+    {
+      "function": "builder",
+      "riskTier": "T3",
+      "dependsOn": [
+        "counsel"
+      ],
+      "intent": "Group supporting files, update scripts and links, and map the browser trace to source and regression tests."
+    },
+    {
+      "function": "sentinel",
+      "riskTier": "T3",
+      "parallelGroup": "validate",
+      "dependsOn": [
+        "builder"
+      ],
+      "intent": "Check for new permissions, secrets or changes to release controls. The workflow changes only the test config path."
+    },
+    {
+      "function": "verifier",
+      "riskTier": "T3",
+      "parallelGroup": "validate",
+      "dependsOn": [
+        "builder"
+      ],
+      "intent": "Use local Chromium for both relocated suites, UI tests, source assertions and config resolution checks."
+    }
+  ],
+  "sopCycleId": "2026-12-hr-navigation",
+  "valueDeliveryRecordPath": "specs/features/developer-navigation/value-delivery-record.md",
+  "laneSignoffPath": "specs/governance/evidence/lane-signoffs/developer-navigation.json",
+  "evidenceBundlePath": "specs/governance/evidence/bundles/developer-navigation.json",
+  "humanDecisionRecord": {
+    "principal": "Repository owner",
+    "chosenStrategy": "Make code and project purpose explicit in the README and technical demo, and organize the repository root. Paths and implementation are engineering choices."
+  },
+  "collaborationPlan": {
+    "decisionOverview": "The coordinating agent independently reviewed the staged release controls, governance link repairs, archive integrity and security boundaries. Local review does not approve publication.",
+    "revalidationConfirmed": true,
+    "outputReviewRequired": true,
+    "outputReviewPassed": true
+  }
+}

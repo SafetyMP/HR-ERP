@@ -1,6 +1,6 @@
 # Cursor 3 native runtime — HR ERP operator guide
 
-Operator guide for **Cursor 3.x** (3.6+) native agent runtime aligned with ADR [0011](../../specs/alignment/decisions/0011-function-lane-orchestration.md) function lanes. The [`.cursor/hooks.json`](../../_archives/harness-v4/20260717T201555Z/.cursor/hooks.json) registration file is archived. This checkout uses [shared hook libraries](../../.cursor/hooks/) in governance scripts. Run the checks in [AGENTS.md](../../AGENTS.md) before merging.
+Operator guide for **Cursor 3.x** (3.6+) native agent runtime aligned with ADR [0011](../../specs/alignment/decisions/0011-function-lane-orchestration.md) function lanes. The [`.cursor/hooks.json`](../_archived/harness-v4/20260717T201555Z/.cursor/hooks.json) registration file is archived. This checkout uses [shared hook libraries](../../.cursor/hooks/) in governance scripts. Run the checks in [AGENTS.md](../../AGENTS.md) before merging.
 
 **Prerequisites:** Cursor 3.6+, Agents Window (`Cmd+Shift+P → Agents Window`), **Auto-review** as the recommended Run Mode (Settings → Agents). Pair Auto-review with CI. See [Defense in depth](#defense-in-depth-mid-2026).
 

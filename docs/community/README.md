@@ -1,6 +1,6 @@
 # Community & contributor experience
 
-[Local setup](local-development.md) · [Run tests](../QA.md) · [Project scope](../DESIGN-PIVOT.md) · [Contribution guide](../../.github/CONTRIBUTING.md) · [All documentation](../README.md)
+[Local setup](local-development.md) · [Run tests](../QA.md) · [Project scope](../DESIGN-PIVOT.md) · [Contribution guide](../../.github/CONTRIBUTING.md) · [Exploratory notebooks](notebooks/README.md) · [All documentation](../README.md)
 
 Start with the [static demo](../../demo/README.md) to reproduce a simulated statement read. Use the full application and a disposable database to check competing writes or tenant isolation.
 
@@ -10,7 +10,7 @@ Maintainers: after the first green Actions run, mirror required checks from [**`
 
 1. **Issues** — Describe what you expected, what happened, and how to reproduce. Use the [bug report](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository) template when available. We only use **synthetic** data in repros and fixtures (no real employee or tax data).
 
-2. **Open-ended questions** — Setup, architecture, or "how does this work" questions go through the [documentation issue template](../../.github/ISSUE_TEMPLATE/documentation.yml) (GitHub Discussions is not enabled). Never post undisclosed vulnerabilities as issues — use [`SECURITY.md`](../../SECURITY.md).
+2. **Open-ended questions** — Setup, architecture, or "how does this work" questions go through the [documentation issue template](../../.github/ISSUE_TEMPLATE/documentation.yml) (GitHub Discussions is not enabled). Never post undisclosed vulnerabilities as issues — use [`SECURITY.md`](../../.github/SECURITY.md).
 
 3. **Pull requests** — We follow the checklist in [`.github/pull_request_template.md`](../../.github/pull_request_template.md). Docs-only edits can use the [lightweight PR path](../../.github/CONTRIBUTING.md#lightweight-prs-docs-only). Maintainers and automation aim for feedback that is **clear, kind, and actionable**: blocking findings are labeled as such; suggestions stay optional.
 

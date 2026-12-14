@@ -1,6 +1,6 @@
 # Hook rollout schedule (v4)
 
-This is the historical v4 rollout. The [hook registration file](../../_archives/harness-v4/20260717T201555Z/.cursor/hooks.json) is archived. The [current checks](../../AGENTS.md#commands) use shared libraries. A mode setting alone does not register IDE hooks.
+This is the historical v4 rollout. The [hook registration file](../_archived/harness-v4/20260717T201555Z/.cursor/hooks.json) is archived. The [current checks](../../AGENTS.md#commands) use shared libraries. A mode setting alone does not register IDE hooks.
 
 The schedule used [`.cursor/governance/hook-mode.json`](../../.cursor/governance/hook-mode.json).
 
@@ -14,7 +14,7 @@ Runtime health (local IDE): `npm run governance:audit` · `npm run governance:au
 | 2026-05-28 | `enforceAfter` | Global hook mode → enforce (unless `GOVERNANCE_HOOK_MODE` override) |
 | 2026-06-06 | `laneStateShadowUntil` ends | Session lane state authoritative for gap reports |
 | 2026-06-13 | `handoffDiscoverStrictFrom` | T2+ diffs must have discoverable `specs/**/orchestrator-handoff.json` |
-| 2026-06-20 | `preToolUseDenyT3From` | T3+ builder Tasks **denied** until counsel lane started ([pre-tool-use.mjs](../../_archives/harness-v4/20260717T201555Z/.cursor/hooks/pre-tool-use.mjs)) |
+| 2026-06-20 | `preToolUseDenyT3From` | T3+ builder Tasks **denied** until counsel lane started ([pre-tool-use.mjs](../_archived/harness-v4/20260717T201555Z/.cursor/hooks/pre-tool-use.mjs)) |
 | 2026-06-28 | `routerHintsEnforceFrom` | Adaptation router hints shadow → enforce |
 
 ## Dynamic enforcement in the v4 scripts

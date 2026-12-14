@@ -15,4 +15,3 @@ coverage
 *.log
 specs/
 docs/
-notebooks/

@@ -1,0 +1,72 @@
+{
+  "handoffId": "developer-navigation",
+  "ticketId": "developer-navigation",
+  "principal": "Codex engineering review of local changes only",
+  "generatedAt": "2026-12-14T04:52:21.778832+00:00",
+  "lanes": [
+    {
+      "function": "scout",
+      "verifier": "Codex implementer",
+      "artifactPath": "specs/features/developer-navigation/value-delivery-record.md",
+      "signedAt": "2026-12-14T04:52:21.778832+00:00",
+      "status": "complete",
+      "scope": "Identify automatic config discovery, explicitly selected configurations and current source routes."
+    },
+    {
+      "function": "architect",
+      "verifier": "Codex implementer",
+      "artifactPath": "specs/features/developer-navigation/value-delivery-record.md",
+      "signedAt": "2026-12-14T04:52:21.778832+00:00",
+      "status": "complete",
+      "scope": "Retain defaults at root, use package metadata for release and formatting, and group alternate test configurations under tests."
+    },
+    {
+      "function": "counsel",
+      "verifier": "Codex implementer",
+      "artifactPath": "specs/features/developer-navigation/value-delivery-record.md",
+      "signedAt": "2026-12-14T04:52:21.778832+00:00",
+      "status": "complete",
+      "scope": "Limit review to preserving the security reporting channel and the synthetic exercise boundary. No legal or payroll approval."
+    },
+    {
+      "function": "release_ops",
+      "verifier": "Codex implementer",
+      "artifactPath": "specs/features/developer-navigation/value-delivery-record.md",
+      "signedAt": "2026-12-14T04:52:21.778832+00:00",
+      "status": "complete",
+      "scope": "Check the moved Pages config, release and Compose settings and the publication check. Hosted rollout remains separate."
+    },
+    {
+      "function": "ai_governance_reviewer",
+      "verifier": "Codex coordinating reviewer",
+      "artifactPath": "specs/features/developer-navigation/value-delivery-record.md",
+      "signedAt": "2026-12-14T04:52:21.778832+00:00",
+      "status": "complete",
+      "scope": "Confirm that only link targets changed in the Cursor references and the frozen harness tree is identical."
+    },
+    {
+      "function": "builder",
+      "verifier": "Codex implementer",
+      "artifactPath": "specs/features/developer-navigation/value-delivery-record.md",
+      "signedAt": "2026-12-14T04:52:21.778832+00:00",
+      "status": "complete",
+      "scope": "Group supporting files, update scripts and links, and map the browser trace to source and regression tests."
+    },
+    {
+      "function": "sentinel",
+      "verifier": "Codex coordinating reviewer",
+      "artifactPath": "specs/features/developer-navigation/value-delivery-record.md",
+      "signedAt": "2026-12-14T04:52:21.778832+00:00",
+      "status": "complete",
+      "scope": "Check for new permissions, secrets or changes to release controls. The workflow changes only the test config path."
+    },
+    {
+      "function": "verifier",
+      "verifier": "Codex implementer",
+      "artifactPath": "specs/features/developer-navigation/value-delivery-record.md",
+      "signedAt": "2026-12-14T04:52:21.778832+00:00",
+      "status": "complete",
+      "scope": "Use local Chromium for both relocated suites, UI tests, source assertions and config resolution checks."
+    }
+  ]
+}

@@ -162,7 +162,7 @@ OpenAPI lives in `contracts/openapi/`; Spectral rules in `contracts/.spectral.ya
 
 ## Verify a release image
 
-The [container workflow](../../.github/workflows/publish-ghcr.yml) signs the image digest. Choose the release you intend to run and replace `DIGEST` below with its SHA-256 hex value. Use the [Compose guide](../../docker/README.md) for a local build.
+The [container workflow](../../.github/workflows/publish-ghcr.yml) signs the image digest. Choose the release you intend to run and replace `DIGEST` below with its SHA-256 hex value. Use the [Compose guide](../../deploy/docker/README.md) for a local build.
 
 ```bash
 cosign verify "ghcr.io/safetymp/hr-erp@sha256:DIGEST" \

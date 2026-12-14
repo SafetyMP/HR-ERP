@@ -15,6 +15,37 @@
   "workspaces": [
     "packages/*"
   ],
+  "prettier": {
+    "semi": true,
+    "singleQuote": false,
+    "trailingComma": "all",
+    "plugins": []
+  },
+  "release": {
+    "branches": ["main", "master"],
+    "plugins": [
+      [
+        "@semantic-release/commit-analyzer",
+        {
+          "preset": "conventionalcommits"
+        }
+      ],
+      [
+        "@semantic-release/release-notes-generator",
+        {
+          "preset": "conventionalcommits"
+        }
+      ],
+      [
+        "@semantic-release/github",
+        {
+          "successCommentCondition": false,
+          "failCommentCondition": false,
+          "releasedLabels": false
+        }
+      ]
+    ]
+  },
   "scripts": {
     "verify:lean": "lean -DwarningAsError=true --run formal/RiskTiers.lean && lean -DwarningAsError=true --run formal/LeaveDecision.lean && lean -DwarningAsError=true --run formal/PayrollClose.lean && lean -DwarningAsError=true --run formal/FilingCurrency.lean && lean -DwarningAsError=true --run formal/ExportBinding.lean && lean -DwarningAsError=true --run formal/PtoStatement.lean",
     "dev": "next dev",
@@ -72,7 +103,7 @@
     "db:verify": "tsx scripts/db-verify-migration.ts",
     "db:load:fixtures": "tsx scripts/db-load-employee-scenarios.ts",
     "test": "vitest run",
-    "test:ui": "vitest run --config vitest.config.ui.mts",
+    "test:ui": "vitest run --config tests/vitest.config.ui.mts",
     "test:payroll": "npm run test --workspace @hr-erp/payroll-calc",
     "test:integration": "vitest run tests/integration",
     "test:core-hr": "tsx scripts/core-hr-postgres-suite.ts",
@@ -102,12 +133,12 @@
     "qa:failure-envelope": "bash scripts/qa-print-failure-envelope.sh",
     "publish:check": "bash scripts/publish-check.sh",
     "verify": "bash scripts/verify.sh",
-    "test:navigation": "playwright test --config playwright.navigation.config.ts",
+    "test:navigation": "playwright test --config tests/playwright.navigation.config.ts",
     "demo:dev": "next dev demo --hostname 127.0.0.1 --port 3108",
     "demo:build": "next build demo --webpack",
     "demo:typecheck": "tsc --noEmit --project demo/tsconfig.json",
     "demo:preview": "node scripts/serve-static-demo.mjs",
-    "demo:test": "playwright test --config playwright.demo.config.ts"
+    "demo:test": "playwright test --config tests/playwright.demo.config.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.8.0",

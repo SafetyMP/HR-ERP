@@ -46,7 +46,7 @@ The builder generates the Prisma client during `npm run build`. Next.js traces t
 
 - App image: root [`Dockerfile`](../../../Dockerfile).
 - Publish workflow: [`.github/workflows/publish-ghcr.yml`](../../../.github/workflows/publish-ghcr.yml) (called by [`.github/workflows/semantic-release.yml`](../../../.github/workflows/semantic-release.yml) after a release or dispatched manually for a verified release).
-- Compose overlay for local/GHCR pulls: [`docker/compose.app.yml`](../../../docker/compose.app.yml).
+- Compose overlay for local/GHCR pulls: [`deploy/docker/compose.app.yml`](../../../deploy/docker/compose.app.yml).
 - Python CI pins: [`services/pipelines/requirements-ci.txt`](../../../services/pipelines/requirements-ci.txt).
 - **Cosign verify** — use the **`sha256:DIGEST`** of the pushed manifest (from the workflow log, GHCR UI, or `docker buildx imagetools inspect`). Adjust `OWNER/REPO` to the lower-case `github.repository` slug:
 
