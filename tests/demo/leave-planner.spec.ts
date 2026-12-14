@@ -1,13 +1,17 @@
 import { test, expect } from "@playwright/test";
-import { execFileSync } from "node:child_process";
-import { readFile, writeFile } from "node:fs/promises";
 
+test.use({ acceptDownloads: false });
+test.beforeEach(async ({ page }) => {
+  page.on("download", () => {
+    throw new Error("This exercise must remain in the browser.");
+  });
+});
 const base = process.env.DEMO_BASE_PATH ?? "/HR-ERP";
 
 for (const width of [390, 1280]) {
   test(
     "HR checks a booking, hands off and retries the fix at " + width,
-    async ({ page }, info) => {
+    async ({ page }) => {
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
       await page.setViewportSize({ width, height: 860 });
@@ -68,38 +72,31 @@ for (const width of [390, 1280]) {
         path: "artifacts/navigation-redesign/leave-outcome-" + width + ".png",
         fullPage: true,
       });
-      await page.getByText("Replay the QA case locally").click();
-      await expect(page.getByText(/npm run review:change/)).toBeVisible();
+      const price = page.locator(".case-totals");
+      await expect(price).toContainText("-$150");
+      await button("Pilot wider review").click();
+      await expect(page.locator(".pilot-choice")).toContainText(
+        "falls short by $150",
+      );
+      await button("30 minutes recovered").click();
+      await expect(page.locator(".pilot-choice")).toHaveCount(0);
+      await expect(price).toContainText("$300");
+      await button("Pilot wider review").click();
+      await expect(page.locator(".pilot-choice")).toContainText(
+        "Funding never approves a release",
+      );
       await expect(trip).toHaveValue("10");
       await page.getByLabel("What else changed?").selectOption("combined");
       await expect(page.getByText("3 checks to assign")).toBeVisible();
       await expect(page.getByText(/separate pay run evidence/)).toBeVisible();
       await page.getByText("Calculation maintainer", { exact: true }).click();
       await fits();
-      const [download] = await Promise.all([
-        page.waitForEvent("download"),
-        button("Download QA case").click(),
-      ]);
-      const file = await download.path();
-      const packet = JSON.parse(await readFile(file, "utf8"));
-      const replay = (file: string) =>
-        execFileSync(
-          process.execPath,
-          ["--import", "tsx", "scripts/review-change.ts", "--replay", file],
-          { encoding: "utf8", stdio: "pipe" },
-        );
-      const parsed = JSON.parse(replay(file));
-      expect(parsed).toMatchObject(packet);
-      expect(parsed).toMatchObject({
-        days: 10,
-        overstatement: 16,
-        actualRemaining: -8,
-        portalRemaining: 8,
-        governance: { suggestedTier: "T3" },
-      });
-      const edited = info.outputPath("edited.json");
-      await writeFile(edited, JSON.stringify({ ...packet, days: 9 }));
-      expect(() => replay(edited)).toThrow(/differs/);
+      await button("Ask QA to trace the balance").click();
+      await expect(page.locator(".qa-handoff")).toContainText(
+        "original update remains on hold",
+      );
+      await button("Return to Alex’s trip").click();
+      await expect(price).toContainText("$300");
       await button("Corrected lookup").click();
       await expect(panel.getByText("8 h short", { exact: true })).toHaveCount(
         2,
@@ -107,6 +104,38 @@ for (const width of [390, 1280]) {
       await button("Pass the balance").click();
       await expect(heading).toHaveText("The balance checks out.");
       await expect(page.getByText("3 checks to assign")).toBeVisible();
+      await trip.selectOption("9");
+      await button("Technical review").click();
+      const desk = page.locator("#balance-replay");
+      await expect(desk).toContainText("9 days (72 h) · Corrected lookup");
+      await expect(desk).toContainText(
+        "Payroll reviewer, Calculation maintainer",
+      );
+      await expect(
+        desk.getByText("Request a trace", { exact: true }),
+      ).toHaveCount(3);
+      await button("Request trace A").click();
+      const trace = page.locator(".qa-trace");
+      await expect(trace).toContainText("Hold for correction");
+      await page.screenshot({
+        path: "artifacts/navigation-redesign/hr-trace-" + width + ".png",
+        fullPage: true,
+      });
+      await button("Retest this build at noon").click();
+      await expect(trace).toContainText("Source check passes");
+      await button("Retest just before noon").click();
+      await expect(trace).toContainText("Hold for correction");
+      await button("Request trace B").click();
+      await expect(trace).toContainText("Source check passes");
+      await fits();
+      await trip.selectOption("10");
+      await expect(trace).toHaveCount(0);
+      await expect(desk).toContainText("10 days (80 h)");
+      await button("Return to Alex’s trip").click();
+      await expect(heading).toHaveText("The balance checks out.");
+      await expect(page.getByLabel("What else changed?")).toHaveValue(
+        "combined",
+      );
       await button("Equal hours, different dates").click();
       await button("Hold for QA").click();
       await expect(page.getByText(/misses this date error/)).toBeVisible();

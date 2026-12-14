@@ -15,20 +15,68 @@ function display(read: BalanceRead) {
     : read.balanceHours + " h · " + read.balanceAsOfDate;
 }
 
-export function downloadReview(
-  review: ReturnType<typeof reviewExample>,
-  file: string,
-) {
-  const url = URL.createObjectURL(
-    new Blob([JSON.stringify(review, null, 2) + "\n"], {
-      type: "application/json",
-    }),
+function FollowUp({ review }: { review: ReturnType<typeof reviewExample> }) {
+  const [assigned, setAssigned] = useState<string[]>([]);
+  const [requested, setRequested] = useState(false);
+  const { plan, finding } = review;
+  const open = plan.checks.filter((check) => !assigned.includes(check.owner));
+  return (
+    <div className="qa-assign">
+      <h3>Who still needs the case?</h3>
+      <p>
+        Route the work to each owner. This rehearsal does not send a message or
+        run tests.
+      </p>
+      {plan.checks.map(({ owner }) => (
+        <button
+          key={owner}
+          type="button"
+          className="statement-secondary"
+          aria-pressed={assigned.includes(owner)}
+          onClick={() =>
+            setAssigned(
+              assigned.includes(owner)
+                ? assigned.filter((name) => name !== owner)
+                : [...assigned, owner],
+            )
+          }
+        >
+          {assigned.includes(owner) ? "Assigned to " : "Assign to "}
+          {owner}
+        </button>
+      ))}
+      <p role="status">
+        {open.length
+          ? "Awaiting assignment · " + open.map(({ owner }) => owner).join(", ")
+          : "Everyone has a check. The approver still needs the results."}
+      </p>
+      {finding.result === "trace-required" && (
+        <>
+          <button
+            type="button"
+            className="statement-primary"
+            onClick={() => setRequested(true)}
+          >
+            Ask QA for the selected time
+          </button>
+          {requested && (
+            <p role="status">
+              Simulated response · The two readings are at{" "}
+              {finding.possibleTimes
+                .map((time) => time.slice(11, 16))
+                .sort()
+                .join(" and ")}{" "}
+              UTC. This build selected{" "}
+              {review.rows[
+                readings[review.reading].shown === "current" ? 0 : 1
+              ].asOfDate.slice(11, 16)}
+              , already in effect at noon. The other checks stay open.
+            </p>
+          )}
+        </>
+      )}
+    </div>
   );
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = file;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export function ChangeReview({
@@ -41,7 +89,6 @@ export function ChangeReview({
   const [change, setChange] = useState<keyof typeof changes>("leave");
   const review = reviewExample(change, reading);
   const { plan, finding } = review;
-  const file = "hr-review.json";
   return (
     <section
       id="change-review"
@@ -133,26 +180,7 @@ export function ChangeReview({
         ))}
       </ol>
       <p>{plan.scope}</p>
-      <button
-        type="button"
-        className="statement-primary"
-        onClick={() => downloadReview(review, file)}
-      >
-        Download QA worksheet
-      </button>
-      <details>
-        <summary>Replay with engineering</summary>
-        <p>
-          From an installed HR-ERP checkout, use the path to your saved example.
-          The command rebuilds the exercise and adds the repository’s suggested
-          review tier.
-        </p>
-        <code>npm run review:change -- --replay ~/Downloads/{file}</code>
-        <p>
-          Run <code>npm run review:change</code> without a file to plan checks
-          for your local changes. Review every unmapped path manually.
-        </p>
-      </details>
+      <FollowUp key={change + "-" + reading} review={review} />
     </section>
   );
 }

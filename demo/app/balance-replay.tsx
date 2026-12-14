@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import type { BalanceRead } from "../../lib/qa/pto-release-check";
-import { builds, noon, replayPto, samples } from "./pto-replay";
+import { builds, noon, tracePto, samples } from "./pto-replay";
 
 const findings = {
   "wrong-hours": [
@@ -26,34 +26,44 @@ function describe(read: BalanceRead) {
 }
 const candidates = Object.keys(builds) as (keyof typeof builds)[];
 
-export function BalanceReplay() {
-  const [sample, setSample] = useState<keyof typeof samples>("date");
+type Candidate = keyof typeof builds;
+
+function stamp(time: Date | null) {
+  return time
+    ? "Dec " +
+        time.getUTCDate() +
+        " at " +
+        time.toISOString().slice(11, 16) +
+        " UTC"
+    : "No statement";
+}
+
+export function BalanceReplay({ handoff }: { handoff?: string }) {
+  const [selected, setSelected] = useState<Candidate | null>(null);
+  const result = useRef<HTMLHeadingElement>(null);
+  const [sample, setSample] = useState<keyof typeof samples>(
+    handoff ? "twin" : "date",
+  );
   const [offset, setOffset] = useState(-1);
   const { rows } = samples[sample];
   const cutoff = new Date(noon.getTime() + offset);
-  const checks = candidates.map((build) => ({
-    build,
-    ...replayPto(rows, cutoff, build),
-  }));
-
-  function download(check: (typeof checks)[number]) {
-    const packet = {
-      format: "synthetic-pto-read-v1",
-      cutoff,
-      rows,
-      candidate: builds[check.build],
-      ...check,
-    };
-    const url = URL.createObjectURL(
-      new Blob([JSON.stringify(packet, null, 2) + "\n"], {
-        type: "application/json",
-      }),
-    );
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "pto-" + sample + "-" + check.build + ".json";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const checks = candidates.map((build) => {
+    const trace = tracePto(rows, cutoff, build);
+    return { build, ...trace.finding, selectedTime: trace.selected };
+  });
+  const trace = checks.find((check) => check.build === selected);
+  const effective =
+    rows
+      .filter((row) => row.asOfDate <= cutoff)
+      .sort((a, b) => b.asOfDate.getTime() - a.asOfDate.getTime())[0]
+      ?.asOfDate ?? null;
+  const matches =
+    trace &&
+    trace.selectedTime?.getTime() === effective?.getTime() &&
+    (trace.result === "trace-required" || trace.result === "match");
+  function inspect(build: Candidate) {
+    setSelected(build);
+    requestAnimationFrame(() => result.current?.focus());
   }
 
   return (
@@ -62,23 +72,27 @@ export function BalanceReplay() {
       className="pto-replay"
       aria-labelledby="replay-heading"
     >
-      <p className="case-kicker">QA lab · Synthetic builds</p>
+      <p className="case-kicker">Technical review · Simulated builds</p>
       <h2 id="replay-heading" tabIndex={-1}>
-        Can a correct number hide a bad read?
+        Which statement did the portal use?
       </h2>
+      {handoff && <p className="qa-handoff">{handoff}</p>}
       <p>
-        In the first example, Alex sees 72 hours either way. Compare the dates
-        just before noon, then move the clock to noon. The portal reports hours
-        and a date. It leaves out the exact time and statement ID.
+        {handoff
+          ? "Run a separate test before trusting the fix. The portal only shows hours and a date."
+          : "The portal shows only hours and a date."}{" "}
+        Move the clock across noon, then ask QA for a trace to see the exact
+        record each build selected.
       </p>
       <div className="pto-inputs">
         <label>
           Statement history
           <select
             value={sample}
-            onChange={(event) =>
-              setSample(event.target.value as keyof typeof samples)
-            }
+            onChange={(event) => {
+              setSelected(null);
+              setSample(event.target.value as keyof typeof samples);
+            }}
           >
             {Object.entries(samples).map(([key, item]) => (
               <option key={key} value={key}>
@@ -91,7 +105,10 @@ export function BalanceReplay() {
           Read time · Dec 10 UTC
           <select
             value={offset}
-            onChange={(event) => setOffset(Number(event.target.value))}
+            onChange={(event) => {
+              setSelected(null);
+              setOffset(Number(event.target.value));
+            }}
           >
             <option value={-1}>11:59:59.999 · Before noon</option>
             <option value={0}>12:00:00.000 · At noon</option>
@@ -128,19 +145,88 @@ export function BalanceReplay() {
               <button
                 className="statement-secondary"
                 type="button"
-                onClick={() => download(check)}
+                aria-pressed={selected === check.build}
+                onClick={() => inspect(check.build)}
               >
-                Export case {check.build} · JSON
+                Request trace {check.build}
               </button>
             </article>
           ))}
         </div>
       </div>
-      <p>
-        Share a single build’s example with QA. Each file contains just this
-        synthetic history, read time, expected and observed fields, possible
-        source times and finding. These are simulations. No employee data or
-        release decisions are changed.
+      {trace && (
+        <section
+          className="qa-trace"
+          aria-labelledby="qa-result"
+          data-match={matches}
+        >
+          <p className="case-kicker">QA · Simulated selection trace</p>
+          <h3 id="qa-result" ref={result} tabIndex={-1}>
+            Build {trace.build} ·{" "}
+            {matches ? "Source check passes" : "Hold for correction"}
+          </h3>
+          <dl>
+            <div>
+              <dt>Read time</dt>
+              <dd>{cutoff.toISOString().slice(11, 23)} UTC</dd>
+            </div>
+            <div>
+              <dt>Selected by the build</dt>
+              <dd>{stamp(trace.selectedTime)}</dd>
+            </div>
+            <div>
+              <dt>Effective at that instant</dt>
+              <dd>{stamp(effective)}</dd>
+            </div>
+          </dl>
+          <p>
+            {trace.possibleTimes.length > 1
+              ? "The visible fields fit both " +
+                trace.possibleTimes
+                  .map((time) => time.slice(11, 16))
+                  .sort()
+                  .join(" and ") +
+                ". Only the trace distinguishes them. "
+              : ""}
+            {matches
+              ? effective
+                ? "The selected row was in effect. This one test cannot clear other changes."
+                : "The portal correctly reported no balance. It cannot infer zero hours."
+              : trace.selectedTime === null
+                ? "The portal invented a zero without a current statement."
+                : "The portal used a future statement. Ask engineering to enforce the read time and retest."}
+          </p>
+          <p>
+            {matches
+              ? "Next owner · Release reviewer. Check outstanding evidence before shipping."
+              : "Next owner · Engineering. Keep this build on hold."}
+          </p>
+          {offset !== 0 ? (
+            <button
+              className="statement-secondary"
+              onClick={() => {
+                setOffset(0);
+                inspect(trace.build);
+              }}
+            >
+              Retest this build at noon
+            </button>
+          ) : (
+            <button
+              className="statement-secondary"
+              onClick={() => {
+                setOffset(-1);
+                inspect(trace.build);
+              }}
+            >
+              Retest just before noon
+            </button>
+          )}
+        </section>
+      )}
+      <p className="qa-limit">
+        A real review needs a trace from the service. These examples leave
+        employee records and release decisions unchanged.
       </p>
     </section>
   );

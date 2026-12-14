@@ -4,29 +4,28 @@
 
 1. Choose **Check the statement**. Ten days would leave eight hours according to the portal, but the effective balance is eight hours short.
 2. Recommend a hold or a pass. Compare **Corrected lookup** and **Equal hours, different dates**. Even when nine days fit, the wrong date is a reason to investigate.
-3. Change the files in the update. Open each reviewer’s assignment to see their check and its limits. Choose **Download QA case** to give engineering the inputs and the expected result.
+3. Change the files in the update. Open each reviewer’s assignment to see their check and its limits. Choose **Ask QA to trace the balance**. The trip, balance finding and reviewer list stay with you through the investigation.
 
 ## Evaluate the review process
 
-For four weeks, compare the current release checklist, a dated balance check and additional checks based on the files that changed. Review the same changes under each approach. Measure review time, missed errors and needless holds. Keep release authority with the usual approver. This is a proposed pilot with no measured savings.
+For four weeks, compare the current release checklist, a dated balance check and additional checks based on the files that changed. Review the same changes under each approach. Measure review time, missed errors and needless holds. Keep release authority with the usual approver. Try **15 minutes recovered** and then **30 minutes recovered**. At 24 changes, $75 per hour and a $600 pilot, the estimated value of reviewer time less pilot cost changes from −$150 to +$300. Adjust the assumptions, choose a review approach and check its limits. These numbers are illustrative. A break-even estimate cannot approve a release.
 
 ## Replay the planner
 
-With the dependencies installed, point this command at the file you downloaded.
+Choose **Technical review** at any time. QA runs a separate synthetic test, leaving Alex’s plan unchanged.
 
-```bash
-npm run review:change -- --replay ~/Downloads/leave-plan.json
-```
-
-The command rebuilds the synthetic scenario and compares the entire file. It adds the suggested T0–T4 review tier from the governance manifest. A match demonstrates reproducibility only. Run the listed tests separately and keep release approval with a person.
+1. With two identical readings, start one millisecond before noon. The employee sees 72 hours and the same date regardless of which statement supplied them.
+2. Choose **Request trace A**. The simulated selection points to noon, too early for that statement. Try **Request trace B** to see the 09:00 selection.
+3. Retest at noon. The noon statement now counts. Switch to **First statement shows zero** and compare absence a moment before noon with a genuine zero at noon.
+4. Choose **Return to Alex’s trip**. Keep the same review scope and recommendation. A real release would need a service trace and evidence from the other assigned reviewers.
 
 ## Earlier exercises
 
-The [exercise library](https://safetymp.github.io/HR-ERP/#exercises) preserves earlier QA and payroll examples for existing bookmarks. Select **Back to leave planner** to open a fresh trip. Download any case you want to keep before leaving.
+The [exercise library](https://safetymp.github.io/HR-ERP/#exercises) preserves earlier QA and payroll examples for existing bookmarks. Select **Back to leave planner** to open a fresh trip. The exercises use temporary browser state.
 
-[Check future-only statements](https://safetymp.github.io/HR-ERP/#statement-review) and download a narrower note about the employee portal.
+[Check future-only statements](https://safetymp.github.io/HR-ERP/#statement-review) and route the reading to QA in the same page.
 
-[Compare three builds](https://safetymp.github.io/HR-ERP/#balance-replay) on the same statement history. Switch between dates, two identical readings on one day and a first zero balance. Shift the read time across noon, then export one synthetic case for QA. The [replay guide](../docs/product/pto-effective-statement-review.md#replay-a-synthetic-qa-case) explains what QA can infer from hours and a date.
+[Compare three builds](https://safetymp.github.io/HR-ERP/#balance-replay) on the same statement history. Switch between dates, two identical readings on one day and a first zero balance. Shift the read time across noon, then inspect the selected record for each candidate. The [replay guide](../docs/product/pto-effective-statement-review.md#replay-a-synthetic-qa-case) explains what QA can infer from hours and a date.
 
 A separate exercise follows Alex’s eight-hour request for December 14. Open the leave file, compare revisions A and B, then record a hold or sign-off against the request states you inspected. A separate November payroll exercise includes the register, dated source records, targeted retry and Finance handoff. All exercises use fictional records.
 

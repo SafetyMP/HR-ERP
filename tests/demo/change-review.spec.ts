@@ -1,10 +1,14 @@
 import { test, expect } from "@playwright/test";
-import { execFileSync } from "node:child_process";
-import { readFile, writeFile } from "node:fs/promises";
 
+test.use({ acceptDownloads: false });
+test.beforeEach(async ({ page }) => {
+  page.on("download", () => {
+    throw new Error("This exercise must remain in the browser.");
+  });
+});
 const base = process.env.DEMO_BASE_PATH ?? "/HR-ERP";
 for (const width of [390, 1280]) {
-  test("QA can replay a mixed change at " + width, async ({ page }, info) => {
+  test("QA can replay a mixed change at " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(base + "/#change-review");
     const region = page.locator("#change-review");
@@ -19,32 +23,29 @@ for (const width of [390, 1280]) {
     await expect(result).toContainText("Ask for a trace");
     await expect(region.getByRole("listitem")).toHaveCount(3);
     await region.getByText("Test and scope", { exact: true }).first().click();
-    await region.getByText("Replay with engineering").click();
+    await region
+      .getByRole("button", { name: "Ask QA for the selected time" })
+      .click();
+    await expect(region).toContainText("selected 12:00");
+    await region.getByRole("button", { name: "Assign to QA" }).click();
+    await expect(region).toContainText(
+      "Awaiting assignment · Payroll reviewer, Calculation maintainer",
+    );
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
-    const [download] = await Promise.all([
-      page.waitForEvent("download"),
-      region.getByRole("button", { name: "Download QA worksheet" }).click(),
-    ]);
-    const path = await download.path();
-    const exported = JSON.parse(await readFile(path, "utf8"));
-    const run = (file: string) =>
-      execFileSync(
-        process.execPath,
-        ["--import", "tsx", "scripts/review-change.ts", "--replay", file],
-        { encoding: "utf8", stdio: "pipe" },
-      );
-    const reply = JSON.parse(run(path));
-    expect(reply).toMatchObject(exported);
-    expect(reply.governance.suggestedTier).toBe("T3");
-    expect(reply.finding.result).toBe("trace-required");
-    const edited = info.outputPath("edited.json");
-    exported.finding.result = "match";
-    await writeFile(edited, JSON.stringify(exported));
-    expect(() => run(edited)).toThrow(/differs/);
+    await region
+      .getByRole("button", { name: "Assign to Payroll reviewer" })
+      .click();
+    await region
+      .getByRole("button", { name: "Assign to Calculation maintainer" })
+      .click();
+    await expect(region).toContainText("Everyone has a check");
+    await reading.selectOption("corrected");
+    await expect(region).not.toContainText("selected 12:00");
+    await expect(region).toContainText("Awaiting assignment · QA");
   });
 }
 

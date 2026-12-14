@@ -732,3 +732,15 @@ select {
 @media (max-width: 760px) {
   .hr-plan li { grid-template-columns: minmax(0,1fr); }
 }
+
+.qa-trace {background:#fff0dc;border-radius:.5rem;padding:1.15rem;margin:1rem 0}
+.qa-trace[data-match=true] { background:#e8f3ee }
+.qa-trace h3 {font:normal 1.6rem/1.25 Georgia,serif;scroll-margin-top:6rem;}
+.qa-trace dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem;margin:1rem 0}
+.qa-trace dd {font-weight:650}
+.qa-trace p+p,.qa-trace button,.qa-assign [role=status] {margin-top:.65rem}
+.qa-assign button{margin-right:.55rem}
+.qa-assign button[aria-pressed=true] {background:#286445;color:white}
+.qa-limit {font-size:.92rem}
+.pilot-choice {margin-top:.8rem}
+.pilot-controls .case-review-actions {margin-block:.75rem}
