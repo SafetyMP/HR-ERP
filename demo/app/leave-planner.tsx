@@ -135,12 +135,13 @@ export function LeavePlanner({
               <div className="lp-message">
                 <b>Alex · December 10 at noon UTC</b>
                 <p>
-                  “I’m about to book a flight. Can I cover{" "}
+                  “The portal shows {finding.observed.balanceHours} hours dated
+                  December {Number(finding.observed.balanceAsOfDate?.slice(8))}.
+                  Can I book a flight today for{" "}
                   {days === 10
                     ? "ten days"
                     : days + (days === 1 ? " day" : " days")}{" "}
-                  off with the {finding.observed.balanceHours} hours I see
-                  today?”
+                  off?”
                 </p>
               </div>
               <button className="lp-action" onClick={() => advance("check")}>

@@ -20,7 +20,15 @@ for (const width of [390, 1280]) {
     const opening = page.locator('[data-case-opening="hr"]');
     await expect(opening).toContainText("You’re the HR reviewer");
     await expect(opening).toContainText("paid time off (PTO)");
-    await expect(opening).toContainText("December 10 at noon UTC");
+    const message = opening.locator(".lp-message");
+    await expect(message).toContainText("December 10 at noon UTC");
+    await expect(message).toContainText("88 hours dated December 14");
+    await expect(message).toBeInViewport({ ratio: 1 });
+    const preview = await message.boundingBox();
+    const action = await entry.boundingBox();
+    expect(preview && action && preview.y + preview.height <= action.y).toBe(
+      true,
+    );
     await expect(opening).toContainText("before the update goes live");
     await expect(entry).toBeVisible();
     await expect(entry).toBeInViewport({ ratio: 1 });
