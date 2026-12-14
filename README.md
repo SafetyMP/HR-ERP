@@ -2,13 +2,13 @@
 
 **Repository scope.** This TypeScript project classifies changed files into risk tiers T0–T4 and maps changes to reviewers and tests. A multi-tenant Next.js application exercises oversight of AI-written changes across HR, time, payroll, talent and integration workflows. Use synthetic data only. The project provides no production HR, payroll or legal assurance.
 
-[Architecture](#architecture-and-entry-points) · [Run and test](#quick-start) · [Sign in](#sign-in-locally) · [Find a feature](#feature-directory) · [Release checks](#trace-the-release-evidence) · [Documentation](docs/README.md)
+[Architecture](#architecture-and-entry-points) · [Run and test](#quick-start) · [Sign in](#sign-in-locally) · [Follow a workflow](#follow-a-workflow) · [Find a feature](#feature-directory) · [Release checks](#trace-the-release-evidence) · [Documentation](docs/README.md)
 
 > **Business case.** [Would you release this HR update?](https://safetymp.github.io/HR-ERP/) An employee is about to book a flight. Check the portal's balance and decide what evidence HR needs. The simulation cannot approve leave, deploy changes or establish savings.
 
 ## Architecture and entry points
 
-The [Next.js application](src/app) serves employee, manager and HR workspaces. [Route handlers](src/app/api) call [domain services](lib) with request-specific access checks and [tenant-scoped transactions](lib/security/with-authorized-transaction.ts) on [PostgreSQL via Prisma](prisma/schema.prisma). The [payroll calculation package](packages/payroll-calc) is independently testable. Integration jobs use [workers](workers) and Redis. Kafka, the Python analytics pipeline and partner delivery require separate configuration.
+The [Next.js application](src/app) serves employee, manager and HR workspaces. [Route handlers](src/app/api) call [domain services](lib) with request-specific access checks and [tenant-scoped transactions](lib/security/with-authorized-transaction.ts) on [PostgreSQL via Prisma](prisma/schema.prisma). The [payroll calculation package](packages/payroll-calc) is independently testable. Integration jobs use [BullMQ workers](scripts/integration-workers.ts) and Redis. Kafka, the Python analytics pipeline and partner delivery require separate configuration.
 
 The [static demo](demo/app/leave-planner.tsx) runs in a separate browser build. It uses synthetic records, selected shared rules and a [source map](src/lib/navigation/feature-map.ts). It never calls the application API.
 
@@ -67,12 +67,94 @@ If the picker is missing, check the [local preview gate](lib/auth/demo-preview.t
 
 For sign-in and role-specific examples, see [Sign in locally](#sign-in-locally). Under `npm run dev`, the [developer tools](src/app/home-dev-footer.tsx) connect example screens, analytics, localization and the QA fixture viewer. Opening a globalization page can seed or refresh data. Use a disposable database. Expand **Services, review tools and work in progress** for runtime requirements and source checks. Run `npm run test:navigation` for the [browser checks](tests/e2e/navigation-redesign.spec.ts) with synthetic session responses. The [UI test](tests/unit/components/workspace-tasks.test.tsx) verifies link coverage and the production footer boundary.
 
+## Follow a workflow
+
+Start with the [browser checks](#try-the-shared-rules) or use the [configured application](#sign-in-locally). The paths below distinguish decisions the browser can reproduce from state changes that require a local service. Keep test records synthetic.
+
+### Try the shared rules
+
+Open **Technical review** in the static preview. The leave trace, workspace finder, AI proposal and module explorer use independent inputs.
+
+1. Choose **Request trace A** before noon. The two statements share a display date and hours. Compare their timestamps with the read cutoff. Keep this result open as a reference.
+2. Choose **Find a workspace task**. In Manager, search for “offers” and select **Recruiting**. The [application search](src/lib/navigation/role-nav.ts) resolves the route. The finder shows the expected outcome, page, related implementation and check. Try “offers” under HR operations to see how the workspace limits the results. Use “close” there to inspect payroll.
+3. From Recruiting, choose **Review a screening proposal**, or open **Try AI proposal review** directly. Try **Approve proposal** as Manager. The role lacks approval permission. Switch to HR administrator and retry. The actor now has permission but the proposal has skipped review.
+4. Select **Send for review**, **Reject proposal**, then **Simulate execution**. The rejection remains final. Reset, submit as Manager, approve as HR administrator and try execution twice. Only the first execution passes. **Back to balance replay** restores the original trace. Retest at noon to see the cutoff change.
+
+The [simulation](demo/app/proposal-review.ts) checks one role and one state transition per attempt. [Unit tests](tests/unit/proposal-review.test.ts) check five roles, five starting states and four actions. [Browser tests](tests/demo/product-workflows.spec.ts) reach every workspace destination. No account, model or database participates. For other examples, use **Explore all features** and try a locked period, mismatched currency, altered export digest or perpendicular skill vectors.
+
+<details>
+<summary><strong>Application workflows</strong> · leave, attendance, benefits, lifecycle and staff development</summary>
+
+Use the same disposable tenant throughout. Return to home and change the demo identity between actions. The manager must supervise the employee in the fixture. Some actions require a higher authentication level or additional permissions. A blocked action is a reason to check the [route policy](lib/security/route-policies.ts) and test setup.
+
+| Start | Follow through | Evidence to check |
+| --- | --- | --- |
+| Employee → Time off | Submit a request. In Manager → Team leave, decide a pending request. | The [decision handler](src/app/api/v1/manager/team/time-off/decision/route.ts) accepts an approval or denial. A conflicting decision should fail. Read the [balance](src/app/api/v1/me/pto/summary/route.ts) independently of the request status. |
+| Employee → Time & attendance | Review the latest punch. Use Manager → Punch corrections, then HR operations → Requests & corrections. | Verify that only an approved correction changes the punch. The same [HR queue](src/app/hr/review-queue/hr-review-queue-client.tsx) reads employee cases separately. |
+| Employee → Life events or Change benefits | Inspect HR’s Life events and Benefit change requests queues. | Compare the decision with **My benefits** and coverage dates. Recording an event alone does not enroll the employee. |
+| HR operations → Onboarding templates | Compare a template with an assigned employee checklist. Open **Leaving** for separate exit tasks. | Inspect assigned task completion. A template alone gives no evidence of completion. |
+| Employee → Goals, Performance reviews or Learning | Compare goals with Manager → Team performance. Complete a synthetic course assignment. | Review status belongs to a cycle. Course completion belongs to an enrollment. Check each independently. |
+
+Use `npx vitest run tests/integration/workflows/manager-leave-decision.integration.test.ts` with the disposable PostgreSQL setup from [QA](docs/QA.md). Check that the competing-writes test actually ran. Without a configured database the test can skip.
+
+</details>
+
+<details>
+<summary><strong>Recruiting and AI governance</strong> · trace a proposal through the API</summary>
+
+Open **Manager → Recruiting** and inspect an existing requisition, its applications, interviews and offers. A proposal is a separate resource. For API testing use a disposable tenant and the authorized development identities from [local sign-in](docs/community/local-development.md#6-sign-in-and-tokens). The [governance API](lib/governance/request-auth.ts) reads a bearer token. A browser persona cookie alone does not authenticate these requests.
+
+| Request | Expected result |
+| --- | --- |
+| `POST /api/v1/recruiting/applications/{id}/screening-proposals` with a synthetic `rationale` | The [screening service](lib/recruiting/screening.ts) masks common identifiers, saves a HIRE proposal and records its ID on the application. The stage stays unchanged. |
+| Alternative [generic creation](src/app/api/governance/proposals/route.ts) via `POST /api/governance/proposals` | Supply feature key, subject type and reference, action type and [explanation](lib/governance/explanations.ts) with a summary and one to twenty factors. Expect a proposal ID and `PROPOSED`. |
+| `PATCH /api/governance/proposals/{id}` with `{"action":"submit_for_review"}` | Expect `AWAITING_REVIEW`. A human reviewer can then send `approve` or `reject` with optional `reviewNotes`. Inspect the [updated status and audit event](lib/governance/proposals.ts). |
+| `POST /api/governance/proposals/{id}/execute` with `{"actionKind":"HIRE"}` | In a separate disposable example, [execution](lib/governance/high-stakes.ts) checks the tenant, approval, matching action and prior use. A successful transaction records an action and sets `EXECUTED`. |
+| [Stage update](src/app/api/v1/recruiting/applications/[id]/stage/route.ts) via `PATCH /api/v1/recruiting/applications/{id}/stage` | Moving from `OFFER` to `HIRED` requires `toStage` and the ID of an **APPROVED** HIRE proposal for this application. A proposal already marked `EXECUTED` cannot satisfy that [stage guard](lib/recruiting/applications.ts). |
+
+The execution and stage checks above test separate paths. Use independent fixtures. Run `npx vitest run tests/unit/proposal-review.test.ts tests/unit/recruiting` for local role, redaction and stage checks. The [copilot transport test](tests/unit/copilot/mcp-server.test.ts) covers read-only MCP scaffolding separately.
+
+</details>
+
+<details>
+<summary><strong>Payroll close</strong> · calculation, exceptions, filing and partner delivery</summary>
+
+1. Run `npm run test:payroll` to check the local calculation package without creating instructions. Compare earnings and deductions with the employee’s **Pay statement**, **Pay history** and **Tax documents** in a seeded application.
+2. Under **HR operations → Payroll runs**, choose a disposable period. Inspect instructions, exception counts and the period CSV in the [period client](src/app/hr/payroll-runs/[periodId]/hr-payroll-period-client.tsx). Resolve the source of an exception before retrying. A waiver records a decision without recomputing the amount.
+3. With the appropriate test permissions, verify that unresolved blockers prevent a lock and a locked period prevents another run. The [close integration test](tests/integration/workflows/payroll-close.integration.test.ts) exercises the service. Locking affects subsequent actions, so keep a separate fixture for retries.
+4. Inspect the US or UK payload, period currency and digest. The [currency test](tests/integration/workflows/filing-currency.integration.test.ts) and [export binding test](tests/integration/workflows/partner-export-binding.integration.test.ts) check different failures. A generated filing artifact or queued partner export provides no confirmation of agency receipt. Keep external delivery disabled in local reviews.
+
+</details>
+
+<details>
+<summary><strong>Local services and previews</strong> · analytics, integrations, worker settings and limits</summary>
+
+| Component | How to inspect it | Boundary |
+| --- | --- | --- |
+| Seeded analytics | Set `ANALYTICS_DEMO_MODE=1` locally for the seeded tenant. Inspect `/demo/capabilities`, `/analytics/benchmarks`, `/analytics/skills` and `/analytics/churn`. | The churn page reads stored scores. The [scoring route](src/app/api/v1/ml/churn/score/route.ts) calls a separate Python service. |
+| Optional scoring | With Python 3.12 and the [serving dependencies](services/ml-serving/pyproject.toml) in a virtual environment, run `python services/pipelines/train_churn.py` on synthetic data. Start `python -m uvicorn churn_api:app --app-dir services/ml-serving --port 8090`. | Inspect `GET /health` for model state and feature order. The [service](services/ml-serving/churn_api.py) returns 503 on scoring without a loaded model. The application reads `ML_SERVING_URL`. Training is a smoke test, with no validation for employment decisions. |
+| Provisioning and tenant scope | Inspect `/api/scim/v2/ServiceProviderConfig`, schemas, resource types and user operations with a scoped test client. Run the [cross-tenant test](tests/integration/scim/scim-cross-tenant.integration.test.ts) on an isolated database. | SCIM has its own [request guard](lib/scim/scim-request-guard.ts). Employee workspace permissions do not demonstrate provisioning access. |
+| Worker queues | Inspect the [integration worker](scripts/integration-workers.ts) behind `npm run worker:integrations`. It uses Redis and PostgreSQL, publishes pending events, refreshes demo tokens and polls webhooks. | Terminal failures go to the dead-letter queue. `npm run worker:webhooks` polls deliveries separately. Both can send requests. Use isolated test receivers only. Verify signing offline via `npx vitest run tests/unit/webhooks`. |
+| Kafka and retention | `npm run db:up:arch` adds the optional broker and separate databases. The [publisher](workers/outbox-publisher/README.md) behind `npm run outbox:kafka` reads `OUTBOX_DATABASE_URL` and `KAFKA_BROKERS`. | The publisher is a scaffold. The separate [retention worker](scripts/retention-purge.ts) permanently deletes expired rows. It is outside the preview workflow. |
+| Restricted APIs | Inspect position, compensation, workflow and engagement modules through their tests. Run `npx vitest run tests/unit/api/track-d-guard.test.ts tests/unit/engagement/enps.test.ts`. | The [Track D guard](lib/api/v1/track-d-guard.ts) blocks production access by default. The score helper suppresses groups of fewer than five responses. |
+
+</details>
+
+<details>
+<summary><strong>QA and operations</strong> · reproduce a fixture and check a change</summary>
+
+- Run `npm run qa:fixtures -- --seed=12345 --count=10` to create `tests/generated/employees_seed_12345_n_10.json`. Repeat the seed to reproduce the batch. The [QA viewer](src/app/qa-lab/page.tsx) echoes a supplied `?scenarioId=` for correlation. It does not import this file or run assertions.
+- Run `npm run contracts:drift`, `npm run check:route-policies` and `npm run check:lib-boundaries` to check documented HTTP shapes, route policy coverage and module boundaries. OpenAPI describes selected services. Extraction contracts and SQL experiments remain separate from the main Next.js runtime.
+- Run `npm run ops:smoke` only against configured test infrastructure. Inspect environment, Redis, database and webhook secret checks. Provider acceptance, tenant isolation and the [release checks](#trace-the-release-evidence) require separate evidence.
+
+</details>
+
 ## Feature directory
 
 Expand an area to find the first implementation file and a related check. Each check covers a specific behavior. In **Technical review → Explore all features**, select a topic for the rest of its sources, page and API handlers, working examples and verification limits. The [coverage test](tests/unit/technical-coverage.test.ts) checks that every page and route appears exactly once.
 
 <details>
-<summary><strong>Review controls</strong> · change risk and ownership, handoffs and evidence, fixture lab and replay, ai proposals and human review, copilot tool contracts</summary>
+<summary><strong>Review controls</strong> · change risk and ownership, handoffs and evidence, fixture lab and replay, AI proposals and human review, copilot tool contracts</summary>
 
 | Task | Entry point | Related check |
 | --- | --- | --- |
@@ -85,7 +167,7 @@ Expand an area to find the first implementation file and a related check. Each c
 </details>
 
 <details>
-<summary><strong>People and HR</strong> · employee records and organization, self-service and profile, joining and leaving, benefits and life events, hr cases and operations</summary>
+<summary><strong>People and HR</strong> · employee records and organization, self-service and profile, joining and leaving, benefits and life events, HR cases and operations</summary>
 
 | Task | Entry point | Related check |
 | --- | --- | --- |

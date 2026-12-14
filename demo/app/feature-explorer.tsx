@@ -162,8 +162,10 @@ function FeatureDetail({ feature }: { feature: Feature }) {
   );
 }
 
-export function FeatureExplorer() {
-  const [feature, setFeature] = useState(features[0]);
+export function FeatureExplorer({ initial }: { initial?: string }) {
+  const [feature, setFeature] = useState(
+    features.find((f) => f.id === initial) ?? features[0],
+  );
   const group = features.filter((f) => f.area === feature.area);
   const current = features.indexOf(feature);
   return (

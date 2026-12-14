@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import type { changes } from "../../lib/qa/change-review";
 import type { BalanceRead } from "../../lib/qa/pto-release-check";
+import { ProductWorkflows } from "./product-workflows";
 import { FeatureExplorer } from "./feature-explorer";
 import { SourceLink } from "./source-link";
 import { builds, noon, tracePto, samples } from "./pto-replay";
@@ -48,7 +49,9 @@ export function BalanceReplay({
   handoff?: string;
   scope?: keyof typeof changes;
 }) {
-  const [exploring, setExploring] = useState(false);
+  type View = "replay" | "features" | "tasks" | "proposal";
+  const [view, setView] = useState<View>("replay");
+  const [initial, setInitial] = useState<string>();
   const [selected, setSelected] = useState<Candidate | null>(null);
   const result = useRef<HTMLHeadingElement>(null);
   const source = useRef<HTMLHeadingElement>(null);
@@ -77,8 +80,9 @@ export function BalanceReplay({
     requestAnimationFrame(() => result.current?.focus());
   }
 
-  function switchView() {
-    setExploring(!exploring);
+  function switchView(next: View, moduleId?: string) {
+    setInitial(moduleId);
+    setView(next);
     requestAnimationFrame(() => {
       const title = document.getElementById("replay-heading");
       title?.focus({ preventScroll: true });
@@ -93,22 +97,64 @@ export function BalanceReplay({
       aria-labelledby="replay-heading"
     >
       <div className="hr-switch">
-        <p className="case-kicker">
-          Technical review · {exploring ? "Codebase" : "Simulated builds"}
-        </p>
-        <button
-          className="statement-secondary"
-          type="button"
-          onClick={switchView}
-        >
-          {exploring ? "Back to balance replay" : "Explore all features"}
-        </button>
+        <p className="case-kicker">Technical review</p>
+        <div className="hr-actions">
+          {view !== "replay" && (
+            <button
+              type="button"
+              className="statement-secondary"
+              onClick={() => switchView("replay")}
+            >
+              Back to balance replay
+            </button>
+          )}
+          {view !== "tasks" && (
+            <button
+              type="button"
+              className="statement-secondary"
+              onClick={() => switchView("tasks")}
+            >
+              Find a workspace task
+            </button>
+          )}
+          {view !== "proposal" && (
+            <button
+              type="button"
+              className="statement-secondary"
+              onClick={() => switchView("proposal")}
+            >
+              Try AI proposal review
+            </button>
+          )}
+          {view !== "features" && (
+            <button
+              type="button"
+              className="statement-secondary"
+              onClick={() => switchView("features")}
+            >
+              Explore all features
+            </button>
+          )}
+        </div>
       </div>
       <h2 id="replay-heading" tabIndex={-1}>
-        {exploring ? "Explore HR ERP" : "Which statement did the portal use?"}
+        {
+          {
+            replay: "Which statement did the portal use?",
+            features: "Explore HR ERP",
+            tasks: "Find a workspace task",
+            proposal: "Can this proposal advance?",
+          }[view]
+        }
       </h2>
-      {exploring ? (
-        <FeatureExplorer />
+      {view === "tasks" || view === "proposal" ? (
+        <ProductWorkflows
+          mode={view}
+          review={() => switchView("proposal")}
+          inspect={(id) => switchView("features", id)}
+        />
+      ) : view === "features" ? (
+        <FeatureExplorer initial={initial} />
       ) : (
         <>
           {handoff && <p className="qa-handoff">{handoff}</p>}
