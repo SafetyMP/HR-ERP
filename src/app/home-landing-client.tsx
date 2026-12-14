@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { WorkspaceTasks } from "./workspace-tasks";
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -36,13 +37,6 @@ const WORKSPACES = [
     description: "Team attendance, leave, hiring, and performance.",
     icon: BriefcaseBusiness,
   },
-];
-const QUICK_LINKS = [
-  { href: "/employee/paystub", label: "Pay statement" },
-  { href: "/employee/time", label: "Time & attendance" },
-  { href: "/employee/pto", label: "Time off" },
-  { href: "/employee/benefits", label: "My benefits" },
-  { href: "/employee/profile", label: "My profile" },
 ];
 
 export function HomeLandingClient() {
@@ -110,18 +104,7 @@ export function HomeLandingClient() {
               </Link>
             ))}
           </section>
-          <section aria-labelledby="employee-shortcuts">
-            <h2 id="employee-shortcuts" className="mb-3 text-sm font-semibold">
-              Employee shortcuts
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {QUICK_LINKS.map((item) => (
-                <Button key={item.href} asChild variant="outline">
-                  <Link href={item.href}>{item.label}</Link>
-                </Button>
-              ))}
-            </div>
-          </section>
+          <WorkspaceTasks />
         </>
       ) : (
         <HrSignInCard

@@ -136,3 +136,75 @@ test("ordinary workspace selection never changes demo identity", async ({
   await expect(page).toHaveURL(/\/hr\/dashboard$/);
   expect(bootstrapCalls).toEqual([]);
 });
+
+for (const width of [390, 1280])
+  test(
+    "Home finds real workspace tasks and separates development previews at " +
+      width,
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      const unexpected: string[] = [];
+      page.on("request", (request) => {
+        if (
+          /^\/(global-l10n|analytics|api\/auth\/demo-preview$)/.test(
+            new URL(request.url()).pathname,
+          )
+        )
+          unexpected.push(request.url());
+      });
+      await page.goto("/");
+      const finder = page.getByRole("region", { name: "Find a task" });
+      await finder
+        .getByRole("button", { name: "Show all employee tasks" })
+        .click();
+      await expect(finder.getByRole("link")).toHaveCount(17);
+      const search = finder.getByLabel("Search tasks");
+      await search.fill("vacation");
+      await expect(finder.getByRole("link")).toHaveAttribute(
+        "href",
+        "/employee/pto",
+      );
+      await finder.getByLabel("Workspace").selectOption("manager");
+      await search.fill("offers");
+      await expect(finder.getByRole("link")).toHaveAttribute(
+        "href",
+        "/manager/recruiting",
+      );
+      await finder.getByLabel("Workspace").selectOption("hr");
+      await search.fill("offers");
+      await expect(finder.getByRole("link")).toHaveCount(0);
+      await search.fill("close");
+      const result = finder.getByRole("link");
+      await expect(result).toHaveAttribute("href", "/hr/payroll-runs");
+      const tools = page.locator("footer");
+      await expect(tools.getByText(/seeds or refreshes/)).toBeVisible();
+      await tools
+        .getByText("Services, review tools and work in progress")
+        .click();
+      await tools.getByText("Gated previews", { exact: true }).click();
+      await expect(
+        tools.getByText("Production off by default", { exact: true }),
+      ).toHaveCount(4);
+      await expect(
+        tools.getByRole("link", {
+          name: "Implementation · Engagement surveys",
+        }),
+      ).toHaveAttribute("href", /lib\/engagement\/surveys.ts$/);
+      await tools.getByText("Review controls", { exact: true }).click();
+      await expect(
+        tools.getByText("Local scaffold", { exact: true }),
+      ).toBeVisible();
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+      await page.screenshot({
+        path: "artifacts/navigation-redesign/app-coverage-" + width + ".png",
+        fullPage: true,
+      });
+      expect(unexpected).toEqual([]);
+      await result.click();
+      await expect(page).toHaveURL(/\/hr\/payroll-runs$/);
+    },
+  );

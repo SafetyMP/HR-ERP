@@ -44,3 +44,9 @@ The guide opens one component at a time. Follow the selected request to its date
 ## Run and verify
 
 From the repository root use Node 22 and the project npm version. Run `npm ci`, `npm run demo:build`, then `npm run demo:preview`. The static export lives in `demo/out` and uses the GitHub Pages path `/HR-ERP/` by default. Run `npm run demo:test` against the build with the pinned Playwright Chromium installed.
+
+## Inspect the rest of HR ERP
+
+Open **Technical review → Explore all features**. Use **System area** to jump between review controls, HR, time, talent, payroll, integrations, analytics, gated previews, access and delivery. Under **Payroll → Partner delivery**, change the digest while holding the period fixed. The shared binding check rejects the mismatch. **Back to balance replay** restores your trace.
+
+Eight topics run selected rules locally. The [feature map](../src/lib/navigation/feature-map.ts) also identifies services, optional infrastructure, restricted previews and scaffolds. The browser cannot contact a partner, run tests or transact with the application. Keep page and route links current with the [inventory check](../tests/unit/technical-coverage.test.ts) and [browser test](../tests/demo/feature-explorer.spec.ts).
