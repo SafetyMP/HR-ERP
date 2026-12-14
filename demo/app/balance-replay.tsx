@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import type { changes } from "../../lib/qa/change-review";
 import type { BalanceRead } from "../../lib/qa/pto-release-check";
+import { FeatureExplorer } from "./feature-explorer";
 import { SourceLink } from "./source-link";
 import { builds, noon, tracePto, samples } from "./pto-replay";
 
@@ -47,6 +48,7 @@ export function BalanceReplay({
   handoff?: string;
   scope?: keyof typeof changes;
 }) {
+  const [exploring, setExploring] = useState(false);
   const [selected, setSelected] = useState<Candidate | null>(null);
   const result = useRef<HTMLHeadingElement>(null);
   const source = useRef<HTMLHeadingElement>(null);
@@ -75,283 +77,315 @@ export function BalanceReplay({
     requestAnimationFrame(() => result.current?.focus());
   }
 
+  function switchView() {
+    setExploring(!exploring);
+    requestAnimationFrame(() => {
+      const title = document.getElementById("replay-heading");
+      title?.focus({ preventScroll: true });
+      title?.scrollIntoView({ block: "start" });
+    });
+  }
+
   return (
     <section
       id="balance-replay"
       className="pto-replay"
       aria-labelledby="replay-heading"
     >
-      <p className="case-kicker">Technical review · Simulated builds</p>
-      <h2 id="replay-heading" tabIndex={-1}>
-        Which statement did the portal use?
-      </h2>
-      {handoff && <p className="qa-handoff">{handoff}</p>}
-      <p>
-        {handoff
-          ? "Run a separate test before trusting the fix. The portal only shows hours and a date."
-          : "The portal shows only hours and a date."}{" "}
-        Move the clock across noon, then ask QA for a trace to see the exact
-        record each build selected.
-      </p>
-      <button
-        className="qa-jump"
-        type="button"
-        onClick={() => {
-          source.current?.focus({ preventScroll: true });
-          source.current?.scrollIntoView({ block: "start" });
-        }}
-      >
-        Source code and tests <span aria-hidden="true">↓</span>
-      </button>
-      <div className="pto-inputs">
-        <label>
-          Statement history
-          <select
-            value={sample}
-            onChange={(event) => {
-              setSelected(null);
-              setSample(event.target.value as keyof typeof samples);
-            }}
-          >
-            {Object.entries(samples).map(([key, item]) => (
-              <option key={key} value={key}>
-                {item.title}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Read time · Dec 10 UTC
-          <select
-            value={offset}
-            onChange={(event) => {
-              setSelected(null);
-              setOffset(Number(event.target.value));
-            }}
-          >
-            <option value={-1}>11:59:59.999 · Before noon</option>
-            <option value={0}>12:00:00.000 · At noon</option>
-            <option value={1}>12:00:00.001 · After noon</option>
-          </select>
-        </label>
-      </div>
-      <div aria-live="polite" aria-atomic="true">
-        <div className="pto-source">
-          <div>
-            <b>Effective times · UTC</b>
-            {rows.map((row) => (
-              <p key={row.asOfDate.getTime()}>
-                {row.asOfDate.toISOString().slice(0, 16).replace("T", " ")} ·{" "}
-                {row.hours} h
-              </p>
-            ))}
-          </div>
-          <div>
-            <b>Expected at this read</b>
-            <p>{describe(checks[0].expected)}</p>
-          </div>
-        </div>
-        <div className="pto-builds">
-          {checks.map((check) => (
-            <article key={check.build} data-result={check.result}>
-              <h3>Build {check.build}</h3>
-              <p>{builds[check.build]}</p>
-              <strong>{describe(check.observed)}</strong>
-              <p>
-                <b>{findings[check.result][0]}</b>
-              </p>
-              <p>{findings[check.result][1]}</p>
-              <button
-                className="statement-secondary"
-                type="button"
-                aria-pressed={selected === check.build}
-                onClick={() => inspect(check.build)}
-              >
-                Request trace {check.build}
-              </button>
-            </article>
-          ))}
-        </div>
-      </div>
-      {trace && (
-        <section
-          className="qa-trace"
-          aria-labelledby="qa-result"
-          data-match={matches}
-        >
-          <p className="case-kicker">QA · Simulated selection trace</p>
-          <h3 id="qa-result" ref={result} tabIndex={-1}>
-            Build {trace.build} ·{" "}
-            {matches ? "Source check passes" : "Hold for correction"}
-          </h3>
-          <dl>
-            <div>
-              <dt>Read time</dt>
-              <dd>{cutoff.toISOString().slice(11, 23)} UTC</dd>
-            </div>
-            <div>
-              <dt>Selected by the build</dt>
-              <dd>{stamp(trace.selectedTime)}</dd>
-            </div>
-            <div>
-              <dt>Effective at that instant</dt>
-              <dd>{stamp(effective)}</dd>
-            </div>
-          </dl>
-          <p>
-            {trace.possibleTimes.length > 1
-              ? "The visible fields fit both " +
-                trace.possibleTimes
-                  .map((time) => time.slice(11, 16))
-                  .sort()
-                  .join(" and ") +
-                ". Only the trace distinguishes them. "
-              : ""}
-            {matches
-              ? effective
-                ? "The selected row was in effect. This one test cannot clear other changes."
-                : "The portal correctly reported no balance. It cannot infer zero hours."
-              : trace.selectedTime === null
-                ? "The portal invented a zero without a current statement."
-                : "The portal used a future statement. Ask engineering to enforce the read time and retest."}
-          </p>
-          <p>
-            {matches
-              ? "Next owner · Release reviewer. Check outstanding evidence before shipping."
-              : "Next owner · Engineering. Keep this build on hold."}
-          </p>
-          {offset !== 0 ? (
-            <button
-              className="statement-secondary"
-              onClick={() => {
-                setOffset(0);
-                inspect(trace.build);
-              }}
-            >
-              Retest this build at noon
-            </button>
-          ) : (
-            <button
-              className="statement-secondary"
-              onClick={() => {
-                setOffset(-1);
-                inspect(trace.build);
-              }}
-            >
-              Retest just before noon
-            </button>
-          )}
-        </section>
-      )}
-      <section className="qa-code" aria-labelledby="qa-code-title">
-        <div>
-          <h3 id="qa-code-title" ref={source} tabIndex={-1}>
-            PTO read path
-          </h3>
-          <SourceLink />
-        </div>
-        <p className="qa-wire">
-          {trace ? (
-            <>
-              Build {trace.build} · {cutoff.toISOString().slice(11, 23)} UTC
-              <span>balanceHours = {String(trace.observed.balanceHours)}</span>
-              <span>
-                balanceAsOfDate = {trace.observed.balanceAsOfDate ?? "null"}
-              </span>
-              <strong>Field check · {trace.result}</strong>
-            </>
-          ) : (
-            "Request a build trace to see the fields returned for this read."
-          )}
+      <div className="hr-switch">
+        <p className="case-kicker">
+          Technical review · {exploring ? "Codebase" : "Simulated builds"}
         </p>
-        <ol>
-          <li>
-            <h4>01 · Browser simulation</h4>
-            <p>
-              <SourceLink path="demo/app/pto-replay.ts">tracePto</SourceLink>{" "}
-              {trace?.build === "A"
-                ? "uses the latest row even if it’s in the future."
-                : trace?.build === "C"
-                  ? "turns a missing row into zero hours."
-                  : "models the builds in memory. Build B uses the newest eligible row."}{" "}
-              <SourceLink path="lib/qa/pto-release-check.ts">
-                checkPtoRead
-              </SourceLink>{" "}
-              {trace?.result === "trace-required"
-                ? "finds two matching rows. The trace selects " +
-                  stamp(trace.selectedTime) +
-                  (matches ? ", the effective row." : ", a future row.")
-                : "compares hours and the UTC date against the eligible row."}
+        <button
+          className="statement-secondary"
+          type="button"
+          onClick={switchView}
+        >
+          {exploring ? "Back to balance replay" : "Explore all features"}
+        </button>
+      </div>
+      <h2 id="replay-heading" tabIndex={-1}>
+        {exploring ? "Explore HR ERP" : "Which statement did the portal use?"}
+      </h2>
+      {exploring ? (
+        <FeatureExplorer />
+      ) : (
+        <>
+          {handoff && <p className="qa-handoff">{handoff}</p>}
+          <p>
+            {handoff
+              ? "Run a separate test before trusting the fix. The portal only shows hours and a date."
+              : "The portal shows only hours and a date."}{" "}
+            Move the clock across noon, then ask QA for a trace to see the exact
+            record each build selected.
+          </p>
+          <button
+            className="qa-jump"
+            type="button"
+            onClick={() => {
+              source.current?.focus({ preventScroll: true });
+              source.current?.scrollIntoView({ block: "start" });
+            }}
+          >
+            Source code and tests <span aria-hidden="true">↓</span>
+          </button>
+          <div className="pto-inputs">
+            <label>
+              Statement history
+              <select
+                value={sample}
+                onChange={(event) => {
+                  setSelected(null);
+                  setSample(event.target.value as keyof typeof samples);
+                }}
+              >
+                {Object.entries(samples).map(([key, item]) => (
+                  <option key={key} value={key}>
+                    {item.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Read time · Dec 10 UTC
+              <select
+                value={offset}
+                onChange={(event) => {
+                  setSelected(null);
+                  setOffset(Number(event.target.value));
+                }}
+              >
+                <option value={-1}>11:59:59.999 · Before noon</option>
+                <option value={0}>12:00:00.000 · At noon</option>
+                <option value={1}>12:00:00.001 · After noon</option>
+              </select>
+            </label>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <div className="pto-source">
+              <div>
+                <b>Effective times · UTC</b>
+                {rows.map((row) => (
+                  <p key={row.asOfDate.getTime()}>
+                    {row.asOfDate.toISOString().slice(0, 16).replace("T", " ")}{" "}
+                    · {row.hours} h
+                  </p>
+                ))}
+              </div>
+              <div>
+                <b>Expected at this read</b>
+                <p>{describe(checks[0].expected)}</p>
+              </div>
+            </div>
+            <div className="pto-builds">
+              {checks.map((check) => (
+                <article key={check.build} data-result={check.result}>
+                  <h3>Build {check.build}</h3>
+                  <p>{builds[check.build]}</p>
+                  <strong>{describe(check.observed)}</strong>
+                  <p>
+                    <b>{findings[check.result][0]}</b>
+                  </p>
+                  <p>{findings[check.result][1]}</p>
+                  <button
+                    className="statement-secondary"
+                    type="button"
+                    aria-pressed={selected === check.build}
+                    onClick={() => inspect(check.build)}
+                  >
+                    Request trace {check.build}
+                  </button>
+                </article>
+              ))}
+            </div>
+          </div>
+          {trace && (
+            <section
+              className="qa-trace"
+              aria-labelledby="qa-result"
+              data-match={matches}
+            >
+              <p className="case-kicker">QA · Simulated selection trace</p>
+              <h3 id="qa-result" ref={result} tabIndex={-1}>
+                Build {trace.build} ·{" "}
+                {matches ? "Source check passes" : "Hold for correction"}
+              </h3>
+              <dl>
+                <div>
+                  <dt>Read time</dt>
+                  <dd>{cutoff.toISOString().slice(11, 23)} UTC</dd>
+                </div>
+                <div>
+                  <dt>Selected by the build</dt>
+                  <dd>{stamp(trace.selectedTime)}</dd>
+                </div>
+                <div>
+                  <dt>Effective at that instant</dt>
+                  <dd>{stamp(effective)}</dd>
+                </div>
+              </dl>
+              <p>
+                {trace.possibleTimes.length > 1
+                  ? "The visible fields fit both " +
+                    trace.possibleTimes
+                      .map((time) => time.slice(11, 16))
+                      .sort()
+                      .join(" and ") +
+                    ". Only the trace distinguishes them. "
+                  : ""}
+                {matches
+                  ? effective
+                    ? "The selected row was in effect. This one test cannot clear other changes."
+                    : "The portal correctly reported no balance. It cannot infer zero hours."
+                  : trace.selectedTime === null
+                    ? "The portal invented a zero without a current statement."
+                    : "The portal used a future statement. Ask engineering to enforce the read time and retest."}
+              </p>
+              <p>
+                {matches
+                  ? "Next owner · Release reviewer. Check outstanding evidence before shipping."
+                  : "Next owner · Engineering. Keep this build on hold."}
+              </p>
+              {offset !== 0 ? (
+                <button
+                  className="statement-secondary"
+                  onClick={() => {
+                    setOffset(0);
+                    inspect(trace.build);
+                  }}
+                >
+                  Retest this build at noon
+                </button>
+              ) : (
+                <button
+                  className="statement-secondary"
+                  onClick={() => {
+                    setOffset(-1);
+                    inspect(trace.build);
+                  }}
+                >
+                  Retest just before noon
+                </button>
+              )}
+            </section>
+          )}
+          <section className="qa-code" aria-labelledby="qa-code-title">
+            <div>
+              <h3 id="qa-code-title" ref={source} tabIndex={-1}>
+                PTO read path
+              </h3>
+              <SourceLink />
+            </div>
+            <p className="qa-wire">
+              {trace ? (
+                <>
+                  Build {trace.build} · {cutoff.toISOString().slice(11, 23)} UTC
+                  <span>
+                    balanceHours = {String(trace.observed.balanceHours)}
+                  </span>
+                  <span>
+                    balanceAsOfDate = {trace.observed.balanceAsOfDate ?? "null"}
+                  </span>
+                  <strong>Field check · {trace.result}</strong>
+                </>
+              ) : (
+                "Request a build trace to see the fields returned for this read."
+              )}
             </p>
-          </li>
-          <li>
-            <h4>02 · Application query</h4>
-            <p>
-              <SourceLink path="lib/pto/get-pto-summary.ts">
-                getPtoSummary
-              </SourceLink>{" "}
-              filters one employee’s rows with{" "}
-              <SourceLink path="lib/pto/effective-statement.ts">
-                effectiveStatementBound
-              </SourceLink>{" "}
-              and orders by date, then ID, both descending. The{" "}
-              <SourceLink path="formal/PtoStatement.lean">Lean rule</SourceLink>{" "}
-              includes equality.
-            </p>
-            <code>asOfDate ≤ {cutoff.toISOString()}</code>
-          </li>
-          <li>
-            <h4>03 · Regression test</h4>
-            <p>
-              <SourceLink path="tests/unit/pto-summary-effective.test.ts">
-                pto-summary-effective.test.ts
-              </SourceLink>{" "}
-              compares the service with build B at noon and 1 ms either side. It
-              mocks Prisma. This browser never queries a database or changes
-              employee records.
-            </p>
-          </li>
-        </ol>
-        {scope && scope !== "statement" && (
-          <p className="qa-related">
-            <b>Outside this balance check</b>
-            {" · "}
-            {scope === "leave" ? (
-              <>
-                <SourceLink path="lib/leave/manager-team-time-off-service.ts">
-                  patchManagerTeamTimeOffDecision
-                </SourceLink>
+            <ol>
+              <li>
+                <h4>01 · Browser simulation</h4>
+                <p>
+                  <SourceLink path="demo/app/pto-replay.ts">
+                    tracePto
+                  </SourceLink>{" "}
+                  {trace?.build === "A"
+                    ? "uses the latest row even if it’s in the future."
+                    : trace?.build === "C"
+                      ? "turns a missing row into zero hours."
+                      : "models the builds in memory. Build B uses the newest eligible row."}{" "}
+                  <SourceLink path="lib/qa/pto-release-check.ts">
+                    checkPtoRead
+                  </SourceLink>{" "}
+                  {trace?.result === "trace-required"
+                    ? "finds two matching rows. The trace selects " +
+                      stamp(trace.selectedTime) +
+                      (matches ? ", the effective row." : ", a future row.")
+                    : "compares hours and the UTC date against the eligible row."}
+                </p>
+              </li>
+              <li>
+                <h4>02 · Application query</h4>
+                <p>
+                  <SourceLink path="lib/pto/get-pto-summary.ts">
+                    getPtoSummary
+                  </SourceLink>{" "}
+                  filters one employee’s rows with{" "}
+                  <SourceLink path="lib/pto/effective-statement.ts">
+                    effectiveStatementBound
+                  </SourceLink>{" "}
+                  and orders by date, then ID, both descending. The{" "}
+                  <SourceLink path="formal/PtoStatement.lean">
+                    Lean rule
+                  </SourceLink>{" "}
+                  includes equality.
+                </p>
+                <code>asOfDate ≤ {cutoff.toISOString()}</code>
+              </li>
+              <li>
+                <h4>03 · Regression test</h4>
+                <p>
+                  <SourceLink path="tests/unit/pto-summary-effective.test.ts">
+                    pto-summary-effective.test.ts
+                  </SourceLink>{" "}
+                  compares the service with build B at noon and 1 ms either
+                  side. It mocks Prisma. This browser never queries a database
+                  or changes employee records.
+                </p>
+              </li>
+            </ol>
+            {scope && scope !== "statement" && (
+              <p className="qa-related">
+                <b>Outside this balance check</b>
                 {" · "}
-                <SourceLink path="tests/integration/workflows/manager-leave-decision.integration.test.ts">
-                  Competing submissions test
-                </SourceLink>
-              </>
-            ) : (
-              <>
-                <SourceLink path="lib/payroll/run-payroll.ts">
-                  runPayroll
-                </SourceLink>
-                {" · "}
-                <SourceLink path="tests/unit/payroll/run-payroll-helpers.test.ts">
-                  Pay run inputs test
-                </SourceLink>
-                {scope === "combined" && (
+                {scope === "leave" ? (
                   <>
-                    {" · "}
-                    <SourceLink path="packages/payroll-calc/src/compute.ts">
-                      computePayroll
+                    <SourceLink path="lib/leave/manager-team-time-off-service.ts">
+                      patchManagerTeamTimeOffDecision
                     </SourceLink>
                     {" · "}
-                    <SourceLink path="packages/payroll-calc/src/payroll-calc.test.ts">
-                      Calculation tests
+                    <SourceLink path="tests/integration/workflows/manager-leave-decision.integration.test.ts">
+                      Competing submissions test
                     </SourceLink>
                   </>
+                ) : (
+                  <>
+                    <SourceLink path="lib/payroll/run-payroll.ts">
+                      runPayroll
+                    </SourceLink>
+                    {" · "}
+                    <SourceLink path="tests/unit/payroll/run-payroll-helpers.test.ts">
+                      Pay run inputs test
+                    </SourceLink>
+                    {scope === "combined" && (
+                      <>
+                        {" · "}
+                        <SourceLink path="packages/payroll-calc/src/compute.ts">
+                          computePayroll
+                        </SourceLink>
+                        {" · "}
+                        <SourceLink path="packages/payroll-calc/src/payroll-calc.test.ts">
+                          Calculation tests
+                        </SourceLink>
+                      </>
+                    )}
+                  </>
                 )}
-              </>
+              </p>
             )}
-          </p>
-        )}
-      </section>
+          </section>
+        </>
+      )}
     </section>
   );
 }
