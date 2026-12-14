@@ -140,4 +140,4 @@ Runbook: [docs/security/scim.md](../security/scim.md)
 
 - [Validated ops inventory](../_archived/product/competitive-ops-inventory.md)
 - [Executive brief](../_archived/product/competitive-benchmark-executive-brief.md)
-- [Docker / OCI](../../docker/README.md)
+- [Docker / OCI](../../deploy/docker/README.md)

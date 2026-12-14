@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SourceLink } from "./source-link";
 import { changes, readings, reviewExample } from "../../lib/qa/change-review";
 import type { BalanceRead } from "../../lib/qa/pto-release-check";
 
@@ -166,7 +167,11 @@ export function ChangeReview({
           <li key={check.owner}>
             <div>
               <h3>{check.owner}</h3>
-              <code>{check.paths.join(", ")}</code>
+              {check.paths.map((path) => (
+                <SourceLink key={path} path={path}>
+                  {path}
+                </SourceLink>
+              ))}
             </div>
             <div>
               <p>{check.question}</p>
@@ -180,6 +185,13 @@ export function ChangeReview({
         ))}
       </ol>
       <p>{plan.scope}</p>
+      <p className="hr-references">
+        <SourceLink path="lib/qa/change-review.ts">reviewPaths</SourceLink> ·{" "}
+        <SourceLink path="tests/unit/change-review.test.ts">
+          Reviewer assignment tests
+        </SourceLink>{" "}
+        · <SourceLink />
+      </p>
       <FollowUp key={change + "-" + reading} review={review} />
     </section>
   );

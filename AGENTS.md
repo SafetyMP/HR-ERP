@@ -59,7 +59,7 @@ Before new capabilities, read:
 
 Sequence: [`.cursor/rules/orchestrator-hr-erp.mdc`](.cursor/rules/orchestrator-hr-erp.mdc) · [ADR 0011](specs/alignment/decisions/0011-function-lane-orchestration.md).
 
-**Harness scripts:** `npm run governance:lint` → `npm run governance:plan` → `npm run governance:ci` (hook entrypoint archived under `_archives/harness-v4/`; shared hook libs remain under `.cursor/hooks/` for governance scripts).
+**Harness scripts:** `npm run governance:lint` → `npm run governance:plan` → `npm run governance:ci` (hook entrypoint archived under `docs/_archived/harness-v4/`; shared hook libs remain under `.cursor/hooks/` for governance scripts).
 
 **Phase 2 evidence:** `npm run governance:evidence` · `npm run governance:cloud-session` · [ADR 0019](specs/alignment/decisions/0019-harness-phase2-evidence-adaptation-runtime.md)
 

@@ -1,12 +1,12 @@
 # Production-style Next.js container alongside dev dependencies from the repo root compose file.
 #
 # Local image (build):
-#   docker compose -f docker-compose.yml -f docker/compose.app.yml up -d --build app
+#   docker compose -f docker-compose.yml -f deploy/docker/compose.app.yml up -d --build app
 #
 # GitHub Container Registry (after a published GitHub Release — see publish-ghcr.yml):
 #   export HR_ERP_IMAGE="ghcr.io/$(echo "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]'):<semver>"
-#   docker compose -f docker-compose.yml -f docker/compose.app.yml pull app
-#   docker compose -f docker-compose.yml -f docker/compose.app.yml up -d app
+#   docker compose -f docker-compose.yml -f deploy/docker/compose.app.yml pull app
+#   docker compose -f docker-compose.yml -f deploy/docker/compose.app.yml up -d app
 #
 # Required for real deployments: set JWT_SECRET (and narrow other secrets) via env or a secrets file — never commit .env.
 

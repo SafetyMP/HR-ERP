@@ -9,7 +9,7 @@ on:
       - 'src/app/globals.css'
       - 'scripts/serve-static-demo.mjs'
       - 'tests/demo/**'
-      - 'playwright.demo.config.ts'
+      - 'tests/playwright.demo.config.ts'
       - 'package*.json'
       - 'vendor/**'
       - 'tests/unit/security/**'
@@ -47,7 +47,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm audit --audit-level=low
-      - run: npx eslint demo src/lib/navigation/role-nav.ts scripts/serve-static-demo.mjs tests/demo playwright.demo.config.ts
+      - run: npx eslint demo src/lib/navigation/role-nav.ts scripts/serve-static-demo.mjs tests/demo tests/playwright.demo.config.ts
       - run: npm run demo:typecheck
       - run: npm run test -- tests/unit/navigation/role-nav.test.ts tests/unit/security/deepmerge-vendor.test.ts tests/unit/auth/neon-sdk-compatibility.test.ts
       - run: npm run demo:build

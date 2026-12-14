@@ -1,8 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
-  outputDir: "test-results/navigation",
-  testDir: "./tests/e2e",
+  outputDir: "../test-results/navigation",
+  testDir: "./e2e",
   testMatch: "navigation-redesign.spec.ts",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
@@ -14,6 +14,7 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
+    cwd: "..",
     command: "npm run dev -- --hostname 127.0.0.1 --port 3107",
     url: "http://127.0.0.1:3107/qa-lab",
     reuseExistingServer: false,

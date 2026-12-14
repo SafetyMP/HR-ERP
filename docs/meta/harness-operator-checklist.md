@@ -1,6 +1,6 @@
 # Harness operator checklist
 
-This checklist records the v4 hook workflow. The [hook registration file](../../_archives/harness-v4/20260717T201555Z/.cursor/hooks.json) is archived, so a fresh clone does not enforce the prompt or stop behavior below. Use [the current project checks](../../AGENTS.md#commands) for new work.
+This checklist records the v4 hook workflow. The [hook registration file](../_archived/harness-v4/20260717T201555Z/.cursor/hooks.json) is archived, so a fresh clone does not enforce the prompt or stop behavior below. Use [the current project checks](../../AGENTS.md#commands) for new work.
 
 Local IDE workflow for [cursor-3-native-runtime.md](./cursor-3-native-runtime.md). Machine check: `npm run governance:audit`.
 
@@ -13,7 +13,7 @@ Local IDE workflow for [cursor-3-native-runtime.md](./cursor-3-native-runtime.md
 
 ## During work
 
-- Subagent prompts: include `function: <lane>` (see [archived hook guide](../../_archives/harness-v4/20260717T201555Z/.cursor/hooks/README.md)).
+- Subagent prompts: include `function: <lane>` (see [archived hook guide](../_archived/harness-v4/20260717T201555Z/.cursor/hooks/README.md)).
 - T3+ implementation prompts without counsel recorded → **blocked** by counsel fallback (`beforeSubmitPrompt`).
 - Shadow counsel gate: `GOVERNANCE_COUNSEL_FALLBACK=shadow`.
 

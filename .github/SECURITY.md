@@ -1,8 +1,8 @@
 # Security policy
 
-HR ERP is an **HR scaffold for testing agent governance**. The tree includes payroll-shaped and ESS fixtures so tenancy and migration bugs have realistic blast radius. It is **not** a certified payroll vendor. Treat every report seriously and avoid sharing reproductions that contain real personally identifiable employee or payroll data—use **[synthetic fixtures](docs/QA.md)** and redacted payloads only.
+HR ERP is an **HR scaffold for testing agent governance**. The tree includes payroll-shaped and ESS fixtures so tenancy and migration bugs have realistic blast radius. It is **not** a certified payroll vendor. Treat every report seriously and avoid sharing reproductions that contain real personally identifiable employee or payroll data—use **[synthetic fixtures](../docs/QA.md)** and redacted payloads only.
 
-This file at the repository root is the only security policy.
+The repository maintains its security policy in `.github/SECURITY.md`.
 
 ## Supported versions
 
@@ -48,7 +48,7 @@ Typically out of scope (unless they chain into the above):
 - Social engineering targeting individuals.
 - “This is not ERPNext-complete” feature gaps.
 
-See also [`docs/security/`](docs/security/) and [docs/DESIGN-PIVOT.md](docs/DESIGN-PIVOT.md).
+See also [`docs/security/`](../docs/security/) and [docs/DESIGN-PIVOT.md](../docs/DESIGN-PIVOT.md).
 
 ## Disclosure
 

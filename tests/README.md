@@ -4,8 +4,12 @@
 | --- | --- | --- |
 | **Unit** | [`unit/`](unit/), `*.test.ts` at repo root of `tests/` | `npm run test` (Vitest) |
 | **Integration** | [`integration/`](integration/) | `npm run test:integration` |
-| **UI (client)** | Vitest UI config | `npm run test:ui` |
+| **UI (client)** | [Vitest UI config](vitest.config.ui.mts) | `npm run test:ui` |
 | **E2E** | [`e2e/`](e2e/) | `npm run test:e2e` (Playwright) |
+| **Pages demo** | [Static preview config](playwright.demo.config.ts) | `npm run demo:build`, then `npm run demo:test` |
+| **Navigation** | [Local app config](playwright.navigation.config.ts) | `npm run test:navigation` |
+
+The root [Playwright](../playwright.config.ts) and [Vitest](../vitest.config.mts) configs support direct runner discovery. The npm scripts select the specialized configs above.
 
 ## Fixtures and helpers
 

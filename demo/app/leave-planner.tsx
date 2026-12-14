@@ -404,6 +404,7 @@ export function LeavePlanner({
         {technical && (
           <div className="lp-investigation">
             <BalanceReplay
+              scope={scope}
               key={[days, scope, shown, step].join("-")}
               handoff={
                 "Alex · " +

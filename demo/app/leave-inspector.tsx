@@ -1,11 +1,10 @@
 import { useState } from "react";
+import { SourceLink } from "./source-link";
 import { register, openCount, type Desk } from "./payroll-close-model";
 import {
   evidence,
-  historicalSource,
   leaveObservation,
   matchingRun,
-  productSource,
   viewLink,
   selectView,
   type readView,
@@ -109,13 +108,9 @@ export function LeaveInspector({
               <small>Request</small>
               <strong>{request.hours} hours</strong>
               <span>Alex starts with {opening} h and asks for one day.</span>
-              <a
-                href={
-                  productSource + "/lib/time-off/time-off-requests-service.ts"
-                }
-              >
+              <SourceLink path="lib/time-off/time-off-requests-service.ts">
                 Request dates
-              </a>
+              </SourceLink>
             </li>
             <li>
               <small>Decision</small>
@@ -127,13 +122,9 @@ export function LeaveInspector({
                     ? "The manager authorizes the deduction."
                     : "The manager closes the request without authorizing a deduction."}
               </span>
-              <a
-                href={
-                  productSource + "/lib/leave/manager-team-time-off-service.ts"
-                }
-              >
+              <SourceLink path="lib/leave/manager-team-time-off-service.ts">
                 Manager decision record
-              </a>
+              </SourceLink>
             </li>
             <li>
               <small>Employee statement</small>
@@ -142,15 +133,17 @@ export function LeaveInspector({
                 The policy expects {expected} h. Revision {revision} deducts{" "}
                 {opening - displayed} h in this state.
               </span>
-              <a href={historicalSource}>Original case calculation</a>
+              <SourceLink path="demo/app/demo-model.ts">
+                leaveObservation
+              </SourceLink>
             </li>
           </ol>
           <p>
             For an application release, reconcile the authorized request with
             the balance for the same employee and effective date.{" "}
-            <a href={productSource + "/lib/pto/get-pto-summary.ts"}>
+            <SourceLink path="lib/pto/get-pto-summary.ts">
               Employee balance query
-            </a>
+            </SourceLink>
           </p>
         </section>
       )}
@@ -252,15 +245,13 @@ export function LeaveInspector({
                 : "Casey has no instruction yet. Waiving the exception alone would leave the register short."}
           </p>
           <p>
-            <a href={productSource + "/lib/payroll/run-payroll.ts"}>
+            <SourceLink path="lib/payroll/run-payroll.ts">
               Payroll run and retry
-            </a>{" "}
+            </SourceLink>{" "}
             ·{" "}
-            <a
-              href={productSource + "/lib/payroll/payroll-period-lifecycle.ts"}
-            >
+            <SourceLink path="lib/payroll/payroll-period-lifecycle.ts">
               Period lock
-            </a>
+            </SourceLink>
           </p>
         </section>
       )}
@@ -291,31 +282,51 @@ export function LeaveInspector({
               {active.tier} · {active.label}
             </b>
             <p>
-              <code>{active.path}</code>
+              <SourceLink path={active.path}>{active.path}</SourceLink>
             </p>
             <p>{active.effect}</p>
           </div>
           <p>
             These examples illustrate the repository’s T0–T4 governance for code
             changes. The manager decides the employee request.{" "}
-            <a
-              href={
-                productSource + "/.cursor/governance/governance-manifest.yaml"
-              }
-            >
+            <SourceLink path=".cursor/governance/governance-manifest.yaml">
               Review manifest
-            </a>
+            </SourceLink>
           </p>
         </section>
       )}
+      <p className="hr-references">
+        <SourceLink /> ·{" "}
+        {panel === "request" ? (
+          <SourceLink path="tests/integration/workflows/manager-leave-decision.integration.test.ts">
+            Competing manager decisions test
+          </SourceLink>
+        ) : panel === "payroll" ? (
+          <SourceLink path="tests/unit/payroll/payroll-period-lifecycle.test.ts">
+            Period lifecycle test
+          </SourceLink>
+        ) : panel === "governance" ? (
+          <SourceLink path="tests/unit/governance/risk-tiers.test.ts">
+            Risk tier tests
+          </SourceLink>
+        ) : (
+          <SourceLink path="tests/demo/static-demo.spec.ts">
+            Archived browser replay test
+          </SourceLink>
+        )}
+      </p>
       <details className="tech-sources">
         <summary>Evidence and implementation</summary>
         <p>
-          Six archived Chromium runs recorded the original{" "}
-          <a href={historicalSource}>synthetic leave calculation</a>. They check
-          the browser display. Application checks also need the authorized
-          request and dated balance snapshot. The close desk uses illustrative
-          amounts and elapsed time.
+          Six archived Chromium runs from revision{" "}
+          {evidence.sourceCommit.slice(0, 8)} check the browser display. Compare
+          them with the current{" "}
+          <SourceLink path="demo/app/demo-model.ts">
+            leaveObservation model
+          </SourceLink>
+          . Application checks also need the authorized request and dated
+          balance snapshot. The close desk uses illustrative amounts and elapsed
+          time.
         </p>
       </details>
       <p>
