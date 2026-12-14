@@ -2,7 +2,7 @@
 
 **Repository scope.** This TypeScript project classifies changed files into risk tiers T0–T4 and maps changes to reviewers and tests. A multi-tenant Next.js application exercises oversight of AI-written changes across HR, time, payroll, talent and integration workflows. Use synthetic data only. The project provides no production HR, payroll or legal assurance.
 
-[Architecture](#architecture-and-entry-points) · [Run and test](#quick-start) · [Find a feature](#feature-directory) · [Release checks](#trace-the-release-evidence) · [Documentation](docs/README.md)
+[Architecture](#architecture-and-entry-points) · [Run and test](#quick-start) · [Sign in](#sign-in-locally) · [Find a feature](#feature-directory) · [Release checks](#trace-the-release-evidence) · [Documentation](docs/README.md)
 
 > **Business case.** [Would you release this HR update?](https://safetymp.github.io/HR-ERP/) An employee is about to book a flight. Check the portal's balance and decide what evidence HR needs. The simulation cannot approve leave, deploy changes or establish savings.
 
@@ -44,11 +44,28 @@ For the full application, follow [local development](docs/community/local-develo
 | Exercise service workflows | `npm run test:integration` | [Test configuration](tests/README.md) and disposable infrastructure |
 | Check six models and generated artifacts | `npm run verify:lean` | [Lean toolchain](lean-toolchain) |
 
+### Sign in locally
+
+Use the Next.js application for the following steps. The static preview has no sign-in or persistent records.
+
+1. After `npm ci`, follow [local setup](docs/community/local-development.md#2-environment-variables). If you have no `.env`, copy [.env.example](.env.example) to `.env`. Set a unique local `JWT_SECRET` of at least 32 characters. Confirm `DATABASE_URL` points to a disposable local database. Keep the same `DEMO_TENANT_ID` during seeding and sign-in.
+2. Run `npm run db:up`. Once PostgreSQL is healthy, run `npm run demo:bootstrap -- --skip-holiday`. The [bootstrap script](scripts/bootstrap-local-demo.ts) applies migrations and seeds synthetic data. This flag skips the external holiday import.
+3. Run `npm run dev` and open [the application home](http://localhost:3000/). Under **Explore with a demo identity**, choose **Start as employee**. The [persona picker](src/components/demo/demo-persona-picker.tsx) starts a local session and redirects to `/employee`. Open **Time off** to inspect the employee’s balance.
+4. Select **Workspaces** to return to [home](src/app/home-landing-client.tsx). In **Find a task**, choose **Employee** and search for “vacation”. The matching **Time off** link opens the same page. The [task filter](src/app/workspace-tasks.tsx) uses [workspace navigation](src/lib/navigation/role-nav.ts). Changing the filter keeps the current identity and permissions.
+
+To try another role locally, return home, choose **Switch account**, then select a new [demo identity](lib/auth/demo-preview-config.ts).
+
+| Local sign-in | First page | Task to try |
+| --- | --- | --- |
+| **Start as employee** | `/employee` | Search Employee for “vacation” and open **Time off**. |
+| **Start as manager** | `/manager/team-attendance` | Search Manager for “offers” and open **Recruiting**. Select an existing requisition for details. |
+| **Start as hr admin** | `/hr/dashboard` | Search HR operations for “close” and open **Payroll runs**. Inspect an existing period without starting a run. |
+
+If the picker is missing, check the [local preview gate](lib/auth/demo-preview.ts). Setting `DISABLE_DEMO_PREVIEW_SIGNIN=1` disables it. With preview disabled and a configured provider, use **Sign in with your organization account**. The [sign-in guide](docs/community/local-development.md#6-sign-in-and-tokens) covers Neon Auth, OIDC and local API credentials. Keep local demo settings out of production.
+
 ### Navigate the application
 
-After signing in, use **Find a task** on the home page. Pick a workspace and search for “vacation”, “offers” or “close”. These are [workspace links](src/app/workspace-tasks.tsx) drawn from [role navigation](src/lib/navigation/role-nav.ts). The filter never switches identities or grants access. Choose an existing requisition or pay period inside its workspace to open the corresponding detail page.
-
-Under `npm run dev`, the [developer tools](src/app/home-dev-footer.tsx) connect example screens, analytics, localization and the QA fixture viewer. Opening a globalization page can seed or refresh data. Use a disposable database. Expand **Services, review tools and work in progress** for runtime requirements and source checks. Run `npm run test:navigation` for the [browser checks](tests/e2e/navigation-redesign.spec.ts) with synthetic session responses. The [UI test](tests/unit/components/workspace-tasks.test.tsx) verifies link coverage and the production footer boundary.
+For sign-in and role-specific examples, see [Sign in locally](#sign-in-locally). Under `npm run dev`, the [developer tools](src/app/home-dev-footer.tsx) connect example screens, analytics, localization and the QA fixture viewer. Opening a globalization page can seed or refresh data. Use a disposable database. Expand **Services, review tools and work in progress** for runtime requirements and source checks. Run `npm run test:navigation` for the [browser checks](tests/e2e/navigation-redesign.spec.ts) with synthetic session responses. The [UI test](tests/unit/components/workspace-tasks.test.tsx) verifies link coverage and the production footer boundary.
 
 ## Feature directory
 
@@ -182,7 +199,17 @@ Track D endpoints are disabled in production by default. These routes do not est
 
 ## Trace the release evidence
 
-Run `npm run review:change` to list suggested checks for your diff. Inspect unmapped files manually. Run `npm run governance:lint` and `npm run governance:ci` to check risk tiers and handoffs. The release approver retains the decision.
+Run the [change review CLI](scripts/review-change.ts) in a Git checkout after `npm ci`. It needs a local `origin/main` reference and shared commit history with `HEAD`. A downloaded source archive lacks that history. In a shallow clone, fetch enough history to resolve the merge base.
+
+```bash
+git fetch origin main:refs/remotes/origin/main
+git merge-base origin/main HEAD
+npm run review:change
+```
+
+The command compares the working tree to the merge base, including branch commits, staged and unstaged changes, and non-ignored untracked files. Read `plan.checks` for suggested owners and tests. Review `plan.unmapped` manually, even when the check list is empty. The `governance` field reports the manifest classification. The CLI runs no tests and grants no release approval.
+
+Run `npm run governance:lint` and `npm run governance:ci` to check risk tiers and handoffs. The release approver retains the decision.
 
 [Lean verification](docs/architecture/verification.md) covers modeled rules such as the inclusive statement cutoff. It cannot establish which database row a running service selected. Use service evidence to confirm that result.
 
