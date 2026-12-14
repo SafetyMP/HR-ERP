@@ -52,15 +52,22 @@ select {
   padding-inline: clamp(1.2rem, 4vw, 3.5rem);
 }
 .case-top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fff;
+  border-bottom: 1px solid #dbe1ce;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
   min-height: 4.5rem;
 }
-.case-top b {
-  font-size: 1.1rem;
-  letter-spacing: -0.035em;
+.release-case .case-home {
+  color: #8c2352;
+}
+.release-case main :is([id], a, button, summary, select, input) {
+  scroll-margin-top: 5.5rem;
 }
 .case-top a {
   font-size: 0.9rem;
@@ -433,6 +440,7 @@ select {
   font-size: 0.95rem;
 }
 .case-skip {
+  z-index: 3;
   position: absolute;
   left: 1rem;
   top: -10rem;

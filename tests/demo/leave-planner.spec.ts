@@ -20,10 +20,24 @@ for (const width of [390, 1280]) {
             () => document.documentElement.scrollWidth <= innerWidth,
           ),
         ).toBe(true);
-      await expect(heading).toHaveText("Can Alex cover ten days off?");
+      await expect(heading).toHaveText("Would you release this HR update?");
       await expect(page.getByText(/rebooking flights/)).toContainText(
         "cover shifts",
       );
+      const expectPlanner = async (stage: string) => {
+        await expect(page.locator(".lp-step")).toContainText(stage);
+        await expect(
+          page.locator(".lp a[href^='#'],.release-case"),
+        ).toHaveCount(0);
+        await expect(
+          page.getByRole("region", { name: "Leave estimate" }),
+        ).toBeVisible();
+      };
+      await expectPlanner("1 of 3");
+      await expect(page.getByText(/HR ERP helps employers/)).toContainText(
+        "who should review",
+      );
+      await expect(page.locator(".lp-message")).toContainText("ten days");
       const trip = page.getByLabel("Trip length");
       await expect(trip).toHaveValue("10");
       await fits();
@@ -31,9 +45,10 @@ for (const width of [390, 1280]) {
         path: "artifacts/navigation-redesign/leave-plan-" + width + ".png",
       });
       await trip.selectOption("9");
-      await expect(heading).toContainText("9 days");
+      await expect(page.locator(".lp-message")).toContainText("9 days");
       await button("Check the statement").press("Enter");
       await expect(heading).toBeFocused();
+      await expectPlanner("2 of 3");
       const panel = page.getByRole("region", { name: "Leave estimate" });
       await expect(panel).toContainText("0 h left");
       await trip.selectOption("10");
@@ -44,8 +59,21 @@ for (const width of [390, 1280]) {
       await expect(heading).toHaveText("Hold this update.");
       await expect(page.getByText("Reconsider your call.")).toBeVisible();
       await expect(page.getByText(/plan is 8 hours short/)).toBeVisible();
+      await expectPlanner("3 of 3");
+      await expect(page.getByText(/For four weeks,/)).toContainText(
+        "current release approver",
+      );
+      await expect(page.getByText(/two managers/)).toBeVisible();
+      await page.screenshot({
+        path: "artifacts/navigation-redesign/leave-outcome-" + width + ".png",
+        fullPage: true,
+      });
+      await page.getByText("Replay the QA case locally").click();
+      await expect(page.getByText(/npm run review:change/)).toBeVisible();
+      await expect(trip).toHaveValue("10");
       await page.getByLabel("What else changed?").selectOption("combined");
       await expect(page.getByText("3 checks to assign")).toBeVisible();
+      await expect(page.getByText(/separate pay run evidence/)).toBeVisible();
       await page.getByText("Calculation maintainer", { exact: true }).click();
       await fits();
       const [download] = await Promise.all([
@@ -83,7 +111,7 @@ for (const width of [390, 1280]) {
       await button("Hold for QA").click();
       await expect(page.getByText(/misses this date error/)).toBeVisible();
       await button("Start over").press("Enter");
-      await expect(heading).toHaveText("Can Alex cover ten days off?");
+      await expect(heading).toHaveText("Would you release this HR update?");
       expect(errors).toEqual([]);
     },
   );

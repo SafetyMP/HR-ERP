@@ -264,11 +264,9 @@ export function ReleaseCase({
         Skip to content
       </a>
       <header className="case-top">
-        <span>
-          <a href="#/">
-            <b>HR ERP</b> / Leave planner
-          </a>
-        </span>
+        <a href="#/" className="case-home">
+          <span aria-hidden="true">← </span>Back to leave planner
+        </a>
         {technical ? (
           <a href={viewLink(false, selection)}>Leave review</a>
         ) : (
