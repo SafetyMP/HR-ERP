@@ -21,6 +21,9 @@ for (const width of [390, 1280]) {
           ),
         ).toBe(true);
       await expect(heading).toHaveText("Can Alex cover ten days off?");
+      await expect(page.getByText(/rebooking flights/)).toContainText(
+        "cover shifts",
+      );
       const trip = page.getByLabel("Trip length");
       await expect(trip).toHaveValue("10");
       await fits();

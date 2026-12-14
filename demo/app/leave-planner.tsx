@@ -1,5 +1,5 @@
 import { useRef, useState, type RefObject } from "react";
-import { ArrowRight, CalendarDays, Download, Undo2 } from "lucide-react";
+import { ArrowRight, CalendarDays, Download, Plane, Undo2 } from "lucide-react";
 import { changes } from "../../lib/qa/change-review";
 import { leavePlan, scenarios } from "../../lib/qa/leave-plan";
 import { downloadReview } from "./change-review";
@@ -34,7 +34,9 @@ function Meter({
                   ? "covered"
                   : "short"
             }
-          />
+          >
+            {i < days ? i + 1 : null}
+          </span>
         ))}
       </div>
     </div>
@@ -99,16 +101,16 @@ export function LeavePlanner({
           {!checked ? (
             <>
               <p>
-                An AI assistant changed how the portal shows paid time off
-                (PTO). You’re the HR reviewer. Check the balance before the
-                update goes live so Alex doesn’t book a trip on hours earned
-                later.
+                An AI assistant changed the paid time off (PTO) portal. You’re
+                the HR reviewer. Check the balance before the update goes live.
+                A mistake could leave Alex rebooking flights and a manager
+                scrambling to cover shifts.
               </p>
               <div className="lp-message">
                 <b>Alex · December 10 at noon UTC</b>
                 <p>
-                  “I see {finding.observed.balanceHours} hours in the portal.
-                  Can I count on that today?”
+                  “I’m about to book a flight. Can I count on the{" "}
+                  {finding.observed.balanceHours} hours I see today?”
                 </p>
               </div>
               <button className="lp-action" onClick={() => advance("check")}>
@@ -217,7 +219,10 @@ export function LeavePlanner({
         </section>
         <section aria-label="Leave estimate" className="lp-pass">
           <div className="lp-boarding">
-            <span>{scenarios[reading]}</span>
+            <span>
+              <Plane aria-hidden="true" size={20} />
+              {scenarios[reading]}
+            </span>
             <span>10 DEC 2026</span>
           </div>
           <div className="lp-inner">
@@ -268,13 +273,13 @@ export function LeavePlanner({
                     : "The portal shows a shortfall."
                   : actualRemaining < 0
                     ? portalRemaining >= 0
-                      ? "Alex would plan around hours that aren’t available yet."
+                      ? "Alex would book a trip on hours that aren’t available yet."
                       : "Alex needs more time than either balance covers."
                     : "Today’s balance covers this plan."}
               </p>
             </div>
             <p className="lp-small">
-              Each block represents an eight-hour day. This estimate doesn’t
+              Each number marks one eight-hour workday. This estimate doesn’t
               approve time off.
             </p>
           </div>
