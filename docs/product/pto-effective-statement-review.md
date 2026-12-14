@@ -19,7 +19,7 @@ The regression test produced 88 instead of 72 before the fix. A separate disposa
 
 ## What changes in the walkthrough
 
-In the [leave planner](https://safetymp.github.io/HR-ERP/), compare nine days with ten. The portal estimates eight hours left after a ten-day trip. The statement in effect at noon puts the same plan eight hours short. Choose a hold or pass to see what HR can tell Alex, then change the review scope and [replay the downloaded case](../../demo/README.md#replay-the-planner).
+In the [leave planner](https://safetymp.github.io/HR-ERP/), compare nine days with ten. The portal estimates eight hours left after a ten-day trip. The statement in effect at noon puts the same plan eight hours short. Choose a hold or pass to see what HR can tell Alex, then change the review scope and [open the technical review](../../demo/README.md#replay-the-planner).
 
 The following sections cover [earlier QA exercises](https://safetymp.github.io/HR-ERP/#exercises) available by bookmark. Choose **Back to leave planner** to start a fresh trip. The examples are synthetic and take no action on an employee record or release.
 
@@ -33,17 +33,7 @@ A release reviewer can check [three candidate builds](https://safetymp.github.io
 | Two identical readings today | The 09:00 and noon rows both project to Dec 10 and 72 hours. Even a field match cannot identify the selected row. Request the query trace. | Both rows are now effective. The source of the result is still ambiguous. |
 | First statement shows zero | Build B reports absence. A and C show unsupported zeroes. | Zero is now supported by the dated statement. |
 
-Export a case as JSON. From the repository root after installation, set `CASE` to the downloaded synthetic file and run the following. Only use the provided examples. The [checker](../../lib/qa/pto-release-check.ts) takes one complete history with distinct timestamps, a UTC cutoff and the two visible fields. Actual employee records do not belong here.
-
-```sh
-CASE="$HOME/Downloads/pto-date-A.json" node_modules/.bin/tsx -e '
-  const {readFileSync} = require("node:fs")
-  const {checkPtoRead} = require("./lib/qa/pto-release-check")
-  const packet = JSON.parse(readFileSync(process.env.CASE, "utf8"))
-  const rows = packet.rows.map(row => ({ ...row, asOfDate: new Date(row.asOfDate) }))
-  console.log(checkPtoRead(rows, new Date(packet.cutoff), packet.observed))
-'
-```
+Request a trace for each build at the same cutoff. The [checker](../../lib/qa/pto-release-check.ts) receives the complete synthetic history and compares two visible fields. The [simulated selection trace](../../demo/app/pto-replay.ts) exposes the exact row separately so a reviewer can test whether the build used it too soon. Changing the history or clock clears the previous trace. The retest buttons rerun the same candidate on the other side of the cutoff.
 
 The grader recomputes the expected day and hours without relying on the candidate selector. The earlier exercise compared synthetic row IDs that the employee response does not carry. The new exercise treats ambiguous matches as a request for evidence. A [Playwright trace](https://playwright.dev/docs/trace-viewer) can reconstruct browser activity. Identifying the database row also requires evidence from the service or query.
 
@@ -68,13 +58,8 @@ People Operations can ask whether Alex saw the right hours. The QA lead must als
 
 1. Choose **Corrected lookup**. The portal matches the effective statement.
 2. Choose **Balance, pay run and calculation**. The balance result stays the same. Three owners now need to run checks. Open **Test and scope** for the relevant commands and limits.
-3. Try **Identical readings**. The response cannot establish which row supplied the balance. Ask for the selected timestamp. Download the QA worksheet and run the following from the matching installed checkout.
-
-```sh
-npm run review:change -- --replay ~/Downloads/hr-review.json
-```
-
-The command recreates the selected scenario and compares the parsed worksheet with that result. A modified finding or test instruction fails replay. A zero exit code means the example reproduced, including when QA should hold the change. It does not authenticate a file or approve a release. Only use synthetic exports from this exercise.
+3. Try **Identical readings**. The response cannot establish which row supplied the balance. Ask for the selected timestamp. Choose **Ask QA for the selected time**. The simulated response distinguishes noon from the other statement at 15:00 UTC.
+4. Assign the listed checks in the worksheet. A new build or change scope starts a fresh assignment list. No messages are sent and no tests run in the employee system.
 
 ### Plan a local review
 

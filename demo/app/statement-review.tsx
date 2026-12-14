@@ -69,29 +69,6 @@ export function StatementReview({
     setAnswer(null);
     setStep(1);
   }
-  function download() {
-    const note = [
-      "SYNTHETIC · HR-ERP release check · Employee PTO statement",
-      `Candidate: Build ${packet.build}`,
-      `Fixture state: ${packet.state}`,
-      `Read cutoff: ${cutoff.toISOString()}`,
-      `Observed: ${quantity(packet.observed)} · ${check.observed.balanceAsOfDate}`,
-      `Expected: ${quantity(expected)}${expected ? ` · ${check.expected.balanceAsOfDate}` : " — absence is not zero hours"}`,
-      `People Operations recommendation: ${title}.`,
-      `Next owner: ${owner}. ${next}`,
-      "Not a release approval or leave decision. No employee record was changed.",
-      "",
-    ].join("\n");
-    const url = URL.createObjectURL(
-      new Blob([note], { type: "text/plain;charset=utf-8" }),
-    );
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "hr-erp-synthetic-pto-release-note.txt";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
   const sources = (
     <ul className="statement-records" aria-label="HR statements in the packet">
       {packet.rows.map((row) => (
@@ -254,6 +231,10 @@ export function StatementReview({
             <p>
               <b>{title}.</b> <b>Next owner: {owner}.</b> {next}
             </p>
+            <p>
+              This is a synthetic recommendation. It cannot approve a release or
+              leave request.
+            </p>
             {!expected && (
               <p>
                 No effective statement means no supported number, not zero
@@ -265,13 +246,6 @@ export function StatementReview({
               {sources}
             </details>
             <div className="statement-buttons">
-              <button
-                type="button"
-                className="statement-primary"
-                onClick={download}
-              >
-                Download QA note
-              </button>
               <button
                 type="button"
                 className="statement-secondary"

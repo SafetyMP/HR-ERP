@@ -26,7 +26,7 @@ export const builds = {
   C: "Missing becomes zero",
 };
 
-export function replayPto(
+export function tracePto(
   rows: readonly Statement[],
   cutoff: Date,
   build: keyof typeof builds,
@@ -39,5 +39,12 @@ export function replayPto(
       : latestEffectiveStatement(rows, cutoff);
   const observed = balanceRead(row);
   if (build === "C" && row === null) observed.balanceHours = 0;
-  return checkPtoRead(rows, cutoff, observed);
+  return {
+    selected: row?.asOfDate ?? null,
+    finding: checkPtoRead(rows, cutoff, observed),
+  };
+}
+
+export function replayPto(...args: Parameters<typeof tracePto>) {
+  return tracePto(...args).finding;
 }

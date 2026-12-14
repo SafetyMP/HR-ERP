@@ -8,10 +8,11 @@ The HR reviewer should be able to explain why an apparently affordable trip need
 
 1. Change the trip from nine days to ten. In the early reading, the display still covers it while the dated statement is eight hours short.
 2. Review the fix, then test equal hours from the wrong date. A matching number alone does not clear the change.
-3. Carry the plan and changed files into the QA download. Local replay rejects inconsistent fields and reports the manifest tier.
+3. Carry the plan and changed files into Technical review. Use the simulated trace and clock to distinguish identical readings, then return to the same plan. Keep the command-line replay checks for earlier examples.
 4. Keep the previous [QA exercises](https://safetymp.github.io/HR-ERP/#exercises) accessible through their original bookmarks. Check for horizontal overflow at phone and desktop widths.
+5. Recheck the corrected update as the release approver. Distinguish the risk of releasing a manager change based on the balance alone from the delay of holding a balance-only fix. Exercise both submission orders with the existing status rule. Retain the recommendation through Technical review and clear it when the trip or affected files change.
 
-[Day-by-day checks](../../../tests/unit/leave-plan.test.ts) · [Browser and exported file tests](../../../tests/demo/leave-planner.spec.ts)
+[Day-by-day checks](../../../tests/unit/leave-plan.test.ts) · [Planner and source trace tests](../../../tests/demo/leave-planner.spec.ts)
 
 ## Earlier case · Which statement applies?
 
@@ -44,6 +45,6 @@ QA needs a practical way to ask who still owes evidence when a change touches mu
 1. Pass the selected fictional reading to QA without retyping it.
 2. Preserve distinct outcomes for the wrong day, wrong hours, missing data and indistinguishable records.
 3. Keep all affected check owners visible when a corrected lookup accompanies a payroll change. Preserve the manifest’s classification and report unmapped paths for manual review.
-4. Reproduce the worksheet locally and reject an edited finding before use.
+4. Assign the worksheet checks in the browser. Changing the scenario invalidates earlier assignments. [CLI compatibility tests](../../../tests/unit/leave-case-replay.test.ts) continue to reject inconsistent historical examples.
 
-[Path and outcome checks](../../../tests/unit/change-review.test.ts) · [Browser and command replay](../../../tests/demo/change-review.spec.ts)
+[Path and outcome checks](../../../tests/unit/change-review.test.ts) · [Browser and QA assignment checks](../../../tests/demo/change-review.spec.ts)

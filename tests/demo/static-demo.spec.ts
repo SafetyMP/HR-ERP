@@ -35,13 +35,17 @@ test("the exercise library loads from Pages, offers the original release choices
     path: "artifacts/navigation-redesign/leave-release-desktop.png",
   });
   await page.getByRole("button", { name: "Sign off revision A" }).click();
-  await expect(page.getByRole("status")).toContainText("unexamined states");
+  await expect(
+    page.locator(".case-review-record").getByRole("status"),
+  ).toContainText("unexamined states");
   await page.getByRole("radio", { name: "Pending" }).check();
   await expect(
     page.getByRole("row", { name: "Pending 80 h 72 h" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Hold revision A" }).click();
-  await expect(page.getByRole("status")).toContainText("reproducible finding");
+  await expect(
+    page.locator(".case-review-record").getByRole("status"),
+  ).toContainText("reproducible finding");
   await page
     .getByText("Would the HR systems owner fund a four-week pilot?", {
       exact: true,
@@ -78,14 +82,16 @@ test("the exercise library loads from Pages, offers the original release choices
   await page
     .getByRole("link", { name: "Return to revision A · Pending" })
     .click();
-  await expect(page.getByRole("status")).toContainText("reproducible finding");
+  await expect(
+    page.locator(".case-review-record").getByRole("status"),
+  ).toContainText("reproducible finding");
   await expect(minutes).toHaveValue("60");
   await page.getByRole("radio", { name: "Revision B" }).check();
   await page.getByRole("radio", { name: "Declined" }).check();
   await page.getByRole("button", { name: "Sign off revision B" }).click();
-  await expect(page.getByRole("status")).toContainText(
-    "All three modeled balances match",
-  );
+  await expect(
+    page.locator(".case-review-record").getByRole("status"),
+  ).toContainText("All three modeled balances match");
   expect(errors).toEqual([]);
 });
 
@@ -146,7 +152,9 @@ test("history keeps recommendations with the reviewed revision, state and eviden
   await expect(
     page.getByRole("button", { name: "Sign off revision A" }),
   ).toHaveAttribute("aria-pressed", "false");
-  await expect(page.getByRole("status")).toBeEmpty();
+  await expect(
+    page.locator(".case-review-record").getByRole("status"),
+  ).toBeEmpty();
   await page.goForward();
   await expect(
     page.getByRole("button", { name: "Sign off revision B" }),

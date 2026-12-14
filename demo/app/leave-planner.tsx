@@ -1,8 +1,10 @@
 import { useRef, useState, type RefObject } from "react";
-import { ArrowRight, CalendarDays, Download, Plane, Undo2 } from "lucide-react";
+import { ArrowRight, CalendarDays, Plane, Undo2 } from "lucide-react";
 import { changes } from "../../lib/qa/change-review";
 import { leavePlan, scenarios } from "../../lib/qa/leave-plan";
-import { downloadReview } from "./change-review";
+import { BalanceReplay } from "./balance-replay";
+import { ReleaseRound } from "./release-round";
+import { PilotControls } from "./pilot-controls";
 
 function remaining(hours: number) {
   return hours < 0 ? Math.abs(hours) + " h short" : hours + " h left";
@@ -52,14 +54,31 @@ export function LeavePlanner({
   const [reading, setReading] = useState<keyof typeof scenarios>("early");
   const [scope, setScope] = useState<keyof typeof changes>("leave");
   const [step, setStep] = useState<"plan" | "check" | "pass" | "hold">("plan");
+  const [release, setRelease] = useState(false);
+  const [technical, setTechnical] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
-  const review = leavePlan(scope, reading, days);
+  const shown = release ? "corrected" : reading;
+  const review = leavePlan(scope, shown, days);
   const { actualRemaining, portalRemaining, overstatement, finding, plan } =
     review;
   const passes = finding.result === "match";
   const checked = step !== "plan";
   const decided = step === "pass" || step === "hold";
-  function advance(next: typeof step) {
+  function openQA() {
+    setTechnical(true);
+    requestAnimationFrame(() => {
+      const section = document.getElementById("replay-heading");
+      section?.focus({ preventScroll: true });
+      section?.scrollIntoView({ block: "start" });
+    });
+  }
+  function closeQA() {
+    setTechnical(false);
+    requestAnimationFrame(() => title.current?.focus());
+  }
+  function advance(next: typeof step, reviewing = false) {
+    setRelease(reviewing);
+    setTechnical(false);
     setStep(next);
     requestAnimationFrame(() => title.current?.focus());
   }
@@ -77,47 +96,60 @@ export function LeavePlanner({
           <strong>HR ERP</strong>
           <span>Release review</span>
         </div>
+        <button
+          type="button"
+          className="lp-technical"
+          aria-expanded={technical}
+          onClick={openQA}
+        >
+          Technical review
+        </button>
         <p className="lp-step">
-          {decided
-            ? "3 of 3 · HR response"
-            : checked
-              ? "2 of 3 · Evidence"
-              : "1 of 3 · Trip plan"}
+          {release
+            ? "4 of 4 · Release decision"
+            : decided
+              ? "3 of 4 · HR response"
+              : checked
+                ? "2 of 4 · Evidence"
+                : "1 of 4 · Trip plan"}
         </p>
       </header>
       <main data-case-opening="hr" tabIndex={-1} ref={mainRef}>
         <section className="lp-brief">
           <p className="lp-overline">People Operations · Fictional case</p>
           <h1 ref={title} tabIndex={-1}>
-            {decided
-              ? passes
-                ? "The balance checks out."
-                : "Hold this update."
-              : checked
-                ? "Which statement counts?"
-                : "Would you release this HR update?"}
+            {release
+              ? "Can this fix go live?"
+              : decided
+                ? passes
+                  ? "The balance checks out."
+                  : "Hold this update."
+                : checked
+                  ? "Which statement counts?"
+                  : "Would you release this HR update?"}
           </h1>
           {!checked ? (
             <>
               <p>
-                HR ERP helps employers decide what to test and who should review
-                a software change before employees rely on it.
+                You’re the HR reviewer. An AI assistant changed the paid time
+                off (PTO) portal. Your usual check is to try one employee’s
+                request.
               </p>
               <p className="lp-risk">
-                You’re the HR reviewer. An AI assistant changed the paid time
-                off (PTO) portal. Check it before the update goes live. An error
-                could leave Alex rebooking flights and a manager scrambling to
-                cover shifts.
+                Use HR ERP to decide who should review each change before the
+                update goes live. A mistake could leave Alex rebooking flights
+                and a manager scrambling to cover shifts.
               </p>
               <div className="lp-message">
                 <b>Alex · December 10 at noon UTC</b>
                 <p>
-                  “I’m about to book a flight. Can I cover{" "}
+                  “The portal shows {finding.observed.balanceHours} hours dated
+                  December {Number(finding.observed.balanceAsOfDate?.slice(8))}.
+                  Can I book a flight today for{" "}
                   {days === 10
                     ? "ten days"
                     : days + (days === 1 ? " day" : " days")}{" "}
-                  off with the {finding.observed.balanceHours} hours I see
-                  today?”
+                  off?”
                 </p>
               </div>
               <button className="lp-action" onClick={() => advance("check")}>
@@ -156,27 +188,57 @@ export function LeavePlanner({
             </>
           ) : (
             <>
-              <p>
-                <b>
-                  {(step === "pass") === passes
-                    ? "Your call fits the evidence."
-                    : "Reconsider your call."}
-                </b>{" "}
-                {passes
-                  ? "HR can now confirm the 72 hours in effect at noon. A manager still decides leave."
-                  : overstatement
-                    ? "The portal adds " +
-                      overstatement +
-                      " hours four days early. Ask QA to retest the same two statements before employees see the update."
-                    : "The totals agree, but the portal cites December 14. A check of hours alone misses this date error."}
-              </p>
-              <p className="lp-consequence" aria-live="polite">
-                {actualRemaining < 0
-                  ? "Tell Alex the plan is " +
-                    -actualRemaining +
-                    " hours short today."
-                  : "Tell Alex that today’s balance covers this plan."}
-              </p>
+              {release ? (
+                <p>
+                  You’re the release approver. QA repeated Alex’s {days}-day
+                  test at noon on December 10. The fix now shows{" "}
+                  {finding.observed.balanceHours} hours from the right
+                  statement.{" "}
+                  {actualRemaining < 0
+                    ? "The trip is still " + -actualRemaining + " hours short."
+                    : "The trip fits."}
+                </p>
+              ) : (
+                <>
+                  <p>
+                    <b>
+                      {(step === "pass") === passes
+                        ? "Your call fits the evidence."
+                        : "Reconsider your call."}
+                    </b>{" "}
+                    {passes
+                      ? "HR can now confirm the 72 hours in effect at noon. A manager still decides leave."
+                      : overstatement
+                        ? "The portal adds " +
+                          overstatement +
+                          " hours four days early. Ask QA to retest the same two statements before employees see the update."
+                        : "The totals agree, but the portal cites December 14. A check of hours alone misses this date error."}
+                  </p>
+                  <p className="lp-consequence" aria-live="polite">
+                    {actualRemaining < 0
+                      ? "Tell Alex the plan is " +
+                        -actualRemaining +
+                        " hours short today."
+                      : "Tell Alex that today’s balance covers this plan."}
+                  </p>
+                  {actualRemaining >= 0 && !passes && (
+                    <p>
+                      {overstatement
+                        ? "Try ten days instead. The portal would still say yes even though Alex would be eight hours short."
+                        : "The trip fits. A reviewer who tried only Alex’s request would miss the wrong date."}
+                    </p>
+                  )}
+                  <button
+                    className="lp-action lp-next"
+                    onClick={() => advance(step, true)}
+                  >
+                    {passes
+                      ? "Make the release decision"
+                      : "Review the corrected update"}{" "}
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </button>
+                </>
+              )}
               <label className="lp-field">
                 What else changed?
                 <select
@@ -192,18 +254,27 @@ export function LeavePlanner({
                   ))}
                 </select>
               </label>
-              <div aria-live="polite" className="lp-assign">
-                <b>
-                  {plan.checks.length}{" "}
-                  {plan.checks.length === 1 ? "check" : "checks"} to assign
-                </b>
-                <p>
-                  {scope === "statement"
-                    ? "Ask QA to repeat the check on the proposed release."
-                    : scope === "leave"
-                      ? "The release approver also needs evidence that two managers cannot record conflicting decisions."
-                      : "A correct leave balance cannot clear the payroll change. Ask for separate pay run evidence."}
-                </p>
+              {release && (
+                <ReleaseRound key={[scope, days].join("-")} review={review} />
+              )}
+              <div className="lp-assign" aria-live="polite">
+                {release ? (
+                  <b>Who tests what?</b>
+                ) : (
+                  <>
+                    <b>
+                      {plan.checks.length}{" "}
+                      {plan.checks.length === 1 ? "check" : "checks"} to assign
+                    </b>
+                    <p>
+                      {scope === "statement"
+                        ? "Ask QA to repeat the check on the proposed release."
+                        : scope === "leave"
+                          ? "The next update also changes how managers respond to leave requests."
+                          : "A correct leave balance cannot clear the payroll change. Ask for separate pay run evidence."}
+                    </p>
+                  </>
+                )}
                 {plan.checks.map((check) => (
                   <details key={check.owner}>
                     <summary>{check.owner}</summary>
@@ -216,29 +287,21 @@ export function LeavePlanner({
               </div>
               <button
                 className="lp-action"
-                onClick={() => downloadReview(review, "leave-plan.json")}
+                aria-expanded={technical}
+                onClick={openQA}
               >
-                <Download size={18} aria-hidden="true" />
-                Download QA case
+                Ask QA to trace the balance{" "}
+                <ArrowRight size={18} aria-hidden="true" />
               </button>
               <p className="lp-note">
-                No tests ran and no release was approved.
+                Run the extra check here. The release approver keeps the final
+                decision.
               </p>
-              <details className="lp-replay">
-                <summary>Replay the QA case locally</summary>
-                <p>
-                  In an installed HR ERP checkout, run this command with the
-                  path to your downloaded case.
-                </p>
-                <code>
-                  npm run review:change -- --replay ~/Downloads/leave-plan.json
-                </code>
-                <p>
-                  QA can verify that the trip, statements and assigned checks
-                  agree with the saved file. The release approver makes the
-                  final decision.
-                </p>
-              </details>
+              {release && (
+                <button className="lp-technical" onClick={() => advance(step)}>
+                  Return to HR’s response
+                </button>
+              )}
             </>
           )}
         </section>
@@ -246,7 +309,7 @@ export function LeavePlanner({
           <div className="lp-boarding">
             <span>
               <Plane aria-hidden="true" size={20} />
-              {scenarios[reading]}
+              {scenarios[shown]}
             </span>
             <span>10 DEC 2026</span>
           </div>
@@ -313,7 +376,7 @@ export function LeavePlanner({
               <>
                 <span>Compare another build</span>
                 {(Object.keys(scenarios) as (keyof typeof scenarios)[])
-                  .filter((key) => key !== reading)
+                  .filter((key) => key !== shown)
                   .map((key) => (
                     <button
                       key={key}
@@ -338,24 +401,64 @@ export function LeavePlanner({
             )}
           </div>
         </section>
+        {technical && (
+          <div className="lp-investigation">
+            <BalanceReplay
+              key={[days, scope, shown, step].join("-")}
+              handoff={
+                "Alex · " +
+                days +
+                (days === 1 ? " day" : " days") +
+                " (" +
+                review.hours +
+                " h) · " +
+                scenarios[shown] +
+                " · " +
+                changes[scope].label +
+                ". " +
+                (decided
+                  ? passes
+                    ? "HR evidence supports this balance only."
+                    : "The original update remains on hold."
+                  : "HR has not made a recommendation.") +
+                " Reviewers: " +
+                plan.checks.map((c) => c.owner).join(", ") +
+                "."
+              }
+            />
+            <button type="button" className="lp-alt" onClick={closeQA}>
+              Return to Alex’s trip
+            </button>
+          </div>
+        )}
         {decided && (
           <section aria-labelledby="pilot-title" className="lp-pilot">
             <div>
               <p className="lp-overline">For the HR systems owner</p>
               <h2 id="pilot-title">Is a wider review worth funding?</h2>
+              <p>
+                For four weeks, have reviewers try the usual checklist and a
+                review based on what changed. Use the same updates and alternate
+                the order. Keep the current release approver.
+              </p>
+              <p>
+                Count missed defects, needless holds and reviewer minutes. If
+                the date test and checklist catch the same errors with fewer
+                delays, keep them. A correct balance doesn’t test manager
+                approvals.
+              </p>
+              <a
+                className="lp-lesson"
+                href="https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/hr.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                SafetyMP · Why a trip that fits can hide a faulty update{" "}
+                <span className="sr-only">(opens a new tab)</span>
+              </a>
             </div>
             <div>
-              <p>
-                For four weeks, ask QA to run the dated balance test alongside
-                your current checklist. On the same changes, use HR ERP to
-                assign extra checks by risk. Keep the current release approver.
-              </p>
-              <p>
-                Compare errors caught, needless holds and review time. If the
-                single test finds the same problems for less effort, keep it.
-                Expand the review only if it catches additional risks worth the
-                cost.
-              </p>
+              <PilotControls />
             </div>
           </section>
         )}

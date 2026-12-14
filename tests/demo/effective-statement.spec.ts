@@ -1,6 +1,11 @@
-import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
+test.use({ acceptDownloads: false });
+test.beforeEach(async ({ page }) => {
+  page.on("download", () => {
+    throw new Error("This exercise must remain in the browser.");
+  });
+});
 const base = process.env.DEMO_BASE_PATH ?? "/HR-ERP";
 
 for (const width of [390, 1280]) {
@@ -15,7 +20,15 @@ for (const width of [390, 1280]) {
     const opening = page.locator('[data-case-opening="hr"]');
     await expect(opening).toContainText("You’re the HR reviewer");
     await expect(opening).toContainText("paid time off (PTO)");
-    await expect(opening).toContainText("December 10 at noon UTC");
+    const message = opening.locator(".lp-message");
+    await expect(message).toContainText("December 10 at noon UTC");
+    await expect(message).toContainText("88 hours dated December 14");
+    await expect(message).toBeInViewport({ ratio: 1 });
+    const preview = await message.boundingBox();
+    const action = await entry.boundingBox();
+    expect(preview && action && preview.y + preview.height <= action.y).toBe(
+      true,
+    );
     await expect(opening).toContainText("before the update goes live");
     await expect(entry).toBeVisible();
     await expect(entry).toBeInViewport({ ratio: 1 });
@@ -44,7 +57,7 @@ for (const width of [390, 1280]) {
   });
 }
 
-test("People Ops makes a scoped release call and can take away the evidence", async ({
+test("People Ops makes a scoped release call and reviews the handoff in place", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -90,23 +103,18 @@ test("People Ops makes a scoped release call and can take away the evidence", as
   await expect(result).toContainText("Hold this build for QA");
   await expect(result).toContainText("88 h");
   await expect(result).toContainText("72 h");
-  const [download] = await Promise.all([
-    page.waitForEvent("download"),
-    result.getByRole("button", { name: "Download QA note" }).click(),
-  ]);
-  const note = await readFile(await download.path(), "utf8");
-  expect(note).toMatch(/2026-12-10T12:00:00.000Z/);
-  expect(note).toContain("Candidate: Build A");
-  expect(note).toContain(
-    "Fixture state: Effective and future-dated statements both present",
+  await expect(result).toContainText("2026-12-10 at 12:00 UTC");
+  await expect(result).toContainText(
+    "Build A · Effective and future-dated statements both present",
   );
-  expect(note).toContain("Next owner: QA release reviewer");
+  await expect(result).toContainText("Next owner: QA release reviewer");
+  await expect(result).toContainText(
+    "cannot approve a release or leave request",
+  );
   await expect(
     result.getByText("Start with the single regression test"),
   ).toBeVisible();
-  expect(note).toContain("Observed: 88 h");
-  expect(note).toContain("Expected: 72 h");
-  expect(note).toContain("Not a release approval or leave decision");
+  await expect(result.locator("a[download]")).toHaveCount(0);
   const select = desk.getByRole("combobox", { name: "QA packet", exact: true });
   await select.selectOption("future-only");
   await expect(result).toHaveCount(0);
