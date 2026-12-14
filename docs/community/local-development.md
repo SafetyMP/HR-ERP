@@ -1,10 +1,10 @@
 # Local development — HR ERP
 
-This guide gets a **working app + database** on your machine. For architecture theory, see [architecture/README.md](./architecture/README.md). For QA and fixtures, see [QA.md](./QA.md).
+This guide gets a **working app + database** on your machine. For architecture theory, see [architecture/README.md](../architecture/README.md). For QA and fixtures, see [QA.md](../QA.md).
 
 ## Prerequisites
 
-- **Node.js** 22 (matches CI, production container, and [`README.md`](../README.md)).
+- **Node.js** 22 (matches CI, production container, and [`README.md`](../../README.md)).
 - **npm** 10.9.2 or newer in the 10.x series. Use the committed lockfile.
 - **Docker Desktop** (or compatible engine) for Postgres and Redis.
 
@@ -19,7 +19,7 @@ cd /path/to/HR-ERP
 npm ci
 ```
 
-If `npm ci` fails repeatedly under cloud-synced folders (for example **Downloads** with iCloud), clone or copy the repo to a local-only path and retry once. See [CONTRIBUTING.md](../.github/CONTRIBUTING.md).
+If `npm ci` fails repeatedly under cloud-synced folders (for example **Downloads** with iCloud), clone or copy the repo to a local-only path and retry once. See [CONTRIBUTING.md](../../.github/CONTRIBUTING.md).
 
 ## 2. Environment variables
 
@@ -32,7 +32,7 @@ cp .env.example .env
 - **`DATABASE_URL`** — default matches the `postgres` service in `docker-compose.yml` (published on host port **15432** by default; override with **`HR_ERP_PG_PUBLISH`** if that port is taken).
 - **`JWT_SECRET`** — required for `/api/v1/*` (HS256). Use a long random string in production.
 - **`REDIS_URL`** — default `redis://127.0.0.1:6379` for integration workers.
-- Bounded-context vars (**`CORE_HR_DATABASE_URL`**, **`PAYROLL_DATABASE_URL`**, **`KAFKA_BROKERS`**) apply when you run the **architecture** Docker profile. See [.env.example](../.env.example) for the full list.
+- Bounded-context vars (**`CORE_HR_DATABASE_URL`**, **`PAYROLL_DATABASE_URL`**, **`KAFKA_BROKERS`**) apply when you run the **architecture** Docker profile. See [.env.example](../../.env.example) for the full list.
 
 Never commit `.env` (it is gitignored).
 
@@ -83,7 +83,7 @@ npx prisma migrate reset
 
 Verify migration hygiene (orphan checks, optional advanced flows): `npm run db:verify`.
 
-**Per-context SQL** under `services/core-hr/db/migrations/` and `services/payroll/db/migrations/` is separate from Prisma; follow [architecture/database-migrations-and-state.md](./architecture/database-migrations-and-state.md).
+**Per-context SQL** under `services/core-hr/db/migrations/` and `services/payroll/db/migrations/` is separate from Prisma; follow [architecture/database-migrations-and-state.md](../architecture/database-migrations-and-state.md).
 
 ## 5. Run the app
 
@@ -93,14 +93,14 @@ npm run dev
 
 Open [http://localhost:3000/employee](http://localhost:3000/employee) for the **employee portal home** (Feature 022 shell; server prefetch for common `/api/v1/me/*` reads). Marketing links live at `/`; manager and HR routes are linked from there.
 
-With `ANALYTICS_DEMO_MODE=1` and `DEMO_TENANT_ID` set, open [http://localhost:3000/demo/capabilities](http://localhost:3000/demo/capabilities) for the Phase 3 seed snapshot (counts align after `npm run demo:bootstrap`). Buyer demos should use ESS paths only — see [deferred-platform-track.md](./product/deferred-platform-track.md).
+With `ANALYTICS_DEMO_MODE=1` and `DEMO_TENANT_ID` set, open [http://localhost:3000/demo/capabilities](http://localhost:3000/demo/capabilities) for the Phase 3 seed snapshot (counts align after `npm run demo:bootstrap`). Buyer demos should use ESS paths only — see [deferred-platform-track.md](../product/deferred-platform-track.md).
 
 ## 6. Sign-in and tokens
 
 | Mode | Setup |
 | --- | --- |
 | **Dev JWT (API/scripts)** | `npm run jwt:dev` — requires `JWT_SECRET` in `.env`. Personas: `jwt:dev:demo-employee`, `jwt:dev:demo-manager`, `jwt:dev:demo-hr`. Against Vercel Production secrets: `jwt:dev:vercel` (Human ack: `ALLOW_PRODUCTION_JWT_MINT=1` for production mint). |
-| **Neon Auth / Google** | `NEON_AUTH_*` in `.env` — trusted origins and callback URL rules in [phase1-production-checklist.md](./operations/phase1-production-checklist.md). |
+| **Neon Auth / Google** | `NEON_AUTH_*` in `.env` — trusted origins and callback URL rules in [phase1-production-checklist.md](../operations/phase1-production-checklist.md). |
 | **OIDC** | `OIDC_*` when Neon Auth is unset — see `.env.example`. |
 | **Demo preview (browser)** | Automatic on Preview deploys and local dev; Production flags in checklist — never set `NEXT_PUBLIC_ALLOW_DEMO_DEV_SIGNIN` on Production. |
 
@@ -108,15 +108,15 @@ Use the printed Bearer token in `curl` or API clients for `/api/v1/*` smoke test
 
 ## 7. Repository layout (where code lives)
 
-**Code map:** [Repository layout](architecture/codebase.md) — links to per-tree indexes below.
+**Code map:** [Repository layout](../architecture/codebase.md) — links to per-tree indexes below.
 
 | Path | Index |
 | --- | --- |
-| [`lib/`](../lib/README.md) | Server domain modules (payroll, benefits, security, …) |
-| [`src/`](../src/README.md) | App Router UI + client `src/lib/` |
-| [`scripts/`](../scripts/README.md) | CLI grouped by database, auth, governance, workers |
-| [`tests/`](../tests/README.md) | Vitest + Playwright layout |
-| [`packages/`](../packages/README.md) | `@hr-erp/payroll-calc` workspace |
+| [`lib/`](../../lib/README.md) | Server domain modules (payroll, benefits, security, …) |
+| [`src/`](../../src/README.md) | App Router UI + client `src/lib/` |
+| [`scripts/`](../../scripts/README.md) | CLI grouped by database, auth, governance, workers |
+| [`tests/`](../../tests/README.md) | Vitest + Playwright layout |
+| [`packages/`](../../packages/README.md) | `@hr-erp/payroll-calc` workspace |
 | `prisma/` | App DB schema and migrations |
 | `services/` | Python ML + bounded-context SQL |
 | `workers/` | Kafka outbox publisher |
@@ -137,7 +137,7 @@ Grouped shortlist — full list in root `package.json`.
 | **Workers** | `worker:integrations`, `worker:webhooks`, `outbox:kafka` |
 | **Governance / ops** | `governance:lint`, `governance:ci`, `check:lib-boundaries`, `verify:reference-exit`, `ops:smoke` |
 
-**Playwright ESS friction:** set `HR_ERP_ESS_E2E_JWT` ([QA.md](./QA.md)), then `npm run test:e2e -- tests/e2e/ess-friction-budgets.spec.ts`.
+**Playwright ESS friction:** set `HR_ERP_ESS_E2E_JWT` ([QA.md](../QA.md)), then `npm run test:e2e -- tests/e2e/ess-friction-budgets.spec.ts`.
 
 ## 9. Contracts and quality gates
 
@@ -162,7 +162,7 @@ OpenAPI lives in `contracts/openapi/`; Spectral rules in `contracts/.spectral.ya
 
 ## Verify a release image
 
-The [container workflow](../.github/workflows/publish-ghcr.yml) signs the image digest. Choose the release you intend to run and replace `DIGEST` below with its SHA-256 hex value. Use the [Compose guide](../docker/README.md) for a local build.
+The [container workflow](../../.github/workflows/publish-ghcr.yml) signs the image digest. Choose the release you intend to run and replace `DIGEST` below with its SHA-256 hex value. Use the [Compose guide](../../docker/README.md) for a local build.
 
 ```bash
 cosign verify "ghcr.io/safetymp/hr-erp@sha256:DIGEST" \
@@ -172,8 +172,8 @@ cosign verify "ghcr.io/safetymp/hr-erp@sha256:DIGEST" \
 
 ## Further reading
 
-- [README.md](../README.md) — overview and links
-- [Frontend conventions](architecture/frontend.md) — UI patterns (employee shell, ESS prefetch)
-- [product/stakeholder-value-plan.md](./product/stakeholder-value-plan.md) — active forward plan
-- [product/reference-customer-exit-runbook.md](product/pilot/reference-customer-exit-runbook.md) — reference customer exit
-- [security/agent-mcp-threat-model.md](./security/agent-mcp-threat-model.md) — agents and MCP boundaries
+- [README.md](../../README.md) — overview and links
+- [Frontend conventions](../architecture/frontend.md) — UI patterns (employee shell, ESS prefetch)
+- [product/stakeholder-value-plan.md](../product/stakeholder-value-plan.md) — active forward plan
+- [product/reference-customer-exit-runbook.md](../product/pilot/reference-customer-exit-runbook.md) — reference customer exit
+- [security/agent-mcp-threat-model.md](../security/agent-mcp-threat-model.md) — agents and MCP boundaries

@@ -1,6 +1,8 @@
 # Community & contributor experience
 
-Thank you for investing time in this project. HR ERP is an **HR scaffold for testing agent governance** — see [DESIGN-PIVOT.md](../DESIGN-PIVOT.md) and [evergreen-open-source-positioning.md](../meta/evergreen-open-source-positioning.md). Whether you are fixing a typo, improving onboarding docs, or tracing a tricky bug, **your contribution matters**.
+[Local setup](local-development.md) · [Run tests](../QA.md) · [Project scope](../DESIGN-PIVOT.md) · [Contribution guide](../../.github/CONTRIBUTING.md) · [All documentation](../README.md)
+
+Start with the [static demo](../../demo/README.md) to reproduce a simulated statement read. Use the full application and a disposable database to check competing writes or tenant isolation.
 
 Maintainers: after the first green Actions run, mirror required checks from [**`github-branch-protection.md`**](github-branch-protection.md). For the GitHub About panel, README badges, and the demo image, see [**`github-presentation.md`**](github-presentation.md).
 

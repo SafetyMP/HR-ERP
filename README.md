@@ -1,6 +1,8 @@
 # HR ERP
 
-HR ERP is a TypeScript project for testing how teams review AI-written changes. It classifies changed files into risk tiers T0–T4 and maps affected code to reviewers and tests. A multi-tenant Next.js application supplies realistic leave, payroll and benefits workflows. Use synthetic data only. This teaching fixture provides no production HR, payroll or legal assurance.
+**Repository scope.** This TypeScript project classifies changed files into risk tiers T0–T4 and maps changes to reviewers and tests. A multi-tenant Next.js application supplies leave, payroll and benefits workflows for testing oversight of AI-written changes. Use synthetic data only. The project provides no production HR, payroll or legal assurance.
+
+**Business case.** An employee is about to book a flight. Should HR release a portal change after one balance check? The browser exercise simulates that decision. It cannot approve leave, deploy a release or establish cost savings.
 
 [**Open the business demo · Would you release this HR update?**](https://safetymp.github.io/HR-ERP/) · [SafetyMP · Before Alex books the flight](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/hr.md)
 
@@ -30,7 +32,7 @@ npm run demo:preview
 
 Open the printed preview URL. To test the export, stop the preview, run `npx playwright install chromium`, then `npm run demo:test`. Playwright starts a fresh preview. See the [demo guide](demo/README.md) for replay instructions.
 
-For the full application, follow [local development](docs/DEVELOPMENT.md) to configure Docker, PostgreSQL, Redis and migrations. The competing-writes test skips without `DATABASE_URL`. Use a disposable test database and follow the [QA guide](docs/QA.md).
+For the full application, follow [local development](docs/community/local-development.md) to configure Docker, PostgreSQL, Redis and migrations. The competing-writes test skips without `DATABASE_URL`. Use a disposable test database and follow the [QA guide](docs/QA.md).
 
 ## Trace the release evidence
 
