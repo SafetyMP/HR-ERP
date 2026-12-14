@@ -561,3 +561,74 @@
     align-self: start;
   }
 }
+
+/* Shared by the travel case and the bookmarked QA exercises. */
+.hr-source,
+.lp .hr-source,
+.pto-replay .qa-jump {
+  display: inline;
+  overflow-wrap: anywhere;
+  color: var(--berry, #20573a);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.pto-replay .qa-jump {
+  display: inline-block;
+  min-height: 2.75rem;
+}
+.hr-references {
+  margin: 1rem 0;
+}
+.qa-code {
+  margin-top: 1.4rem;
+  padding-block: 1rem 1.3rem;
+  border-top: 2px dashed var(--berry, #598867);
+  font-size: 0.96rem;
+}
+.qa-code > div,
+.qa-wire {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.qa-code h3 {
+  font:
+    normal 1.8rem/1.2 Georgia,
+    serif;
+  scroll-margin-top: 3.5rem;
+}
+.qa-wire {
+  font: 0.87rem/1.5 var(--font-geist-mono);
+  margin: 0.9rem 0;
+  background: var(--plum, #203a29);
+  color: #fff;
+  padding: 0.8rem 1rem;
+  border-radius: 0.55rem;
+  overflow-wrap: anywhere;
+}
+.qa-wire strong {
+  color: #ffce99;
+}
+.qa-code ol {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.qa-code h4 {
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+.qa-code code {
+  display: block;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+.qa-related {
+  border-top: 1px solid #be9aaa;
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+}

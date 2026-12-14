@@ -7,10 +7,6 @@ export type Selection = { revision: Revision; status: RequestStatus };
 
 export const request = { dates: "Dec 14, 2026", hours: 8 } as const;
 export const evidence = capture;
-export const source = "https://github.com/SafetyMP/HR-ERP/blob";
-export const productSource = source + "/24b8bc9";
-export const historicalSource =
-  source + "/" + capture.sourceCommit + "/demo/app/release-case.tsx";
 
 export function leaveObservation(revision: Revision, status: RequestStatus) {
   const opening = 80;

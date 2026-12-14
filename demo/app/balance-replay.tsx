@@ -1,5 +1,7 @@
 import { useState, useRef } from "react";
+import type { changes } from "../../lib/qa/change-review";
 import type { BalanceRead } from "../../lib/qa/pto-release-check";
+import { SourceLink } from "./source-link";
 import { builds, noon, tracePto, samples } from "./pto-replay";
 
 const findings = {
@@ -38,9 +40,16 @@ function stamp(time: Date | null) {
     : "No statement";
 }
 
-export function BalanceReplay({ handoff }: { handoff?: string }) {
+export function BalanceReplay({
+  handoff,
+  scope,
+}: {
+  handoff?: string;
+  scope?: keyof typeof changes;
+}) {
   const [selected, setSelected] = useState<Candidate | null>(null);
   const result = useRef<HTMLHeadingElement>(null);
+  const source = useRef<HTMLHeadingElement>(null);
   const [sample, setSample] = useState<keyof typeof samples>(
     handoff ? "twin" : "date",
   );
@@ -84,6 +93,16 @@ export function BalanceReplay({ handoff }: { handoff?: string }) {
         Move the clock across noon, then ask QA for a trace to see the exact
         record each build selected.
       </p>
+      <button
+        className="qa-jump"
+        type="button"
+        onClick={() => {
+          source.current?.focus({ preventScroll: true });
+          source.current?.scrollIntoView({ block: "start" });
+        }}
+      >
+        Source code and tests <span aria-hidden="true">↓</span>
+      </button>
       <div className="pto-inputs">
         <label>
           Statement history
@@ -224,10 +243,115 @@ export function BalanceReplay({ handoff }: { handoff?: string }) {
           )}
         </section>
       )}
-      <p className="qa-limit">
-        A real review needs a trace from the service. These examples leave
-        employee records and release decisions unchanged.
-      </p>
+      <section className="qa-code" aria-labelledby="qa-code-title">
+        <div>
+          <h3 id="qa-code-title" ref={source} tabIndex={-1}>
+            PTO read path
+          </h3>
+          <SourceLink />
+        </div>
+        <p className="qa-wire">
+          {trace ? (
+            <>
+              Build {trace.build} · {cutoff.toISOString().slice(11, 23)} UTC
+              <span>balanceHours = {String(trace.observed.balanceHours)}</span>
+              <span>
+                balanceAsOfDate = {trace.observed.balanceAsOfDate ?? "null"}
+              </span>
+              <strong>Field check · {trace.result}</strong>
+            </>
+          ) : (
+            "Request a build trace to see the fields returned for this read."
+          )}
+        </p>
+        <ol>
+          <li>
+            <h4>01 · Browser simulation</h4>
+            <p>
+              <SourceLink path="demo/app/pto-replay.ts">tracePto</SourceLink>{" "}
+              {trace?.build === "A"
+                ? "uses the latest row even if it’s in the future."
+                : trace?.build === "C"
+                  ? "turns a missing row into zero hours."
+                  : "models the builds in memory. Build B uses the newest eligible row."}{" "}
+              <SourceLink path="lib/qa/pto-release-check.ts">
+                checkPtoRead
+              </SourceLink>{" "}
+              {trace?.result === "trace-required"
+                ? "finds two matching rows. The trace selects " +
+                  stamp(trace.selectedTime) +
+                  (matches ? ", the effective row." : ", a future row.")
+                : "compares hours and the UTC date against the eligible row."}
+            </p>
+          </li>
+          <li>
+            <h4>02 · Application query</h4>
+            <p>
+              <SourceLink path="lib/pto/get-pto-summary.ts">
+                getPtoSummary
+              </SourceLink>{" "}
+              filters one employee’s rows with{" "}
+              <SourceLink path="lib/pto/effective-statement.ts">
+                effectiveStatementBound
+              </SourceLink>{" "}
+              and orders by date, then ID, both descending. The{" "}
+              <SourceLink path="formal/PtoStatement.lean">Lean rule</SourceLink>{" "}
+              includes equality.
+            </p>
+            <code>asOfDate ≤ {cutoff.toISOString()}</code>
+          </li>
+          <li>
+            <h4>03 · Regression test</h4>
+            <p>
+              <SourceLink path="tests/unit/pto-summary-effective.test.ts">
+                pto-summary-effective.test.ts
+              </SourceLink>{" "}
+              compares the service with build B at noon and 1 ms either side. It
+              mocks Prisma. This browser never queries a database or changes
+              employee records.
+            </p>
+          </li>
+        </ol>
+        {scope && scope !== "statement" && (
+          <p className="qa-related">
+            <b>Outside this balance check</b>
+            {" · "}
+            {scope === "leave" ? (
+              <>
+                <SourceLink path="lib/leave/manager-team-time-off-service.ts">
+                  patchManagerTeamTimeOffDecision
+                </SourceLink>
+                {" · "}
+                <SourceLink path="tests/integration/workflows/manager-leave-decision.integration.test.ts">
+                  Competing submissions test
+                </SourceLink>
+              </>
+            ) : (
+              <>
+                <SourceLink path="lib/payroll/run-payroll.ts">
+                  runPayroll
+                </SourceLink>
+                {" · "}
+                <SourceLink path="tests/unit/payroll/run-payroll-helpers.test.ts">
+                  Pay run inputs test
+                </SourceLink>
+                {scope === "combined" && (
+                  <>
+                    {" · "}
+                    <SourceLink path="packages/payroll-calc/src/compute.ts">
+                      computePayroll
+                    </SourceLink>
+                    {" · "}
+                    <SourceLink path="packages/payroll-calc/src/payroll-calc.test.ts">
+                      Calculation tests
+                    </SourceLink>
+                  </>
+                )}
+              </>
+            )}
+          </p>
+        )}
+      </section>
     </section>
   );
 }
