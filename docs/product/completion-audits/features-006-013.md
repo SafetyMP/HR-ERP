@@ -2,7 +2,7 @@
 
 **Inventory date:** 2026-05-18  
 **Method:** Codebase verification (routes, APIs, UI, Playwright specs where present).  
-**Parent:** [`codebase-completion-baseline.md`](../codebase-completion-baseline.md)
+**Parent:** [`codebase-completion-baseline.md`](../../_archived/product/codebase-completion-baseline.md)
 
 ---
 

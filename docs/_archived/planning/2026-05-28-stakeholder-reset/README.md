@@ -20,7 +20,7 @@ This dated folder preserves superseded documents for audit. **Do not use for for
 ## Active canon (use instead)
 
 - [stakeholder-value-plan.md](../../../product/stakeholder-value-plan.md) — single forward plan
-- [codebase-completion-baseline.md](../../../product/codebase-completion-baseline.md) — UAC measurement
+- [codebase-completion-baseline.md](../../product/codebase-completion-baseline.md) — UAC measurement
 - [specs/alignment/decisions/](../../../../specs/alignment/decisions/) — ADRs
 - [completion-audits/](../../../product/completion-audits/) — ship evidence
 - [specs/references.md](../../../../specs/references.md) — in-repo references only

@@ -1,9 +1,11 @@
+> Historical design record. For the current project scope, see the [governance scaffold](../../DESIGN-PIVOT.md).
+
 # Product goal: Beat the stitched mid-market stack (BambooHR + payroll)
 
-**Status:** Active north star (product)  
+**Status:** Superseded by the September 2026 governance pivot
 **Set:** 2026-05-18  
-**Competitive anchor:** [Competitive analysis §2 — selective mid-market overtake](../../specs/competitive-analysis-roadmap.md)  
-**Segment:** [ADR 0009](../../specs/alignment/decisions/0009-mid-market-segment-strategy.md) — mid-market 250–5k, US + UK, build platform buyers
+**Competitive anchor:** [Competitive analysis §2 — selective mid-market overtake](../../../specs/competitive-analysis-roadmap.md)
+**Segment:** [ADR 0009](../../../specs/alignment/decisions/0009-mid-market-segment-strategy.md) — mid-market 250–5k, US + UK, build platform buyers
 
 ---
 
@@ -73,18 +75,18 @@ A prospect should agree with **all** of the following after a 30-minute demo + s
 
 | Wave | Brief | Status |
 | --- | --- | --- |
-| **B1 Payroll trust** | [018](./feature-briefs/018-in-house-payroll-close-and-filing-artifacts.md) | **Shipped** — [audit](./completion-audits/features-018-021.md) |
-| **B2 Benefits ops** | [019](./feature-briefs/019-benefits-life-events-mvp.md) | **Shipped** — COBRA notice PDF counsel-gated |
-| **B3 Talent depth** | [020](./feature-briefs/020-talent-depth-wave.md) | **Shipped** |
-| **B4 HR intelligence** | [021](./feature-briefs/021-hr-ops-dashboards.md) | **Shipped** |
+| **B1 Payroll trust** | [018](../../product/feature-briefs/018-in-house-payroll-close-and-filing-artifacts.md) | **Shipped** — [audit](../../product/completion-audits/features-018-021.md) |
+| **B2 Benefits ops** | [019](../../product/feature-briefs/019-benefits-life-events-mvp.md) | **Shipped** — COBRA notice PDF counsel-gated |
+| **B3 Talent depth** | [020](../../product/feature-briefs/020-talent-depth-wave.md) | **Shipped** |
+| **B4 HR intelligence** | [021](../../product/feature-briefs/021-hr-ops-dashboards.md) | **Shipped** |
 
-**Exit criteria:** [reference-customer-exit-runbook.md](./reference-customer-exit-runbook.md)
+**Exit criteria:** [reference-customer-exit-runbook.md](../../product/pilot/reference-customer-exit-runbook.md)
 
 ### Phase C — **Defensible moat** (integrations + scale)
 
 | Wave | Outcome | Artifact |
 | --- | --- | --- |
-| **C1 Connectors** | IdP (OIDC/SCIM), payroll partner, benefits carrier — briefs [023](./feature-briefs/023-scim-idp-production-hardening.md)–[025](./feature-briefs/025-benefits-carrier-outbound-stub.md) | 3 shipped connectors |
+| **C1 Connectors** | IdP (OIDC/SCIM), payroll partner, benefits carrier — briefs [023](../../product/feature-briefs/023-scim-idp-production-hardening.md)–[025](../../product/feature-briefs/025-benefits-carrier-outbound-stub.md) | 3 shipped connectors |
 | **C2 Scale** | 2k+ employees on one tenant; perf SLOs documented | Load test + ADR if Kafka trigger |
 
 ### Explicit non-goals (even for this goal)
@@ -113,14 +115,14 @@ For each Phase B/C brief, PO adds one row to the brief:
 | --- | --- | --- |
 | (e.g. “Payroll admin logs into ADP for every correction”) | (e.g. “Exception queue in `/hr/payroll-runs`”) | (numbered UAC) |
 
-**Quarterly review:** Update scorecard in this doc; link completion audit path in [codebase-completion-baseline.md](./codebase-completion-baseline.md).
+**Quarterly review:** Update scorecard in this doc; link completion audit path in [codebase-completion-baseline.md](codebase-completion-baseline.md).
 
 ---
 
 ## Related documents
 
-- [competitive-benchmark-executive-brief.md](./competitive-benchmark-executive-brief.md)  
-- [specs/competitive-analysis-roadmap.md](../../specs/competitive-analysis-roadmap.md)  
-- [deferred-platform-track.md](./deferred-platform-track.md)  
-- [stakeholder-value-plan.md](./stakeholder-value-plan.md)
-- [reference-customer-exit-runbook.md](./reference-customer-exit-runbook.md)
+- [competitive-benchmark-executive-brief.md](competitive-benchmark-executive-brief.md)
+- [specs/competitive-analysis-roadmap.md](../../../specs/competitive-analysis-roadmap.md)
+- [deferred-platform-track.md](../../product/deferred-platform-track.md)
+- [stakeholder-value-plan.md](../../product/stakeholder-value-plan.md)
+- [reference-customer-exit-runbook.md](../../product/pilot/reference-customer-exit-runbook.md)

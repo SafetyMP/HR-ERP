@@ -1,0 +1,72 @@
+{
+  "handoffId": "leave-planner",
+  "ticketId": "leave-planner",
+  "principal": "Codex local review record. Hosted validation and release remain separate.",
+  "generatedAt": "2026-12-14T00:41:25.375697+00:00",
+  "lanes": [
+    {
+      "function": "scout",
+      "verifier": "Codex implementer",
+      "artifactPath": "specs/features/leave-release-assurance/value-delivery-record.md",
+      "signedAt": "2026-12-14T00:41:25.375697+00:00",
+      "status": "complete",
+      "scope": "The prior eight-hour plan fits both balances. A ten-day plan exposes the booking consequence."
+    },
+    {
+      "function": "architect",
+      "verifier": "Codex implementer",
+      "artifactPath": "specs/features/leave-release-assurance/value-delivery-record.md",
+      "signedAt": "2026-12-14T00:41:25.375697+00:00",
+      "status": "complete",
+      "scope": "Reuse the dated statement oracle and file routing. Keep the static browser exercise separate from employee actions."
+    },
+    {
+      "function": "builder",
+      "verifier": "Codex implementer",
+      "artifactPath": "specs/features/leave-release-assurance/value-delivery-record.md",
+      "signedAt": "2026-12-14T00:41:25.375697+00:00",
+      "status": "complete",
+      "scope": "Add the trip planner, replayable case and task-based documentation."
+    },
+    {
+      "function": "verifier",
+      "verifier": "Independent Codex reviewer",
+      "artifactPath": "specs/features/leave-release-assurance/value-delivery-record.md",
+      "signedAt": "2026-12-14T00:41:25.375697+00:00",
+      "status": "complete",
+      "scope": "Check all 144 supported combinations of trip length, reading and changed files, plus invalid inputs."
+    },
+    {
+      "function": "sentinel",
+      "verifier": "Independent Codex reviewer",
+      "artifactPath": "specs/features/leave-release-assurance/value-delivery-record.md",
+      "signedAt": "2026-12-14T00:41:25.375697+00:00",
+      "status": "complete",
+      "scope": "Review synthetic inputs, bounded local replay and absence of new data access."
+    },
+    {
+      "function": "counsel",
+      "verifier": "Independent Codex reviewer",
+      "artifactPath": "specs/features/leave-release-assurance/value-delivery-record.md",
+      "signedAt": "2026-12-14T00:41:25.375697+00:00",
+      "status": "complete",
+      "scope": "Check that link moves preserve the filing review requirements and synthetic scope. No legal opinion."
+    },
+    {
+      "function": "release_ops",
+      "verifier": "Codex implementer",
+      "artifactPath": "specs/features/leave-release-assurance/value-delivery-record.md",
+      "signedAt": "2026-12-14T00:41:25.375697+00:00",
+      "status": "complete",
+      "scope": "Retain the existing main validation, Pages publication and hosted verification workflow. Roll back via reviewed revert."
+    },
+    {
+      "function": "ai_governance_reviewer",
+      "verifier": "Codex implementer",
+      "artifactPath": "specs/features/leave-release-assurance/value-delivery-record.md",
+      "signedAt": "2026-12-14T00:41:25.375697+00:00",
+      "status": "complete",
+      "scope": "Check link-only changes to governance references. No runtime review policy or authorization changes."
+    }
+  ]
+}

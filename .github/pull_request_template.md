@@ -1,4 +1,4 @@
-> **Docs-only / typo PR?** See [Lightweight PRs (docs-only)](../CONTRIBUTING.md#lightweight-prs-docs-only) — fill **Summary**, set **riskTier: T0**, and mark the governance sections **N/A**.
+> **Docs-only / typo PR?** See [Lightweight PRs (docs-only)](CONTRIBUTING.md#lightweight-prs-docs-only) — fill **Summary**, set **riskTier: T0**, and mark the governance sections **N/A**.
 
 ## Summary
 

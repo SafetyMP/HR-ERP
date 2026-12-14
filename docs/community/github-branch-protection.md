@@ -128,4 +128,4 @@ If `@SafetyMP/hr-erp-*` teams are missing, either provision them under the org o
 
 ## Dependabot
 
-Require the same **`Quality gate`** green on Dependabot branches. Maintain **no blanket auto-merge** without label opt-in documented in **[`CONTRIBUTING.md`](../../CONTRIBUTING.md)** (`deps:automerge` pattern).
+Require the same **`Quality gate`** green on Dependabot branches. Maintain **no blanket auto-merge** without label opt-in documented in **[`CONTRIBUTING.md`](../../.github/CONTRIBUTING.md)** (`deps:automerge` pattern).

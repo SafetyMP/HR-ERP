@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { readView } from "./demo-model";
+import { LeavePlanner } from "./leave-planner";
 import { ReleaseCase } from "./release-case";
 
 function subscribe(callback: () => void) {
@@ -15,13 +16,23 @@ export function DemoClient() {
   const hash = useSyncExternalStore(subscribe, readHash, emptyHash);
   const view = readView(hash);
   const mainRef = useRef<HTMLElement>(null);
-  const previous = useRef(view.technical);
+  const home = !hash || hash === "#/";
+  const route = home ? "home" : view.technical ? "technical" : "exercises";
+  const previous = useRef(route);
   useEffect(() => {
-    if (previous.current !== view.technical) {
-      mainRef.current?.focus({ preventScroll: true });
-      window.scrollTo(0, 0);
-      previous.current = view.technical;
+    if (previous.current !== route) {
+      // The export renders the planner first. Resolve anchors after hydration.
+      const anchor = document.getElementById(hash.slice(1));
+      if (anchor) {
+        anchor.focus({ preventScroll: true });
+        anchor.scrollIntoView();
+      } else {
+        mainRef.current?.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
+      previous.current = route;
     }
-  }, [view.technical]);
+  }, [route, hash]);
+  if (home) return <LeavePlanner mainRef={mainRef} />;
   return <ReleaseCase mainRef={mainRef} view={view} />;
 }

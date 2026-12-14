@@ -17,12 +17,12 @@ Competitive analysis ([`specs/competitive-analysis-roadmap.md`](../../competitiv
 
 **Positioning:** “Enterprise HR scaffold with credible self-service and deterministic payroll math” — **not** low-ops SMB HRIS or Workday replacement.
 
-**Product north star (2026-05-18):** Beat the **BambooHR + separate payroll** stitched stack on unified experience and ownable pay policy — see [goal-beat-bamboohr-plus-payroll-stack.md](../../../docs/product/goal-beat-bamboohr-plus-payroll-stack.md).
+**Product north star (2026-05-18):** Beat the **BambooHR + separate payroll** stitched stack on unified experience and ownable pay policy — see [goal-beat-bamboohr-plus-payroll-stack.md](../../../docs/_archived/product/goal-beat-bamboohr-plus-payroll-stack.md).
 
 | Segment | Decision |
 | --- | --- |
 | **SMB (10–250)** | **Do not pursue** as primary; partner/embed Gusto or ADP for filing if needed |
-| **Mid-market (250–5k)** | **Pursue** — Phase B/C in [goal-beat-bamboohr-plus-payroll-stack.md](../../../docs/product/goal-beat-bamboohr-plus-payroll-stack.md) (partner filing, benefits ops, talent depth, connectors) |
+| **Mid-market (250–5k)** | **Pursue** — Phase B/C in [goal-beat-bamboohr-plus-payroll-stack.md](../../../docs/_archived/product/goal-beat-bamboohr-plus-payroll-stack.md) (partner filing, benefits ops, talent depth, connectors) |
 | **Enterprise (5k+)** | **Defer** global HCM; engage only with explicit multi-year build mandate |
 
 ## Technical consequences
@@ -39,5 +39,5 @@ Competitive analysis ([`specs/competitive-analysis-roadmap.md`](../../competitiv
 
 ## References
 
-- [competitive-benchmark-executive-brief.md](../../../docs/product/competitive-benchmark-executive-brief.md)
+- [competitive-benchmark-executive-brief.md](../../../docs/_archived/product/competitive-benchmark-executive-brief.md)
 - [deferred-platform-track.md](../../../docs/product/deferred-platform-track.md)

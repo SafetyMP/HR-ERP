@@ -1,8 +1,8 @@
 # Reference customer exit — validation audit
 
 **Date:** 2026-05-30 (updated)  
-**Runbook:** [reference-customer-exit-runbook.md](../reference-customer-exit-runbook.md)  
-**Pilot checklist:** [reference-customer-exit-pilot-checklist.md](../reference-customer-exit-pilot-checklist.md)  
+**Runbook:** [reference-customer-exit-runbook.md](../pilot/reference-customer-exit-runbook.md)
+**Pilot checklist:** [reference-customer-exit-pilot-checklist.md](../pilot/reference-customer-exit-pilot-checklist.md)
 **Verifier:** `npm run verify:reference-exit`
 
 ## Result
@@ -42,5 +42,5 @@ Static file/route presence — does not substitute for pilot walkthrough or prod
 | OKR | Status |
 | --- | --- |
 | Platform artifacts verified | **Met** — `verify:reference-exit` (45 checks) |
-| Signed customer appendix | **Pending** — requires pilot customer walkthrough ([pilot checklist](../reference-customer-exit-pilot-checklist.md)) |
+| Signed customer appendix | **Pending** — requires pilot customer walkthrough ([pilot checklist](../pilot/reference-customer-exit-pilot-checklist.md)) |
 | ESS friction green in CI | **Met** — required gate; JWT in reusable-qa |

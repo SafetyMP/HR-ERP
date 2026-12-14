@@ -1,7 +1,7 @@
 # Phase 1 production operations checklist
 
 **Purpose:** Minimum operational bar for HR ERP Phase 1 (modular monolith on Vercel + Postgres + Redis workers).  
-**Anchors:** ADR [`0001-phase1-scope`](../../specs/alignment/decisions/0001-phase1-scope.md), [`0004-modular-monolith-phase1`](../../specs/alignment/decisions/0004-modular-monolith-phase1.md), [competitive ops inventory](../product/competitive-ops-inventory.md).
+**Anchors:** ADR [`0001-phase1-scope`](../../specs/alignment/decisions/0001-phase1-scope.md), [`0004-modular-monolith-phase1`](../../specs/alignment/decisions/0004-modular-monolith-phase1.md), [competitive ops inventory](../_archived/product/competitive-ops-inventory.md).
 
 ---
 
@@ -138,6 +138,6 @@ Runbook: [docs/security/scim.md](../security/scim.md)
 
 ## 9. Related documents
 
-- [Validated ops inventory](../product/competitive-ops-inventory.md)
-- [Executive brief](../product/competitive-benchmark-executive-brief.md)
+- [Validated ops inventory](../_archived/product/competitive-ops-inventory.md)
+- [Executive brief](../_archived/product/competitive-benchmark-executive-brief.md)
 - [Docker / OCI](../../docker/README.md)

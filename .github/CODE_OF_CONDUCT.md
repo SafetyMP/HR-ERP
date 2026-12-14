@@ -36,7 +36,7 @@ This Code of Conduct applies within all community spaces (issues, discussions, P
 
 ## Enforcement
 
-Violations may be reported to **[security reports](SECURITY.md)** (use the vulnerability channel first if the matter involves abusive access or sensitive handling). Maintainership will review and respond as appropriate, which may include a warning, temporary or permanent suspension of access to community spaces and contribution rights, removal of offending content, or escalation to GitHub/platform support depending on severity.
+Violations may be reported to **[security reports](../SECURITY.md)** (use the vulnerability channel first if the matter involves abusive access or sensitive handling). Maintainership will review and respond as appropriate, which may include a warning, temporary or permanent suspension of access to community spaces and contribution rights, removal of offending content, or escalation to GitHub/platform support depending on severity.
 
 Adapted from Contributor Covenant **[2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct)**. Homepage: [contributor-covenant.org](https://www.contributor-covenant.org/).
 

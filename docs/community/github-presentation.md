@@ -13,25 +13,9 @@ Set in **Settings** or the gear icon next to About on the repo home. Keep it to 
 - **Website:** leave unset unless a *project-owned* public demo exists. Do not point About at a personal Vercel team URL.
 - **Topics:** confirm the set stays aligned with the niche — `hr`, `payroll`, `multi-tenant`, `saas`, `reference-architecture`, `agent-governance`, `cursor`, `nextjs`, `prisma`, `open-source`. Do not retitle the storefront as an ERPNext competitor.
 
-## README badges
+## README and application screenshots
 
-The badge row lives near the top of [`README.md`](../../README.md):
-
-- **License** and **Node.js** — static [badgen.net](https://badgen.net) badges (shields.io has been unreliable for README rendering).
-- **Quality gate** — status of [`.github/workflows/quality-gate.yml`](../../.github/workflows/quality-gate.yml) (PR validation). Use `?event=pull_request` — this workflow never runs on `main`, so `?branch=main` renders as “no status”.
-- **Deploy production** — status of [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml) (post-merge `main` CI gate); `?branch=main` is correct here.
-- **Release** — latest GitHub Release via badgen (`badgen.net/github/release/...`).
-- **OpenSSF Scorecard** — workflow status from [`.github/workflows/scorecard.yml`](../../.github/workflows/scorecard.yml) (`publish_results: true`); badge links to the [scorecard.dev viewer](https://scorecard.dev/viewer/?uri=github.com/SafetyMP/HR-ERP) for the numeric score. Prefer the GitHub Actions badge over `api.scorecard.dev/.../badge` — that endpoint 302s to shields.io and often fails to render.
-
-If a workflow file is renamed, update the matching badge URL and its link target. Badge image and link both encode the workflow filename.
-
-## Demo image
-
-The README hero references [`docs/assets/demo.gif`](../assets/demo.gif) — a cycling GIF (2s per frame, matching PSA `GIF_FRAME_DELAY_MS`) across employee home, paystub, time & attendance, and benefits. All frames use synthetic demo seed data (no PII, no production URLs).
-
-### Regenerating the demo GIF
-
-When you have Docker available:
+The [README](../../README.md) opens with a link to the static leave planner. The screenshots in [assets](../assets/) show the separate, self-hosted employee portal. Keep synthetic examples in both places. To refresh the application screenshots, use a disposable local environment.
 
 1. `npm ci && cp .env.example .env`, then set `JWT_SECRET` in `.env`.
 2. `npm run db:up && npm run demo:bootstrap && npm run dev`.

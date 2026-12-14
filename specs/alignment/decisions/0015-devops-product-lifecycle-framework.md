@@ -9,7 +9,7 @@
 
 Agent governance (ADR 0010/0011) covers risk tiers and function lanes but **under-specified release operations**: packaging pointed at data custody, no S&OP/IBP/value loop tied to CI and Vercel deploy truth, and community DevOps skills were not manifest-registered.
 
-HR ERP Phase 1 ops are documented ([competitive-ops-inventory.md](../../../docs/product/competitive-ops-inventory.md), [vercel-managed-phase1-environment.md](../../../docs/operations/vercel-managed-phase1-environment.md)) without a portable agent contract.
+HR ERP Phase 1 ops are documented ([competitive-ops-inventory.md](../../../docs/_archived/product/competitive-ops-inventory.md), [vercel-managed-phase1-environment.md](../../../docs/operations/vercel-managed-phase1-environment.md)) without a portable agent contract.
 
 ## Decision
 

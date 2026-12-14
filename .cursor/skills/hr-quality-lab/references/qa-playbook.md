@@ -6,7 +6,7 @@ Canonical: [docs/QA.md](../../../../docs/QA.md)
 
 1. [docs/QA.md](../../../../docs/QA.md) — commands, layout, CI seed, RLS notes
 2. [specs/templates/qa-plan.md](../../../../specs/templates/qa-plan.md) — per-feature plan + `FAILURE_SUMMARY`
-3. [CONTRIBUTING.md](../../../../CONTRIBUTING.md) — synthetic-data policy
+3. [CONTRIBUTING.md](../../../../.github/CONTRIBUTING.md) — synthetic-data policy
 
 ## Principles
 

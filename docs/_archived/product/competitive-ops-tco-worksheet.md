@@ -1,6 +1,8 @@
+> Historical design record. For the current project scope, see the [governance scaffold](../../DESIGN-PIVOT.md).
+
 # Operations TCO worksheet — HR ERP vs vendor-hosted SaaS
 
-**Purpose:** Compare **cost to operate** (not license negotiation) for HR ERP self-host vs mid-market SaaS. Use with the [validated inventory](./competitive-ops-inventory.md) and [competitive roadmap](../../specs/competitive-analysis-roadmap.md).
+**Purpose:** Compare **cost to operate** (not license negotiation) for HR ERP self-host vs mid-market SaaS. Use with the [validated inventory](competitive-ops-inventory.md) and [competitive roadmap](../../../specs/competitive-analysis-roadmap.md).
 
 **Currency:** USD, illustrative **monthly** unless noted. Ranges reflect typical 2025–2026 public pricing and engineering market rates — adjust for your region and headcount.
 
@@ -38,7 +40,7 @@
 | Second + third Postgres | $100–400+ | +backup/migration |
 | On-call for bus failures | — | **3–5×** engineering attention |
 
-Source: [`deferred-platform-track.md`](./deferred-platform-track.md), Compose `architecture` profile in [`docker-compose.yml`](../../docker-compose.yml).
+Source: [`deferred-platform-track.md`](../../product/deferred-platform-track.md), Compose `architecture` profile in [`docker-compose.yml`](../../../docker-compose.yml).
 
 ---
 
@@ -71,7 +73,7 @@ Source: [`deferred-platform-track.md`](./deferred-platform-track.md), Compose `a
 | GitHub Actions (PR + main) | $50–400 | 5 jobs × quality gate; 5 again on `main` deploy gate; 2 Vitest shards + integration + e2e + Python |
 | Developer time waiting on CI | $200–2,000 | Qualitative; reduce via P2 (nightly ML smoke) |
 
-**Per gate job inventory:** [`competitive-ops-inventory.md`](./competitive-ops-inventory.md) § CI/CD.
+**Per gate job inventory:** [`competitive-ops-inventory.md`](competitive-ops-inventory.md) § CI/CD.
 
 ---
 
@@ -139,6 +141,6 @@ HR ERP **infra savings** (~$5k/mo vs subscription) are **swamped** by **people o
 
 ## 9. Related documents
 
-- [Executive brief](./competitive-benchmark-executive-brief.md)
-- [Competitive analysis & roadmap](../../specs/competitive-analysis-roadmap.md)
-- [Codebase completion baseline](./codebase-completion-baseline.md)
+- [Executive brief](competitive-benchmark-executive-brief.md)
+- [Competitive analysis & roadmap](../../../specs/competitive-analysis-roadmap.md)
+- [Codebase completion baseline](codebase-completion-baseline.md)

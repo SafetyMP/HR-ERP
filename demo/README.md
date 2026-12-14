@@ -1,6 +1,24 @@
-# A day off and the HR service desk
+# Can Alex cover ten days off?
 
-[Open the case](https://safetymp.github.io/HR-ERP/). Before Alex plans a day off, check whether the employee portal uses the leave statement in effect at noon UTC on December 10. Compare the two builds on the same records, then try a packet with only a future statement. Download your evidence for QA. A passing balance check leaves the release decision with the approver.
+[Open the planner](https://safetymp.github.io/HR-ERP/). As the HR reviewer, decide whether employees can rely on a portal change. Compare ten eight-hour days with nine. Only the most recent statement in effect at noon on December 10 counts. This synthetic exercise estimates leave available today. It makes no prediction about future accrual, approval or employee outcomes.
+
+1. Choose **Check the statement**. Ten days would leave eight hours according to the portal, but the effective balance is eight hours short.
+2. Recommend a hold or a pass. Compare **Corrected lookup** and **Equal hours, different dates**. Even when nine days fit, the wrong date is a reason to investigate.
+3. Change the files in the update. Open each reviewer’s assignment to see their check and its limits. Choose **Download QA case** to give engineering the inputs and the expected result.
+
+## Replay the planner
+
+With the dependencies installed, point this command at the file you downloaded.
+
+```bash
+npm run review:change -- --replay ~/Downloads/leave-plan.json
+```
+
+The command rebuilds the synthetic scenario and compares the entire file. It adds the suggested T0–T4 review tier from the governance manifest. A match demonstrates reproducibility only. Run the listed tests separately and keep release approval with a person.
+
+## More exercises
+
+[Check future-only statements](https://safetymp.github.io/HR-ERP/#statement-review) and download a narrower note about the employee portal.
 
 [Compare three builds](https://safetymp.github.io/HR-ERP/#balance-replay) on the same statement history. Switch between dates, two identical readings on one day and a first zero balance. Shift the read time across noon, then export one synthetic case for QA. The [replay guide](../docs/product/pto-effective-statement-review.md#replay-a-synthetic-qa-case) explains what QA can infer from hours and a date.
 

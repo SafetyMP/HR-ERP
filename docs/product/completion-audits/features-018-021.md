@@ -2,7 +2,7 @@
 
 **Date:** 2026-05-18  
 **Phase ADR:** `specs/alignment/decisions/0001-phase1-scope.md`  
-**Goal:** [goal-beat-bamboohr-plus-payroll-stack.md](../goal-beat-bamboohr-plus-payroll-stack.md)
+**Goal:** [goal-beat-bamboohr-plus-payroll-stack.md](../../_archived/product/goal-beat-bamboohr-plus-payroll-stack.md)
 
 ## Summary
 

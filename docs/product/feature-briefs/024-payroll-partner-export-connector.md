@@ -37,4 +37,4 @@
 ## Dependencies
 
 - Brief [018](./018-in-house-payroll-close-and-filing-artifacts.md)
-- [reference-customer-exit-runbook.md](../reference-customer-exit-runbook.md)
+- [reference-customer-exit-runbook.md](../pilot/reference-customer-exit-runbook.md)

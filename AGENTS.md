@@ -2,7 +2,7 @@
 
 This repository is an **HR scaffold for testing agent governance** (T0–T4) on a multi-tenant SaaS fixture. ESS, payroll, and benefits are a **fixture domain** so hooks have realistic blast radius. This is **not** a certified payroll vendor and **not** a production HRIS.
 
-Corporate/site factory overlay (gates, non-self-approval, site id `hr-erp`): [docs/factory-overlay.md](docs/factory-overlay.md).  
+Corporate/site factory overlay (gates, non-self-approval, site id `hr-erp`): [docs/meta/factory-overlay.md](docs/meta/factory-overlay.md).
 September 2026 pivot: [docs/DESIGN-PIVOT.md](docs/DESIGN-PIVOT.md).
 
 ## Commands

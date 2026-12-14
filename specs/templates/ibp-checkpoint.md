@@ -6,7 +6,7 @@ Paired S&OP cycle: <!-- cycle ID -->
 
 | Run-cost / CI delta | TCO worksheet link |
 |---------------------|-------------------|
-| | [competitive-ops-tco-worksheet.md](../../docs/product/competitive-ops-tco-worksheet.md) |
+| | [competitive-ops-tco-worksheet.md](../../docs/_archived/product/competitive-ops-tco-worksheet.md) |
 
 ## Product
 

@@ -8,7 +8,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for improving the HR ERP repo. Synthetic repro steps only—no real SSNs, tax IDs, or production exports (see `CONTRIBUTING.md`).
+        Thanks for improving the HR ERP repo. Synthetic repro steps only—no real SSNs, tax IDs, or production exports (see `.github/CONTRIBUTING.md`).
 
         Maintainers may append an **`orchestrator-human-issue-handoff`** JSON block (schema: `specs/templates/orchestrator-human-issue-handoff.schema.json`) to route agents without losing your original wording.
   - type: textarea

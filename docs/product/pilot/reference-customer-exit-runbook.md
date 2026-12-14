@@ -1,7 +1,7 @@
 # Reference customer exit runbook
 
 **Status:** Active  
-**Goal:** Phase B exit from [goal-beat-bamboohr-plus-payroll-stack.md](./goal-beat-bamboohr-plus-payroll-stack.md)  
+**Goal:** Phase B exit from [goal-beat-bamboohr-plus-payroll-stack.md](../../_archived/product/goal-beat-bamboohr-plus-payroll-stack.md)
 **Audience:** Customer success, HR/payroll ops, platform engineering, counsel
 
 A reference customer can **cancel BambooHR + separate payroll vendor portal access** for employee self-service and **routine pay runs**, with filing still via a **partner** (not live IRS/HMRC e-file).
@@ -18,13 +18,13 @@ A reference customer can **cancel BambooHR + separate payroll vendor portal acce
 | 4 | Period lock + exception queue operational | `POST .../lock`, exception APIs, brief 018 | Payroll ops | No |
 | 5 | Filing handoff to partner (not agency e-file) | 018 JSON filing artifact export | Payroll ops + partner | **Yes** — transmission |
 | 6 | Benefits life events beyond summary | `/employee/benefits/life-events`, `/hr/benefits/life-events` | Benefits admin | Partial |
-| 7 | COBRA workflow **start** documented | `PENDING_NOTICE` row on loss-of-coverage | Benefits + counsel | **Yes** — [cobra-aca-counsel-gate](../compliance/cobra-aca-counsel-gate.md) |
+| 7 | COBRA workflow **start** documented | `PENDING_NOTICE` row on loss-of-coverage | Benefits + counsel | **Yes** — [cobra-aca-counsel-gate](../../compliance/cobra-aca-counsel-gate.md) |
 | 8 | Webhooks + workers running in prod | `npm run worker:webhooks`, `worker:integrations` | Platform | No |
 | 9 | OIDC/Neon production auth (no demo sign-in) | Production env checklist | Security | No |
-| 10 | Written runbook signed by customer HR + payroll lead | This document + [appendix template](./reference-customer-exit-appendix-template.md) | CS | No |
-| 11 | ESS friction scorecard within budgets (**required** gate) | [ess-friction-scorecard.md](./ess-friction-scorecard.md) | Product + QA | No |
+| 10 | Written runbook signed by customer HR + payroll lead | This document + [appendix template](reference-customer-exit-appendix-template.md) | CS | No |
+| 11 | ESS friction scorecard within budgets (**required** gate) | [ess-friction-scorecard.md](../ess-friction-scorecard.md) | Product + QA | No |
 
-**Platform verification:** `npm run verify:reference-exit` (static artifacts) · [pilot checklist](./reference-customer-exit-pilot-checklist.md) · `HR_ERP_ESS_E2E_JWT=… npm run test:e2e -- tests/e2e/ess-friction-budgets.spec.ts`
+**Platform verification:** `npm run verify:reference-exit` (static artifacts) · [pilot checklist](reference-customer-exit-pilot-checklist.md) · `HR_ERP_ESS_E2E_JWT=… npm run test:e2e -- tests/e2e/ess-friction-budgets.spec.ts`
 
 ---
 
@@ -61,7 +61,7 @@ A reference customer can **cancel BambooHR + separate payroll vendor portal acce
 
 **Not in scope for exit:** IRS/HMRC live e-file, certified statutory tables, W-2 PDF delivery to employees.
 
-**Counsel gates:** [us-federal-withholding-placeholder.md](../compliance/us-federal-withholding-placeholder.md), [uk-payroll-bootstrap.md](../compliance/uk-payroll-bootstrap.md).
+**Counsel gates:** [us-federal-withholding-placeholder.md](../../compliance/us-federal-withholding-placeholder.md), [uk-payroll-bootstrap.md](../../compliance/uk-payroll-bootstrap.md).
 
 ---
 
@@ -82,15 +82,15 @@ A reference customer can **cancel BambooHR + separate payroll vendor portal acce
 | Integration | Status | Runbook |
 | --- | --- | --- |
 | Outbound webhooks | Shipped (ADR 0008) | Run `worker:webhooks`; verify HMAC + encryption |
-| SCIM provisioning | **Shipped** (023) | [scim.md](../security/scim.md) |
+| SCIM provisioning | **Shipped** (023) | [scim.md](../../security/scim.md) |
 | Payroll partner export | **Shipped** (024) | `POST .../partner-export` |
-| IdP (OIDC) | Production path documented | [phase1-production-checklist.md](../operations/phase1-production-checklist.md) |
+| IdP (OIDC) | Production path documented | [phase1-production-checklist.md](../../operations/phase1-production-checklist.md) |
 
 ---
 
 ## Production checklist (platform)
 
-From [phase1-production-checklist.md](../operations/phase1-production-checklist.md):
+From [phase1-production-checklist.md](../../operations/phase1-production-checklist.md):
 
 1. `DATABASE_URL`, `JWT_SECRET`, Redis for workers
 2. **Never** set `NEXT_PUBLIC_ALLOW_DEMO_DEV_SIGNIN` in production
@@ -113,6 +113,6 @@ From [phase1-production-checklist.md](../operations/phase1-production-checklist.
 
 ## Related
 
-- [stakeholder-value-plan.md](./stakeholder-value-plan.md)
-- [completion-audits/features-018-021.md](./completion-audits/features-018-021.md)
-- Feature briefs [018](./feature-briefs/018-in-house-payroll-close-and-filing-artifacts.md)–[021](./feature-briefs/021-hr-ops-dashboards.md)
+- [stakeholder-value-plan.md](../stakeholder-value-plan.md)
+- [completion-audits/features-018-021.md](../completion-audits/features-018-021.md)
+- Feature briefs [018](../feature-briefs/018-in-house-payroll-close-and-filing-artifacts.md)–[021](../feature-briefs/021-hr-ops-dashboards.md)

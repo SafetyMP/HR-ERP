@@ -2,7 +2,7 @@
 
 > HR scaffold for testing T0–T4 agent governance on a multi-tenant SaaS fixture. ESS/payroll/benefits stay as a realistic blast-radius domain. Not a certified payroll vendor. Do not compete with ERPNext, Odoo, or OrangeHRM on HR features.
 
-Community and Copilot agents start at AGENTS.md. Factory/site overlay is docs/factory-overlay.md. Pair FidusGate for Cedar gates and runtime receipts — do not duplicate Cedar here.
+Community and Copilot agents start at AGENTS.md. Factory/site overlay is docs/meta/factory-overlay.md. Pair FidusGate for Cedar gates and runtime receipts — do not duplicate Cedar here.
 
 ## Docs
 
@@ -10,7 +10,7 @@ Community and Copilot agents start at AGENTS.md. Factory/site overlay is docs/fa
 - [AGENTS.md](AGENTS.md): community contract, governance commands, never production payroll
 - [README.md](README.md): scaffold lead, two-layer table (harness first)
 - [Evergreen positioning](docs/meta/evergreen-open-source-positioning.md): fixture domain + FidusGate pairing
-- [Factory overlay](docs/factory-overlay.md): corporate/site gates
+- [Factory overlay](docs/meta/factory-overlay.md): corporate/site gates
 - [Copilot instructions](.github/copilot-instructions.md): never-do rules
 - [Security](SECURITY.md): private advisories; synthetic data only
 

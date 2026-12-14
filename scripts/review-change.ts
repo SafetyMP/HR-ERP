@@ -7,6 +7,7 @@ import {
   reviewExample,
   reviewPaths,
 } from "../lib/qa/change-review";
+import { leavePlan, scenarios } from "../lib/qa/leave-plan";
 import { classifyFiles, loadManifest } from "./governance-manifest.mjs";
 
 function hasKey<T extends object>(values: T, key: unknown): key is keyof T {
@@ -51,7 +52,12 @@ function replay(file: string) {
       "Unknown exercise. Use a fresh export from the change review.",
     );
   }
-  const rebuilt = reviewExample(packet.change, packet.reading);
+  const rebuilt =
+    "days" in packet &&
+    typeof packet.days === "number" &&
+    hasKey(scenarios, packet.reading)
+      ? leavePlan(packet.change, packet.reading, packet.days)
+      : reviewExample(packet.change, packet.reading);
   if (!isDeepStrictEqual(packet, rebuilt))
     throw new Error("This file differs from the reproduced exercise.");
   return rebuilt;

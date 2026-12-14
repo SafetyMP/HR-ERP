@@ -1,6 +1,8 @@
+> Historical design record. For the current project scope, see the [governance scaffold](../../DESIGN-PIVOT.md).
+
 # Competitive benchmark — validated operations inventory
 
-**Purpose:** Ground the [operations TCO worksheet](./competitive-ops-tco-worksheet.md) and [executive brief](./competitive-benchmark-executive-brief.md) in **live repo config** (not training defaults).
+**Purpose:** Ground the [operations TCO worksheet](competitive-ops-tco-worksheet.md) and [executive brief](competitive-benchmark-executive-brief.md) in **live repo config** (not training defaults).
 
 **Validated:** 2026-05-18 against `vercel.json`, `docker-compose.yml`, `package.json`, `.github/workflows/*`, `.env.example`.
 
@@ -10,13 +12,13 @@
 
 | Component | Source | Production posture |
 | --- | --- | --- |
-| **App runtime** | [`vercel.json`](../../vercel.json) | Next.js on Vercel; region **`iad1`** only; security headers on all routes |
-| **Deploy path** | [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml) | **Vercel git integration** deploys `main`; workflow is **CI/QA gate only** (no `vercel deploy --prebuilt` — see RCA in [`docs/operations/vercel-managed-phase1-environment.md`](../operations/vercel-managed-phase1-environment.md)) |
-| **Database** | ADR [`0004-modular-monolith-phase1`](../../specs/alignment/decisions/0004-modular-monolith-phase1.md) | Single `DATABASE_URL` (Neon/RDS-class); **not** split Core HR / Payroll in prod |
-| **Cache / queue** | [`.env.example`](../../.env.example) `REDIS_URL` | Redis for BullMQ; required when integration/webhook workers run |
+| **App runtime** | [`vercel.json`](../../../vercel.json) | Next.js on Vercel; region **`iad1`** only; security headers on all routes |
+| **Deploy path** | [`.github/workflows/deploy.yml`](../../../.github/workflows/deploy.yml) | **Vercel git integration** deploys `main`; workflow is **CI/QA gate only** (no `vercel deploy --prebuilt` — see RCA in [`docs/operations/vercel-managed-phase1-environment.md`](../../operations/vercel-managed-phase1-environment.md)) |
+| **Database** | ADR [`0004-modular-monolith-phase1`](../../../specs/alignment/decisions/0004-modular-monolith-phase1.md) | Single `DATABASE_URL` (Neon/RDS-class); **not** split Core HR / Payroll in prod |
+| **Cache / queue** | [`.env.example`](../../../.env.example) `REDIS_URL` | Redis for BullMQ; required when integration/webhook workers run |
 | **Background workers** | `package.json` scripts | **`worker:integrations`**, **`worker:webhooks`** — separate Node processes (not Vercel serverless) |
 | **Kafka / outbox** | `outbox:kafka`, Compose `architecture` profile | **Deferred** until ADR trigger; local scaffold only |
-| **OCI self-host** | [`Dockerfile`](../../Dockerfile), [`publish-ghcr.yml`](../../.github/workflows/publish-ghcr.yml) | Optional distroless image on **release**; not default Phase 1 path |
+| **OCI self-host** | [`Dockerfile`](../../../Dockerfile), [`publish-ghcr.yml`](../../../.github/workflows/publish-ghcr.yml) | Optional distroless image on **release**; not default Phase 1 path |
 
 ---
 
@@ -77,14 +79,14 @@ Same **ci** + **qa** suites as quality gate (second run on merge — intentional
 | --- | --- | --- |
 | Prisma models | **78** | `prisma/schema.prisma` |
 | Route policy registry | **~400+ lines** | `lib/security/route-policies.ts` |
-| Shipped Feature UAC | **115 / 115** (001–017) | [`codebase-completion-baseline.md`](./codebase-completion-baseline.md) |
-| Production checklist | Published | [`phase1-production-checklist.md`](../operations/phase1-production-checklist.md) |
+| Shipped Feature UAC | **115 / 115** (001–017) | [`codebase-completion-baseline.md`](codebase-completion-baseline.md) |
+| Production checklist | Published | [`phase1-production-checklist.md`](../../operations/phase1-production-checklist.md) |
 
 ---
 
 ## Environment variables (ops-critical)
 
-From [`.env.example`](../../.env.example) — non-exhaustive:
+From [`.env.example`](../../../.env.example) — non-exhaustive:
 
 | Variable | Purpose |
 | --- | --- |
@@ -113,9 +115,9 @@ From [`.env.example`](../../.env.example) — non-exhaustive:
 
 ## Related documents
 
-- [Competitive analysis & roadmap](../../specs/competitive-analysis-roadmap.md)
-- [Operations TCO worksheet](./competitive-ops-tco-worksheet.md)
-- [Executive brief](./competitive-benchmark-executive-brief.md)
-- [Phase 1 production checklist](../operations/phase1-production-checklist.md)
-- Phase C connectors: briefs [023](./feature-briefs/023-scim-idp-production-hardening.md)–[025](./feature-briefs/025-benefits-carrier-outbound-stub.md) (archived RFC: [vendor-connector-rfc](../integrations/vendor-connector-rfc.md))
-- [Deferred platform track](./deferred-platform-track.md)
+- [Competitive analysis & roadmap](../../../specs/competitive-analysis-roadmap.md)
+- [Operations TCO worksheet](competitive-ops-tco-worksheet.md)
+- [Executive brief](competitive-benchmark-executive-brief.md)
+- [Phase 1 production checklist](../../operations/phase1-production-checklist.md)
+- Phase C connectors: briefs [023](../../product/feature-briefs/023-scim-idp-production-hardening.md)–[025](../../product/feature-briefs/025-benefits-carrier-outbound-stub.md) (archived RFC: [vendor-connector-rfc](../../integrations/vendor-connector-rfc.md))
+- [Deferred platform track](../../product/deferred-platform-track.md)

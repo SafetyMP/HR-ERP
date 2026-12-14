@@ -49,5 +49,5 @@ npm run governance:lint   # suggests release_ops when ops paths change
 ## Related
 
 - [stakeholder-value-plan.md](../product/stakeholder-value-plan.md) — product demand priorities
-- [competitive-ops-inventory.md](../product/competitive-ops-inventory.md) — CI/CD inventory
+- [competitive-ops-inventory.md](../_archived/product/competitive-ops-inventory.md) — CI/CD inventory
 - [hr-product-owner-operating-model.md](../product/hr-product-owner-operating-model.md) — PO gate (value demand side)

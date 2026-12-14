@@ -92,10 +92,10 @@ flowchart LR
 | Doc                                                                                   | Purpose                                                       |
 | ------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | [DESIGN-PIVOT.md](../DESIGN-PIVOT.md)                                                 | September 2026 public positioning                             |
-| [factory-overlay.md](../factory-overlay.md)                                           | Corporate/site factory contract                               |
+| [factory-overlay.md](factory-overlay.md)                                           | Corporate/site factory contract                               |
 | [global-agent-governance-overlay.md](./global-agent-governance-overlay.md)            | Per-project manifest overlay; adopt harness in other repos    |
 | [agent-team-map.md](./agent-team-map.md)                                              | Lanes, skills, planes                                         |
-| [codebase-completion-baseline.md](../product/codebase-completion-baseline.md)         | UAC vs platform vs demo inventory                             |
+| [codebase-completion-baseline.md](../_archived/product/codebase-completion-baseline.md)         | UAC vs platform vs demo inventory                             |
 | [hr-product-owner-operating-model.md](../product/hr-product-owner-operating-model.md) | Feature briefs and PO gates                                   |
-| [CONTRIBUTING.md](../../CONTRIBUTING.md)                                              | Contributor bar (unchanged by positioning)                    |
+| [CONTRIBUTING.md](../../.github/CONTRIBUTING.md)                                              | Contributor bar (unchanged by positioning)                    |
 | [.cursor/README.md](../../.cursor/README.md)                                          | Intentional in-repo harness; `npm run publish:check` OSS gate |
