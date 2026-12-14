@@ -23,6 +23,8 @@ The [statement review](https://safetymp.github.io/HR-ERP/#statement-review) runs
 
 [Compare three candidate builds at noon](https://safetymp.github.io/HR-ERP/#balance-replay). A change can display 72 hours while silently using a later statement. Move the clock by a millisecond to see when the date becomes valid. Try two records from the same day and decide when QA needs a query trace. [Replay the exported case](docs/product/pto-effective-statement-review.md#replay-a-synthetic-qa-case) using the same two fields that the portal receives.
 
+**For QA leads and engineers.** [Plan checks for the changed files](https://safetymp.github.io/HR-ERP/#change-review). A corrected statement can satisfy People Operations while a manager approval or payroll change still needs evidence. Download the fictional QA worksheet, replay it locally, or run `npm run review:change` to [plan checks for your own branch](docs/product/pto-effective-statement-review.md#review-the-files-in-an-update).
+
 Two separate exercises cover the manager’s response to Alex’s eight-hour request and a missing payment instruction at November’s payroll close. The [demo guide](demo/README.md) explains the examples and their tests.
 
 ## Quick start

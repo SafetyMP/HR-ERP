@@ -59,3 +59,27 @@ One focused automated regression test can block this defect without a broader re
     > "employee.name, leave_type.name, nowdate(), add_days(nowdate(), 8), for_consumption=True"
 [3] https://github.com/odoo/odoo/blob/aaadfb9f8a49d41f0ba14c3000797f35daaf64b7/addons/hr_holidays/models/hr_leave_type.py — Odoo: date-aware time off allocation
     > "We only need the allocation that are valid at the given date"
+
+## Review the files in an update
+
+People Operations can ask whether Alex saw the right hours. The QA lead must also check whether the same change affected a manager decision or the payroll run. [Open the QA worksheet](https://safetymp.github.io/HR-ERP/#change-review), or use **Send this reading to the QA worksheet** after reviewing the employee case. The reading comes from the selected fictional build. The file list is a separate simulation.
+
+1. Choose **Corrected lookup**. The portal matches the effective statement.
+2. Choose **Balance, pay run and calculation**. The balance result stays the same. Three owners now need to run checks. Open **Test and scope** for the relevant commands and limits.
+3. Try **Identical readings**. The response cannot establish which row supplied the balance. Ask for the selected timestamp. Download the QA worksheet and run the following from the matching installed checkout.
+
+```sh
+npm run review:change -- --replay ~/Downloads/hr-review.json
+```
+
+The command recreates the selected scenario and compares the parsed worksheet with that result. A modified finding or test instruction fails replay. A zero exit code means the example reproduced, including when QA should hold the change. It does not authenticate a file or approve a release. Only use synthetic exports from this exercise.
+
+### Plan a local review
+
+On a development branch, make sure your local `origin/main` reference is current. Run `npm run review:change`. For machine-readable output use `npm run --silent review:change`. The command reads the merge base, the checkout including local changes and non-ignored untracked filenames. It never contacts the remote. Keep output local if filenames are sensitive. A missing merge base stops the command.
+
+- **governance** gives the existing manifest classifier’s suggestion for all changed paths. The ordinary governance and release gates still apply.
+- **plan.checks** links the [reviewed paths](../../lib/qa/change-review.ts) to responsible roles, named tests and limits. These include the balance service, its selector and checker, the manager decision service, payroll runner and calculation entry point. The worksheet never runs these commands. Inspect results and follow up on skipped checks, especially when the integration database is unavailable.
+- **plan.unmapped** lists every other path for manual review, including unrecognized changes inside a familiar directory. An empty test list means there was no match. It is never clearance to merge.
+
+For comparison, use the existing `npm run governance:lint` report alone and then the worksheet on the same changes. Count missed owners and mismatched tests before comparing review time.

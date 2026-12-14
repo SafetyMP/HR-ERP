@@ -25,3 +25,14 @@ A modeled sign-off supports the fixture only. Check actual balance postings and 
 The manager decision endpoint writes only when the employee reports to the acting manager, the tenant matches, and the stored request status is the source required by the Lean model. The model proves that a successful transition excludes a second successful decision. The PostgreSQL integration test sends an approval and a denial to the real service for the same request, checks for one success and one already-final error, and reads back the recorded status, note and manager.
 
 The transaction preserves the existing permission and MFA checks. This change concerns decision finality. It does not calculate employee entitlements or change the balance history used by the portal. [Lean source](../../../formal/LeaveDecision.lean) · [Concurrent request test](../../../tests/integration/workflows/manager-leave-decision.integration.test.ts)
+
+## From the employee case to a change review
+
+QA needs a practical way to ask who still owes evidence when a change touches multiple services. The [worksheet](../../../docs/product/pto-effective-statement-review.md#review-the-files-in-an-update) connects People Operations' finding to the engineer's review. The release approver retains authority.
+
+1. Pass the selected fictional reading to QA without retyping it.
+2. Preserve distinct outcomes for the wrong day, wrong hours, missing data and indistinguishable records.
+3. Keep all affected check owners visible when a corrected lookup accompanies a payroll change. Preserve the manifest’s classification and report unmapped paths for manual review.
+4. Reproduce the worksheet locally and reject an edited finding before use.
+
+[Path and outcome checks](../../../tests/unit/change-review.test.ts) · [Browser and command replay](../../../tests/demo/change-review.spec.ts)
