@@ -1,6 +1,6 @@
 # PTO statements: what can Alex count on today?
 
-Alex is planning a day away. A candidate build shows 88 hours from a later statement; the effective statement at the captured read time says 72. The release approver needs a small reproducible finding, not a reconstruction of the payroll policy. If all statements are dated in the future, the portal should show no effective statement, not zero hours.
+Alex is considering ten eight-hour days away. A candidate build shows 88 hours from a later statement; the effective statement at the captured read time says 72. The release approver needs a small reproducible finding, not a reconstruction of the payroll policy. If all statements are dated in the future, the portal should show no effective statement, not zero hours.
 
 ## What current public projects changed
 
@@ -19,7 +19,9 @@ The regression test produced 88 instead of 72 before the fix. A separate disposa
 
 ## What changes in the walkthrough
 
-From the opening, the visitor plays People Operations: open a QA packet, choose whether the evidence supports this release check, and see a side-by-side comparison and downloadable QA note. The same two statements produce a hold when Build A shows 88 and a narrow pass when Build B shows 72. In the future-only case the supported answer is “No effective statement.” The fixtures are scripted examples that share the rule, not archival captures from the candidate build. The older leave-request, payroll and technical exercises are still available directly. No demo action changes anyone’s leave or approves software for deployment.
+In the [leave planner](https://safetymp.github.io/HR-ERP/), compare nine days with ten. The portal estimates eight hours left after a ten-day trip. The statement in effect at noon puts the same plan eight hours short. Choose a hold or pass to see what HR can tell Alex, then change the review scope and [replay the downloaded case](../../demo/README.md#replay-the-planner).
+
+The following sections cover [earlier QA exercises](https://safetymp.github.io/HR-ERP/#exercises) available by bookmark. Choose **Back to leave planner** to start a fresh trip. The examples are synthetic and take no action on an employee record or release.
 
 ## Replay a synthetic QA case
 

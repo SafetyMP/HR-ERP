@@ -2,13 +2,13 @@
 
 **Review an AI-written change before employees rely on it.** HR ERP is a teaching project for HR leaders, quality teams and engineers. It combines a fictional employee portal with file-based risk tiers and reproducible tests.
 
-[**Can Alex cover ten days off?**](https://safetymp.github.io/HR-ERP/) The portal shows 88 hours. An 80-hour trip appears to fit, but only 72 hours are in effect today. Decide whether to hold the update, compare a correction and give QA the same case to replay. No login or database required.
+[**Would you release this HR update?**](https://safetymp.github.io/HR-ERP/) Alex wants ten days off. The portal shows 88 hours. An 80-hour trip appears to fit, but only 72 hours are in effect today. Decide whether to hold the update, compare a correction and give QA the same case to replay. No login or database required.
 
 ## What a team can learn
 
 - **HR leaders** can see when a display error changes an employee’s plans. Change the trip from ten days to nine. The trip fits, yet the update still needs correction.
-- **QA leads** can [compare two statements with equal hours](https://safetymp.github.io/HR-ERP/#balance-replay) and find out when they need the original query to identify the source.
-- **Engineering leads** can [change the files under review](https://safetymp.github.io/HR-ERP/#change-review). A correct leave balance tells them little about a payroll calculation in the same update.
+- **QA leads** can select **Equal hours, different dates** after the first decision to catch a balance that looks right but uses a future statement.
+- **Engineering leads** can use **What else changed?** to assign checks by file. A correct leave balance tells them little about a payroll calculation in the same update.
 
 Use synthetic data only. The scenarios show a review method. They provide no production payroll, HR or legal assurance.
 

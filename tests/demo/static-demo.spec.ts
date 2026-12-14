@@ -20,8 +20,7 @@ test("the exercise library loads from Pages, offers the original release choices
   page.on("response", (response) => {
     if (response.status() >= 400) errors.push(response.url());
   });
-  await page.goto(home);
-  await page.getByRole("link", { name: "QA exercises" }).click();
+  await page.goto(home + "#exercises");
   await expect(page.getByRole("heading", { name: title })).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "One day off, three views" }),
@@ -163,8 +162,7 @@ test("phone opens both current views and retired workspace bookmarks resolve to 
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(home);
-  await page.getByRole("link", { name: "QA exercises" }).click();
+  await page.goto(home + "#exercises");
   await expect(page.getByRole("heading", { name: title })).toBeVisible();
   await page.screenshot({
     path: "artifacts/navigation-redesign/leave-release-mobile.png",
@@ -248,3 +246,34 @@ test("the prior close reconciles dated records and keeps waiver distinct from co
   );
   await expect(page.locator(".close-case")).toContainText("after cutoff");
 });
+
+for (const width of [390, 1280]) {
+  test(
+    "saved exercises always expose a one-click return to the trip at " + width,
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 830 });
+      for (const path of [
+        "#exercises",
+        "#statement-review",
+        "#balance-replay",
+        "#change-review",
+        "#/case?revision=B&state=Declined",
+        "#/technical?panel=governance",
+        "#/employee/pto",
+        "#/hr/review-queue",
+      ]) {
+        await page.goto(home + path);
+        const back = page.getByRole("link", { name: "Back to leave planner" });
+        await expect(back).toBeInViewport({ ratio: 1 });
+        await back.click();
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+          "Would you release this HR update?",
+        );
+        await expect(
+          page.getByRole("button", { name: "Check the statement" }),
+        ).toBeInViewport();
+        await expect(page.locator(".release-case")).toHaveCount(0);
+      }
+    },
+  );
+}

@@ -77,9 +77,13 @@ export function LeavePlanner({
           <strong>HR ERP</strong>
           <span>Release review</span>
         </div>
-        <a href="#exercises">
-          QA exercises <ArrowRight aria-hidden="true" size={16} />
-        </a>
+        <p className="lp-step">
+          {decided
+            ? "3 of 3 · HR response"
+            : checked
+              ? "2 of 3 · Evidence"
+              : "1 of 3 · Trip plan"}
+        </p>
       </header>
       <main data-case-opening="hr" tabIndex={-1} ref={mainRef}>
         <section className="lp-brief">
@@ -91,26 +95,29 @@ export function LeavePlanner({
                 : "Hold this update."
               : checked
                 ? "Which statement counts?"
-                : days === 10
-                  ? "Can Alex cover ten days off?"
-                  : "Can Alex cover " +
-                    days +
-                    (days === 1 ? " day" : " days") +
-                    " off?"}
+                : "Would you release this HR update?"}
           </h1>
           {!checked ? (
             <>
               <p>
-                An AI assistant changed the paid time off (PTO) portal. You’re
-                the HR reviewer. Check the balance before the update goes live.
-                A mistake could leave Alex rebooking flights and a manager
-                scrambling to cover shifts.
+                HR ERP helps employers decide what to test and who should review
+                a software change before employees rely on it.
+              </p>
+              <p className="lp-risk">
+                You’re the HR reviewer. An AI assistant changed the paid time
+                off (PTO) portal. Check it before the update goes live. An error
+                could leave Alex rebooking flights and a manager scrambling to
+                cover shifts.
               </p>
               <div className="lp-message">
                 <b>Alex · December 10 at noon UTC</b>
                 <p>
-                  “I’m about to book a flight. Can I count on the{" "}
-                  {finding.observed.balanceHours} hours I see today?”
+                  “I’m about to book a flight. Can I cover{" "}
+                  {days === 10
+                    ? "ten days"
+                    : days + (days === 1 ? " day" : " days")}{" "}
+                  off with the {finding.observed.balanceHours} hours I see
+                  today?”
                 </p>
               </div>
               <button className="lp-action" onClick={() => advance("check")}>
@@ -190,6 +197,13 @@ export function LeavePlanner({
                   {plan.checks.length}{" "}
                   {plan.checks.length === 1 ? "check" : "checks"} to assign
                 </b>
+                <p>
+                  {scope === "statement"
+                    ? "Ask QA to repeat the check on the proposed release."
+                    : scope === "leave"
+                      ? "The release approver also needs evidence that two managers cannot record conflicting decisions."
+                      : "A correct leave balance cannot clear the payroll change. Ask for separate pay run evidence."}
+                </p>
                 {plan.checks.map((check) => (
                   <details key={check.owner}>
                     <summary>{check.owner}</summary>
@@ -208,12 +222,23 @@ export function LeavePlanner({
                 Download QA case
               </button>
               <p className="lp-note">
-                No tests ran and no release was approved.{" "}
-                <a href="https://github.com/SafetyMP/HR-ERP/tree/main/demo">
-                  Replay this file locally
-                </a>
-                .
+                No tests ran and no release was approved.
               </p>
+              <details className="lp-replay">
+                <summary>Replay the QA case locally</summary>
+                <p>
+                  In an installed HR ERP checkout, run this command with the
+                  path to your downloaded case.
+                </p>
+                <code>
+                  npm run review:change -- --replay ~/Downloads/leave-plan.json
+                </code>
+                <p>
+                  QA can verify that the trip, statements and assigned checks
+                  agree with the saved file. The release approver makes the
+                  final decision.
+                </p>
+              </details>
             </>
           )}
         </section>
@@ -313,6 +338,27 @@ export function LeavePlanner({
             )}
           </div>
         </section>
+        {decided && (
+          <section aria-labelledby="pilot-title" className="lp-pilot">
+            <div>
+              <p className="lp-overline">For the HR systems owner</p>
+              <h2 id="pilot-title">Is a wider review worth funding?</h2>
+            </div>
+            <div>
+              <p>
+                For four weeks, ask QA to run the dated balance test alongside
+                your current checklist. On the same changes, use HR ERP to
+                assign extra checks by risk. Keep the current release approver.
+              </p>
+              <p>
+                Compare errors caught, needless holds and review time. If the
+                single test finds the same problems for less effort, keep it.
+                Expand the review only if it catches additional risks worth the
+                cost.
+              </p>
+            </div>
+          </section>
+        )}
       </main>
       <footer>
         <span>HR ERP · Synthetic training data only</span>
@@ -322,7 +368,13 @@ export function LeavePlanner({
             Start over
           </button>
         )}
-        <a href="https://github.com/SafetyMP/HR-ERP">View source</a>
+        <a
+          href="https://github.com/SafetyMP/HR-ERP"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Source on GitHub <span className="sr-only">(opens a new tab)</span>
+        </a>
       </footer>
     </div>
   );

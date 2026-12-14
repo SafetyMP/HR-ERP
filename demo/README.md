@@ -1,10 +1,14 @@
-# Can Alex cover ten days off?
+# Would you release this HR update?
 
 [Open the planner](https://safetymp.github.io/HR-ERP/). As the HR reviewer, decide whether employees can rely on a portal change. Compare ten eight-hour days with nine. Only the most recent statement in effect at noon on December 10 counts. This synthetic exercise estimates leave available today. It makes no prediction about future accrual, approval or employee outcomes.
 
 1. Choose **Check the statement**. Ten days would leave eight hours according to the portal, but the effective balance is eight hours short.
 2. Recommend a hold or a pass. Compare **Corrected lookup** and **Equal hours, different dates**. Even when nine days fit, the wrong date is a reason to investigate.
 3. Change the files in the update. Open each reviewer’s assignment to see their check and its limits. Choose **Download QA case** to give engineering the inputs and the expected result.
+
+## Evaluate the review process
+
+For four weeks, compare the current release checklist, a dated balance check and additional checks based on the files that changed. Review the same changes under each approach. Measure review time, missed errors and needless holds. Keep release authority with the usual approver. This is a proposed pilot with no measured savings.
 
 ## Replay the planner
 
@@ -16,7 +20,9 @@ npm run review:change -- --replay ~/Downloads/leave-plan.json
 
 The command rebuilds the synthetic scenario and compares the entire file. It adds the suggested T0–T4 review tier from the governance manifest. A match demonstrates reproducibility only. Run the listed tests separately and keep release approval with a person.
 
-## More exercises
+## Earlier exercises
+
+The [exercise library](https://safetymp.github.io/HR-ERP/#exercises) preserves earlier QA and payroll examples for existing bookmarks. Select **Back to leave planner** to open a fresh trip. Download any case you want to keep before leaving.
 
 [Check future-only statements](https://safetymp.github.io/HR-ERP/#statement-review) and download a narrower note about the employee portal.
 

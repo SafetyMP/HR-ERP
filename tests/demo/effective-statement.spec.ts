@@ -60,12 +60,12 @@ test("People Ops makes a scoped release call and can take away the evidence", as
   });
   await page.goto(base + "/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Can Alex cover ten days off?",
+    "Would you release this HR update?",
   );
   await expect(
     page.getByText("Reopen the November payroll handoff", { exact: true }),
   ).toHaveCount(0);
-  await page.getByRole("link", { name: "QA exercises" }).press("Enter");
+  await page.goto(base + "/#exercises");
   await page
     .getByRole("link", { name: "Start the PTO regression check" })
     .press("Enter", { timeout: 5000 });
