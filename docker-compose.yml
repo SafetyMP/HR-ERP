@@ -34,7 +34,7 @@ services:
 
   zookeeper:
     profiles: ["architecture"]
-    image: confluentinc/cp-zookeeper:7.6.1
+    image: confluentinc/cp-zookeeper:7.9.1
     restart: unless-stopped
     environment:
       ZOOKEEPER_CLIENT_PORT: 2181
